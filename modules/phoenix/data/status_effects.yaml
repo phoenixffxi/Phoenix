@@ -1,0 +1,10 @@
+# Adjustment to status effects to prevent being able to exploit other level restriction events with gold world pass berets.
+# A player can already be under one level cap when a second one arrives. The Guide Beret caps a player out in the field,
+# and Garrison, Eco-Warrior, a chart fight or a capped battlefield can then set a cap of their own.
+#
+# By default a new cap only replaces the current one when it is equal or higher. "always" lets a lower cap replace it too, so the player is held to the cap of
+# whatever they joined last. That is the only change, a higher cap replacing a lower one is how it already worked.
+
+status_effects:
+  level_restriction:
+    overwrite: always
