@@ -1,0 +1,6 @@
+# A lower level cap replaces a higher one, so a player is held to the cap of whatever they joined last.
+# Capped battlefields and Brigand's Chart can set a cap on a player already matched by a Guide Beret.
+
+status_effects:
+  level_restriction:
+    overwrite: always
