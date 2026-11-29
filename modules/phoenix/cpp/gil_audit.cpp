@@ -585,7 +585,7 @@ public:
             return;
         }
 
-        if (const auto* PGil = PChar->getStorage(LOC_INVENTORY)->GetItem(0);
+        if (const auto* PGil = PChar->getStorage(xi::Container::Inventory)->GetItem(0);
             PGil && PGil->getID() == GIL_ITEM_ID)
         {
             lastKnownBalance[PChar->id] = PGil->getQuantity();
@@ -617,13 +617,13 @@ public:
 
         // PacketData is public but the data() accessor is protected, so overlay the payload through ref
         const auto& data = packet->ref<GP_SERV_COMMAND_ITEM_NUM::PacketData>(sizeof(GP_SERV_HEADER));
-        if (data.Category != LOC_INVENTORY || data.ItemIndex != 0)
+        if (data.Category != xi::Container::Inventory || data.ItemIndex != 0)
         {
             return;
         }
 
         // Slot 0 is reserved for gil, but confirm rather than assume since this would silently poison the ledger
-        const auto* PGil = PChar->getStorage(LOC_INVENTORY)->GetItem(0);
+        const auto* PGil = PChar->getStorage(xi::Container::Inventory)->GetItem(0);
         if (!PGil || PGil->getID() != GIL_ITEM_ID)
         {
             return;
@@ -700,7 +700,7 @@ public:
 
                 if (const auto* PSeller = zoneutils::GetChar(PChar->BazaarID.UniqueNo))
                 {
-                    if (const auto* PWare = PSeller->getStorage(LOC_INVENTORY)->GetItem(packet.as<GP_CLI_COMMAND_BAZAAR_BUY>()->BazaarItemIndex))
+                    if (const auto* PWare = PSeller->getStorage(xi::Container::Inventory)->GetItem(packet.as<GP_CLI_COMMAND_BAZAAR_BUY>()->BazaarItemIndex))
                     {
                         reason.itemId = PWare->getID();
                     }
@@ -744,7 +744,7 @@ public:
                         GilReason reason{ .source = GilSource::AuctionFee, .actor = PChar->id, .detail = "ah_listing_fee" };
 
                         const auto slot = packet.as<GP_CLI_COMMAND_AUC>()->Param.LotIn.ItemWorkIndex;
-                        if (const auto* PListed = PChar->getStorage(LOC_INVENTORY)->GetItem(static_cast<uint8>(slot)))
+                        if (const auto* PListed = PChar->getStorage(xi::Container::Inventory)->GetItem(static_cast<uint8>(slot)))
                         {
                             reason.itemId = PListed->getID();
                         }
