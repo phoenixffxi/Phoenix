@@ -52,7 +52,7 @@ class CosmeticWardrobe : public CPPModule
 
         // Rearranging within the wardrobe is not storage.
         const auto* packet = data.as<GP_CLI_COMMAND_ITEM_MOVE>();
-        if (static_cast<CONTAINER_ID>(packet->Category2) != LOC_WARDROBE8 || packet->Category1 == packet->Category2)
+        if (static_cast<xi::Container>(packet->Category2) != xi::Container::Wardrobe8 || packet->Category1 == packet->Category2)
         {
             return false;
         }
@@ -63,7 +63,7 @@ class CosmeticWardrobe : public CPPModule
             return false;
         }
 
-        CItem* PItem = PChar->getStorage(packet->Category1)->GetItem(packet->ItemIndex1);
+        CItem* PItem = PChar->getStorage(static_cast<xi::Container>(packet->Category1))->GetItem(packet->ItemIndex1);
         if (!PItem || isAllowedItem(PItem->getID()))
         {
             return false;
@@ -71,7 +71,7 @@ class CosmeticWardrobe : public CPPModule
 
         // The client has already drawn the move. Resend the source slot so the item
         // snaps back, tell the player why, and consume the packet.
-        PChar->pushPacket<GP_SERV_COMMAND_ITEM_ATTR>(PItem, static_cast<CONTAINER_ID>(packet->Category1), packet->ItemIndex1);
+        PChar->pushPacket<GP_SERV_COMMAND_ITEM_ATTR>(PItem, static_cast<xi::Container>(packet->Category1), packet->ItemIndex1);
         PChar->pushPacket<GP_SERV_COMMAND_ITEM_SAME>(PChar);
         PChar->pushPacket<GP_SERV_COMMAND_CHAT_STD>(PChar, MESSAGE_SYSTEM_3, "Only event and cosmetic items can be stored in this wardrobe.");
 

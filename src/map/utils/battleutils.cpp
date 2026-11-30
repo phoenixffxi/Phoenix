@@ -51,13 +51,13 @@
 #include "data/datasets/weapon_skills/dataset.h"
 #include "data/enums/claim_type.h"
 #include "data/enums/mob_mod.h"
+#include "data/enums/msg_basic.h"
 #include "data/enums/weather.h"
 #include "enmity_container.h"
 #include "entities/battle_entity.h"
 #include "entities/mob_entity.h"
 #include "entities/pet_entity.h"
 #include "entities/trust_entity.h"
-#include "enums/msg_basic.h"
 #include "enums/msg_std.h"
 #include "item_container.h"
 #include "items.h"
@@ -229,8 +229,8 @@ void LoadMobSkillsList()
         PMobSkill->setDistance(rset->get<float>("mob_skill_distance"));
         PMobSkill->setAnimationTime(std::chrono::milliseconds(rset->get<uint32>("mob_anim_time")));
         PMobSkill->setActivationTime(std::chrono::milliseconds(rset->get<uint32>("mob_prepare_time")));
-        auto validTargets = rset->get<uint16>("mob_valid_targets");
-        if ((validTargets & TARGET_SELF) && (validTargets & TARGET_ENEMY))
+        auto validTargets = rset->get<xi::TargetType>("mob_valid_targets");
+        if ((validTargets & xi::TargetType::Self) != xi::TargetType::None && (validTargets & xi::TargetType::Enemy) != xi::TargetType::None)
         {
             ShowWarningFmt("Mob skill {} ({}) has both TARGET_SELF and TARGET_ENEMY set", PMobSkill->getName(), PMobSkill->getID());
         }
@@ -241,7 +241,7 @@ void LoadMobSkillsList()
         PMobSkill->setPrimarySkillchain(rset->get<uint8>("primary_sc"));
         PMobSkill->setSecondarySkillchain(rset->get<uint8>("secondary_sc"));
         PMobSkill->setTertiarySkillchain(rset->get<uint8>("tertiary_sc"));
-        PMobSkill->setMsg(MsgBasic::UsesSkillTakesDamage); // standard damage message. Scripters will change this.
+        PMobSkill->setMsg(xi::MsgBasic::Damage); // standard damage message. Scripters will change this.
         g_PMobSkillList[PMobSkill->getID()] = PMobSkill;
 
         auto filename = fmt::format("./scripts/actions/mobskills/{}.lua", PMobSkill->getName());
@@ -276,8 +276,8 @@ void LoadPetSkillsList()
         PPetSkill->setDistance(rset->get<float>("pet_skill_distance"));
         PPetSkill->setAnimationTime(std::chrono::milliseconds(rset->get<uint32>("pet_anim_time")));
         PPetSkill->setActivationTime(std::chrono::milliseconds(rset->get<uint32>("pet_prepare_time")));
-        PPetSkill->setValidTargets(rset->get<uint16>("pet_valid_targets"));
-        PPetSkill->setMsg(rset->get<MsgBasic>("pet_message"));
+        PPetSkill->setValidTargets(rset->get<xi::TargetType>("pet_valid_targets"));
+        PPetSkill->setMsg(rset->get<xi::MsgBasic>("pet_message"));
         PPetSkill->setFlag(rset->get<uint8>("pet_skill_flag"));
         PPetSkill->setParam(rset->get<int16>("pet_skill_param"));
         PPetSkill->setSkillFinishCategory(rset->get<uint8>("pet_skill_finish_category"));
@@ -836,7 +836,7 @@ auto CalculateSpikeDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, ac
 
     if (damage < 0) // apply heal message
     {
-        Action->spikesMessage = MsgBasic::SpikesEffectHeal;
+        Action->spikesMessage = xi::MsgBasic::SpikesEffectHeal;
     }
 
     return damage;
@@ -845,7 +845,7 @@ auto CalculateSpikeDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, ac
 auto HandleSpikesDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_result_t* Action, const int32 damage) -> bool
 {
     Action->spikesEffect  = static_cast<ActionReactKind>(PDefender->getMod(xi::Mod::SPIKES));
-    Action->spikesMessage = MsgBasic::SpikesEffectDmg;
+    Action->spikesMessage = xi::MsgBasic::SpikesEffectDmg;
     Action->spikesParam   = std::max<int16>(PDefender->getMod(xi::Mod::SPIKES_DMG), 0);
 
     // Handle Retaliation
@@ -863,7 +863,7 @@ auto HandleSpikesDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, acti
 
         if (battleutils::IsAbsorbByShadow(PAttacker, PDefender)) // Struck a shadow
         {
-            Action->spikesMessage = MsgBasic::RetaliateShadowAbsorbs;
+            Action->spikesMessage = xi::MsgBasic::RetaliateShadowAbsorbs;
         }
         else // Struck the target
         {
@@ -895,7 +895,7 @@ auto HandleSpikesDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, acti
             dmg                     = dmg + bonus;
 
             // TP and stoneskin are handled inside TakePhysicalDamage
-            Action->spikesMessage = MsgBasic::RetaliateDamage;
+            Action->spikesMessage = xi::MsgBasic::RetaliateDamage;
             Action->spikesParam =
                 battleutils::TakePhysicalDamage(PDefender, PAttacker, PHYSICAL_ATTACK_TYPE::NORMAL, dmg, false, SLOT_MAIN, 1, nullptr, true, true, true);
         }
@@ -969,7 +969,7 @@ auto HandleSpikesDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, acti
 
                             if (spikesDamage > 0) // do not add HP if spikes damage was absorbed.
                             {
-                                Action->spikesMessage = MsgBasic::SpikesEffectHPDrain;
+                                Action->spikesMessage = xi::MsgBasic::SpikesEffectHpDrain;
                                 PDefender->addHP(spikesDamage);
                             }
                         }
@@ -1044,7 +1044,7 @@ auto HandleSpikesDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, acti
     else if (Action->spikesEffect == ActionReactKind::None)
     {
         Action->spikesParam   = 0;
-        Action->spikesMessage = MsgBasic::None;
+        Action->spikesMessage = xi::MsgBasic::None;
     }
     return false;
 }
@@ -1052,7 +1052,7 @@ auto HandleSpikesDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, acti
 auto HandleParrySpikesDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_result_t* Action, const int32 damage) -> bool
 {
     Action->spikesEffect  = static_cast<ActionReactKind>(PDefender->getMod(xi::Mod::PARRY_SPIKES));
-    Action->spikesMessage = MsgBasic::SpikesEffectDmg;
+    Action->spikesMessage = xi::MsgBasic::SpikesEffectDmg;
     Action->spikesParam   = std::max<int16>(PDefender->getMod(xi::Mod::PARRY_SPIKES_DMG), 0);
 
     if (Action->spikesEffect != ActionReactKind::None)
@@ -1096,13 +1096,13 @@ auto HandleSpikesEquip(CBattleEntity* PAttacker, CBattleEntity* PDefender, actio
     {
         if (spikesType == ActionReactKind::CurseSpikes)
         {
-            Action->spikesMessage = MsgBasic::StatusSpikes;
+            Action->spikesMessage = xi::MsgBasic::StatusSpikes;
             Action->spikesParam   = static_cast<uint16>(xi::StatusEffect::CurseI);
         }
         /* Todo: wire this up fully.
         else if (spikesType == SUBEFFECT_DEATH_SPIKES)
         {
-            Action->spikesMessage = MsgBasic::StatusSpikes;
+            Action->spikesMessage = xi::MsgBasic::StatusSpikes;
             Action->spikesParam   = xi::StatusEffect::Ko;
             PDefender->setHP(0);
         }
@@ -1142,7 +1142,7 @@ auto HandleSpikesEquip(CBattleEntity* PAttacker, CBattleEntity* PDefender, actio
         // However, it wasn't worth the effort when the whole thing is going to be eventually burned down to make way for fully scripted spikes
         Action->spikesEffect  = ActionReactKind::None;
         Action->spikesParam   = 0;
-        Action->spikesMessage = MsgBasic::None;
+        Action->spikesMessage = xi::MsgBasic::None;
     }
 
     return false;
@@ -1208,7 +1208,7 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
                 isFirstSwing &&
                 PDefender->objtype == TYPE_MOB &&
                 PChar->GetMJob() == xi::Job::THF &&
-                PChar->hasTrait(TRAITTYPE::TRAIT_TREASURE_HUNTER)) // TH trait as a requirement is assumed, but likely. Could this just be a level 15 check instead?
+                PChar->hasTrait(xi::Trait::TreasureHunter)) // TH trait as a requirement is assumed, but likely. Could this just be a level 15 check instead?
             {
                 auto PMob = dynamic_cast<CMobEntity*>(PDefender);
                 if (PMob && PMob->m_THLvl < (12 + PChar->getMod(xi::Mod::TREASURE_HUNTER_CAP))) // TH proc cap is 12 + job gifts
@@ -1262,7 +1262,7 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
                         PMob->m_THLvl++;
 
                         Action->additionalEffect = ActionProcAddEffect::LightDamage; // Looks like enlight, and is reflected in the capture
-                        Action->addEffectMessage = static_cast<MsgBasic>(MsgStd::TreasureHunterProc);
+                        Action->addEffectMessage = static_cast<xi::MsgBasic>(MsgStd::TreasureHunterProc);
                         Action->addEffectParam   = PMob->m_THLvl;
                         return;
                     }
@@ -1272,7 +1272,7 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
     }
 
     Action->additionalEffect = ActionProcAddEffect::None;
-    Action->addEffectMessage = MsgBasic::None;
+    Action->addEffectMessage = xi::MsgBasic::None;
     Action->addEffectParam   = 0;
 
     xi::StatusEffect previous_daze       = xi::StatusEffect::None;
@@ -1354,18 +1354,18 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
 
             if (hasGlobalAdditionalEffect && luautils::additionalEffectAttack(PAttacker, PDefender, weapon, Action, finaldamage) == 0 && Action->hasAdditionalEffect())
             {
-                if (Action->addEffectMessage == MsgBasic::AddEffectDamage && Action->addEffectParam < 0)
+                if (Action->addEffectMessage == xi::MsgBasic::AddEffectDamage && Action->addEffectParam < 0)
                 {
-                    Action->addEffectMessage = MsgBasic::AddEffectRecoversHP;
+                    Action->addEffectMessage = xi::MsgBasic::AddEffectRecoversHp;
                 }
                 return true;
             }
 
             if (hasItemScriptAdditionalEffect && luautils::OnItemAdditionalEffect(PAttacker, PDefender, weapon, Action, finaldamage) == 0 && Action->hasAdditionalEffect())
             {
-                if (Action->addEffectMessage == MsgBasic::AddEffectDamage && Action->addEffectParam < 0)
+                if (Action->addEffectMessage == xi::MsgBasic::AddEffectDamage && Action->addEffectParam < 0)
                 {
-                    Action->addEffectMessage = MsgBasic::AddEffectRecoversHP;
+                    Action->addEffectMessage = xi::MsgBasic::AddEffectRecoversHp;
                 }
                 return true;
             }
@@ -1407,7 +1407,7 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
         if (enspell == ENSPELL_BLOOD_WEAPON && PDefender->m_EcoSystem != xi::Ecosystem::Undead)
         {
             Action->additionalEffect = ActionProcAddEffect::HPDrain;
-            Action->addEffectMessage = MsgBasic::AddEffectHPDrained;
+            Action->addEffectMessage = xi::MsgBasic::AddEffectHpDrain;
 
             // Increase HP Absorbed by 2% per JP
             int32 absorbed = Action->param;
@@ -1451,11 +1451,11 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
             if (Action->addEffectParam < 0)
             {
                 Action->addEffectParam   = -Action->addEffectParam;
-                Action->addEffectMessage = MsgBasic::AddEffectRecoversHP;
+                Action->addEffectMessage = xi::MsgBasic::AddEffectRecoversHp;
             }
             else
             {
-                Action->addEffectMessage = MsgBasic::AddEffectAdditionalDamage;
+                Action->addEffectMessage = xi::MsgBasic::AddEffectAdditionalDamage;
             }
 
             PDefender->takeDamage(Action->addEffectParam, PAttacker, xi::AttackType::Magical, damageType);
@@ -1463,13 +1463,13 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
         else if (enspell == ENSPELL_AUSPICE && isFirstSwing)
         {
             Action->additionalEffect = ActionProcAddEffect::LightDamage;
-            Action->addEffectMessage = MsgBasic::AddEffectAdditionalDamage;
+            Action->addEffectMessage = xi::MsgBasic::AddEffectAdditionalDamage;
             Action->addEffectParam   = CalculateEnspellDamage(PAttacker, PDefender, 2, 7, weapon);
 
             if (Action->addEffectParam < 0)
             {
                 Action->addEffectParam   = -Action->addEffectParam;
-                Action->addEffectMessage = MsgBasic::AddEffectRecoversHP;
+                Action->addEffectMessage = xi::MsgBasic::AddEffectRecoversHp;
             }
 
             PDefender->takeDamage(Action->addEffectParam, PAttacker, xi::AttackType::Magical, GetEnspellDamageType((ENSPELL)enspell));
@@ -1500,11 +1500,11 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
                 if (Action->addEffectParam < 0)
                 {
                     Action->addEffectParam   = -Action->addEffectParam;
-                    Action->addEffectMessage = MsgBasic::AddEffectRecoversHP;
+                    Action->addEffectMessage = xi::MsgBasic::AddEffectRecoversHp;
                 }
                 else
                 {
-                    Action->addEffectMessage = MsgBasic::AddEffectAdditionalDamage;
+                    Action->addEffectMessage = xi::MsgBasic::AddEffectAdditionalDamage;
                 }
 
                 PDefender->takeDamage(Action->addEffectParam, PAttacker, xi::AttackType::Magical, GetEnspellDamageType((ENSPELL)enspell));
@@ -1526,18 +1526,18 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
             luautils::additionalEffectAttack(PAttacker, PDefender, PSubWeapon, Action, finaldamage) == 0 &&
             Action->hasAdditionalEffect())
         {
-            if (Action->addEffectMessage == MsgBasic::AddEffectDamage && Action->addEffectParam < 0)
+            if (Action->addEffectMessage == xi::MsgBasic::AddEffectDamage && Action->addEffectParam < 0)
             {
-                Action->addEffectMessage = MsgBasic::AddEffectRecoversHP;
+                Action->addEffectMessage = xi::MsgBasic::AddEffectRecoversHp;
             }
         }
     }
     else if ((PAttacker->objtype == TYPE_MOB || PAttacker->objtype == TYPE_PET) && static_cast<CMobEntity*>(PAttacker)->getMobMod(xi::MobMod::AddEffect) > 0)
     {
         luautils::OnAdditionalEffect(PAttacker, PDefender, Action, finaldamage);
-        if (Action->addEffectMessage == MsgBasic::AddEffectDamage && Action->addEffectParam < 0)
+        if (Action->addEffectMessage == xi::MsgBasic::AddEffectDamage && Action->addEffectParam < 0)
         {
-            Action->addEffectMessage = MsgBasic::AddEffectRecoversHP;
+            Action->addEffectMessage = xi::MsgBasic::AddEffectRecoversHp;
         }
     }
     else
@@ -1631,7 +1631,7 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
                 }
 
                 Action->additionalEffect = ActionProcAddEffect::HPDrain;
-                Action->addEffectMessage = MsgBasic::AddEffectHPDrained;
+                Action->addEffectMessage = xi::MsgBasic::AddEffectHpDrain;
                 Action->addEffectParam   = Samba;
 
                 PAttacker->addHP(Samba); // does not do any additional damage to targets HP, only heals the attacker
@@ -1656,7 +1656,7 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
                 }
 
                 Action->additionalEffect = ActionProcAddEffect::MPDrain;
-                Action->addEffectMessage = MsgBasic::AddEffectMPDrained;
+                Action->addEffectMessage = xi::MsgBasic::AddEffectMpDrain;
 
                 int16 mpDrained = PDefender->addMP(-Samba);
 
@@ -2236,7 +2236,7 @@ auto TakePhysicalDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, PHYS
         }
 
         // try to interrupt spell if not a ranged attack and not blocked by Shield Mastery
-        if (auto* PChar = dynamic_cast<CCharEntity*>(PDefender); (!isRanged) && !((isBlocked) && (PChar) && (charutils::hasTrait(PChar, TRAIT_SHIELD_MASTERY))))
+        if (auto* PChar = dynamic_cast<CCharEntity*>(PDefender); (!isRanged) && !((isBlocked) && (PChar) && (charutils::hasTrait(PChar, xi::Trait::ShieldMastery))))
         {
             PDefender->TryHitInterrupt(PAttacker);
         }
@@ -2487,7 +2487,7 @@ auto GetHitRateEx(CBattleEntity* PAttacker, CBattleEntity* PDefender, uint8 atta
     bool hasSneakAttack      = PAttacker->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::SneakAttack);
     bool hasTrickAttack      = PAttacker->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::TrickAttack);
     bool isBehind            = behind(PAttacker->loc.p, PDefender->loc.p, 64);
-    bool hasAssassin         = PAttacker->hasTrait(TRAIT_ASSASSIN);
+    bool hasAssassin         = PAttacker->hasTrait(xi::Trait::Assassin);
     bool hasValidSneakAttack = hasSneakAttack && isBehind;
     bool hasValidTrickAttack = hasTrickAttack && hasAssassin;
 
@@ -2542,7 +2542,7 @@ auto GetCritHitRate(CBattleEntity* PAttacker, CBattleEntity* PDefender, bool ign
             critHitRate = 100;
         }
     }
-    else if (auto* PChar = dynamic_cast<CCharEntity*>(PAttacker); PChar && PAttacker->GetMJob() == xi::Job::THF && charutils::hasTrait(PChar, TRAIT_ASSASSIN) &&
+    else if (auto* PChar = dynamic_cast<CCharEntity*>(PAttacker); PChar && PAttacker->GetMJob() == xi::Job::THF && charutils::hasTrait(PChar, xi::Trait::Assassin) &&
                                                                   (!ignoreSneakTrickAttack) && PAttacker->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::TrickAttack))
     {
         CBattleEntity* taChar = battleutils::getAvailableTrickAttackChar(PAttacker, PDefender);
@@ -3034,11 +3034,11 @@ auto CheckMultiHits(CBattleEntity* PEntity, CItemWeapon* PWeapon) -> uint8
     if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
     {
         // merit chance only applies if player has the job trait
-        if (charutils::hasTrait(PChar, TRAIT_TRIPLE_ATTACK))
+        if (charutils::hasTrait(PChar, xi::Trait::TripleAttack))
         {
             tripleAttack += PChar->PMeritPoints->GetMeritValue(xi::Merit::TripleAttackRate, PChar);
         }
-        if (charutils::hasTrait(PChar, TRAIT_DOUBLE_ATTACK))
+        if (charutils::hasTrait(PChar, xi::Trait::DoubleAttack))
         {
             doubleAttack += PChar->PMeritPoints->GetMeritValue(xi::Merit::DoubleAttackRate, PChar);
         }
@@ -3635,7 +3635,7 @@ auto HasNinjaTool(CBattleEntity* PEntity, CSpell* PSpell, bool ConsumeTool) -> b
         uint8  SlotID = 0;
         uint16 toolID = PSpell->getMPCost();
 
-        auto*      PInventory       = PChar->getStorage(LOC_INVENTORY);
+        auto*      PInventory       = PChar->getStorage(xi::Container::Inventory);
         const auto findUnlockedTool = [PInventory](const uint16 itemId) -> uint8
         {
             for (const uint8 slot : PInventory->SearchItems(itemId))
@@ -3713,7 +3713,7 @@ auto HasNinjaTool(CBattleEntity* PEntity, CSpell* PSpell, bool ConsumeTool) -> b
         if (ConsumeTool && hasFutae && useFutae)
         {
             // Futae Takes 2 of Your Tools
-            if (auto transaction = ItemClaimTransaction::start(PChar); !transaction || !transaction->take(LOC_INVENTORY, SlotID, 2) || !transaction->commit())
+            if (auto transaction = ItemClaimTransaction::start(PChar); !transaction || !transaction->take(xi::Container::Inventory, SlotID, 2) || !transaction->commit())
             {
                 ShowErrorFmt("battleutils: {} could not spend the tools in slot {}", PChar->getName(), SlotID);
                 return false;
@@ -3727,7 +3727,7 @@ auto HasNinjaTool(CBattleEntity* PEntity, CSpell* PSpell, bool ConsumeTool) -> b
         {
             uint16 meritBonus = 0;
 
-            if (charutils::hasTrait(PChar, TRAIT_NINJA_TOOL_EXPERT))
+            if (charutils::hasTrait(PChar, xi::Trait::NinjaToolExpertise))
             {
                 meritBonus = PChar->PMeritPoints->GetMeritValue(xi::Merit::NinjaToolExpertise, PChar);
             }
@@ -3740,7 +3740,7 @@ auto HasNinjaTool(CBattleEntity* PEntity, CSpell* PSpell, bool ConsumeTool) -> b
 
                 if (!expertiseProc)
                 {
-                    if (auto transaction = ItemClaimTransaction::start(PChar); !transaction || !transaction->take(LOC_INVENTORY, SlotID, 1) || !transaction->commit())
+                    if (auto transaction = ItemClaimTransaction::start(PChar); !transaction || !transaction->take(xi::Container::Inventory, SlotID, 1) || !transaction->commit())
                     {
                         ShowErrorFmt("battleutils: {} could not spend the tool in slot {}", PChar->getName(), SlotID);
                         return false;
@@ -4643,7 +4643,7 @@ void HandleTacticalParry(CBattleEntity* PEntity)
 {
     if (CCharEntity* PChar = dynamic_cast<CCharEntity*>(PEntity))
     {
-        if (charutils::hasTrait(PChar, TRAIT_TACTICAL_PARRY))
+        if (charutils::hasTrait(PChar, xi::Trait::TacticalParry))
         {
             int16 tpBonus = PChar->getMod(xi::Mod::TACTICAL_PARRY);
             PChar->addTP(tpBonus);
@@ -4655,7 +4655,7 @@ void HandleTacticalGuard(CBattleEntity* PEntity)
 {
     if (CCharEntity* PChar = dynamic_cast<CCharEntity*>(PEntity))
     {
-        if (charutils::hasTrait(PChar, TRAIT_TACTICAL_GUARD))
+        if (charutils::hasTrait(PChar, xi::Trait::TacticalGuard))
         {
             int16 tpBonus = PChar->getMod(xi::Mod::TACTICAL_GUARD);
             PChar->addTP(tpBonus);
@@ -4667,7 +4667,7 @@ auto HandleTranquilHeart(CBattleEntity* PEntity) -> float
 {
     float reductionPercent = 0.0f;
 
-    if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity); PChar && charutils::hasTrait(PChar, TRAIT_TRANQUIL_HEART))
+    if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity); PChar && charutils::hasTrait(PChar, xi::Trait::TranquilHeart))
     {
         int16 healingSkill = PEntity->GetSkill(xi::SkillType::HealingMagic);
         reductionPercent   = ((healingSkill / 10.0f) * 0.5f);
@@ -5097,7 +5097,7 @@ void DrawIn(CBattleEntity* PTarget, const position_t pos, const float offset, co
         {
             // draw in!
             PTarget->loc.zone->PushPacket(PTarget, CHAR_INRANGE_SELF, std::make_unique<GP_SERV_COMMAND_WPOS>(PTarget, nearEntity));
-            PTarget->loc.zone->PushPacket(PTarget, CHAR_INRANGE_SELF, std::make_unique<GP_SERV_COMMAND_BATTLE_MESSAGE>(PTarget, PTarget, 0, 0, MsgBasic::DrawnIn));
+            PTarget->loc.zone->PushPacket(PTarget, CHAR_INRANGE_SELF, std::make_unique<GP_SERV_COMMAND_BATTLE_MESSAGE>(PTarget, PTarget, 0, 0, xi::MsgBasic::DrawnIn));
         }
     }
 }
@@ -5301,7 +5301,7 @@ auto GetRangedDelayReduction(CBattleEntity* battleEntity, int16 delay) -> int16
 
     if (auto* PChar = dynamic_cast<CCharEntity*>(battleEntity))
     {
-        if (charutils::hasTrait(PChar, TRAIT_SNAPSHOT))
+        if (charutils::hasTrait(PChar, xi::Trait::Snapshot))
         {
             SnapShotReductionPercent += PChar->PMeritPoints->GetMeritValue(xi::Merit::Snapshot, PChar);
         }
@@ -5386,14 +5386,14 @@ void AddTraits(CBattleEntity* PEntity, TraitList_t* traitList, uint8 level)
                     // Check if we still have the merit required for this trait
                     if (PChar)
                     {
-                        if (PExistingTrait->getMeritID() > 0)
+                        if (PExistingTrait->getMerit() != xi::Merit::None)
                         {
-                            if (PChar->PMeritPoints->GetMerit(static_cast<xi::Merit>(PExistingTrait->getMeritID()))->count == 0)
+                            if (PChar->PMeritPoints->GetMerit(PExistingTrait->getMerit())->count == 0)
                             {
                                 PEntity->delTrait(PExistingTrait);
                                 break;
                             }
-                            else if (PExistingTrait->getMeritID() == PTrait->getMeritID())
+                            else if (PExistingTrait->getMerit() == PTrait->getMerit())
                             {
                                 add = false;
                                 break;
@@ -5417,7 +5417,7 @@ void AddTraits(CBattleEntity* PEntity, TraitList_t* traitList, uint8 level)
             // Don't add traits that aren't merited yet
             if (PChar)
             {
-                if (PTrait->getMeritID() > 0 && PChar->PMeritPoints->GetMerit(static_cast<xi::Merit>(PTrait->getMeritID()))->count == 0)
+                if (PTrait->getMerit() != xi::Merit::None && PChar->PMeritPoints->GetMerit(PTrait->getMerit())->count == 0)
                 {
                     add = false;
                 }
@@ -5597,17 +5597,15 @@ auto CalculateSpellCastTime(CBattleEntity* PEntity, CMagicState* PMagicState) ->
     }
     else if (PSpell->getSpellGroup() == SPELLGROUP_SONG)
     {
-        if (PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Pianissimo))
+        // Effect power: cast time reduction (%)
+        if (auto* PPianissimo = PEntity->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::Pianissimo); PPianissimo && PSpell->getAOE() == SPELLAOE_PIANISSIMO)
         {
-            if (PSpell->getAOE() == SPELLAOE_PIANISSIMO)
-            {
-                cast = base / 2;
-            }
+            cast = std::chrono::floor<std::chrono::milliseconds>(base * (1.0f - PPianissimo->GetPower() / 100.0f));
         }
-        if (PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Nightingale))
+        // Effect power: instant cast chance (%)
+        if (auto* PNightingale = PEntity->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::Nightingale))
         {
-            if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity); PChar &&
-                                                                   xirand::GetRandomNumber(100) < PChar->PMeritPoints->GetMeritValue(xi::Merit::Nightingale, PChar) - 25)
+            if (xirand::GetRandomNumber(100) < PNightingale->GetPower())
             {
                 return 0s;
             }
@@ -6021,7 +6019,7 @@ auto RemoveAmmo(CCharEntity* PChar, int quantity) -> bool
         {
             auto  eloc = PChar->equipLocation(SLOT_AMMO);
             uint8 slot = eloc ? eloc->Slot : 0;
-            uint8 loc  = eloc ? static_cast<uint8>(eloc->Container) : 0;
+            auto  loc  = eloc ? eloc->Container : xi::Container::Inventory;
             charutils::UnequipItem(PChar, SLOT_AMMO);
             if (auto transaction = ItemClaimTransaction::start(PChar); !transaction || !transaction->take(loc, slot, quantity) || !transaction->commit())
             {
@@ -6043,7 +6041,7 @@ auto RemoveAmmo(CCharEntity* PChar, int quantity) -> bool
                 return false;
             }
 
-            if (auto transaction = ItemClaimTransaction::start(PChar); !transaction || !transaction->take(static_cast<uint8>(ammoLoc->Container), ammoLoc->Slot, quantity) || !transaction->commit())
+            if (auto transaction = ItemClaimTransaction::start(PChar); !transaction || !transaction->take(ammoLoc->Container, ammoLoc->Slot, quantity) || !transaction->commit())
             {
                 ShowErrorFmt("battleutils: {} did not spend {} ammo in slot {}", PChar->getName(), quantity, ammoLoc->Slot);
             }

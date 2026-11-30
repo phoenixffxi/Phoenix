@@ -127,7 +127,7 @@ m:addOverride('xi.chocoboDig.start', function(player)
 
     -- Not time to dig yet.
     if currentTime < cooldown then
-        player:messageSystem(xi.msg.basic.WAIT_LONGER_RED, math.max(cooldown - currentTime, 0), 0)
+        player:messageSystem(xi.msg.system.WAIT_LONGER, math.max(cooldown - currentTime, 0), 0)
 
         return false
     end

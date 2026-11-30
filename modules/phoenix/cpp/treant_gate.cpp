@@ -5,9 +5,9 @@
  * The treant then needs no Confrontation flag, so capped players stay fair game for the rest of the zone.
  ************************************************************************/
 
+#include "data/enums/msg_basic.h"
 #include "map/entities/char_entity.h"
 #include "map/entities/mob_entity.h"
-#include "map/enums/msg_basic.h"
 #include "map/lua/lua_base_entity.h"
 #include "map/packets/basic.h"
 #include "map/packets/c2s/0x01a_action.h"
@@ -56,7 +56,7 @@ class TreantGate : public CPPModule
             return false;
         }
 
-        PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PChar, 0, 0, MsgBasic::CannotAttackTarget);
+        PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PChar, 0, 0, xi::MsgBasic::CannotAttackTarget);
 
         const auto treantEvent = ::lua["xi"]["treantEvent"].get<sol::optional<sol::table>>();
         if (treantEvent)

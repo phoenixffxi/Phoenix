@@ -20,11 +20,6 @@ UPDATE abilities SET recastTime = 300 WHERE name = 'dodge';
 -- Chakra: Revert recast from 3 to 5 minutes
 UPDATE abilities SET recastTime = 300 WHERE name = 'chakra';
 
--- Max HP Boost: Revert trait levels to 35/55/70
-UPDATE traits SET level = 35 WHERE name = 'max hp boost' AND job = 2 AND rank = 2;
-UPDATE traits SET level = 55 WHERE name = 'max hp boost' AND job = 2 AND rank = 3;
-UPDATE traits SET level = 70 WHERE name = 'max hp boost' AND job = 2 AND rank = 4;
-
 ------------------------------------
 -- Paladin
 ------------------------------------
@@ -32,6 +27,14 @@ UPDATE traits SET level = 70 WHERE name = 'max hp boost' AND job = 2 AND rank = 
 -- Rampart: Revert recast from 3 to 5 minutes
 -- Source: https://forum.square-enix.com/ffxi/threads/56444-February-12-2020-%28JST%29-Version-Update
 UPDATE abilities SET recastTime = 300 WHERE name = 'rampart';
+
+------------------------------------
+-- Beastmaster
+------------------------------------
+
+-- Fight: Revert recast from 5 to 10 seconds
+-- Source: https://forum.square-enix.com/ffxi/threads/50942
+UPDATE abilities SET recastTime = 10 WHERE name = 'fight';
 
 ------------------------------------
 -- Ranger
@@ -310,3 +313,14 @@ UPDATE pet_skills SET pet_anim_time = 2000, pet_prepare_time = 1500 WHERE pet_sk
 UPDATE pet_skills SET pet_anim_time = 3300, pet_prepare_time = 1000 WHERE pet_skill_name = 'predatory_glare';
 UPDATE pet_skills SET pet_anim_time = 3000, pet_prepare_time = 1500 WHERE pet_skill_name = 'hoof_volley';
 UPDATE pet_skills SET pet_anim_time = 2000, pet_prepare_time = 1500 WHERE pet_skill_name = 'nihility_song';
+
+------------------------------------
+-- Puppetmaster
+-- Source: https://forum.square-enix.com/ffxi/threads/50942
+------------------------------------
+
+-- Deploy: Revert recast from 5 to 10 seconds
+UPDATE abilities SET recastTime = 10 WHERE name = 'deploy';
+
+-- Retrieve: Revert recast from 5 to 10 seconds
+UPDATE abilities SET recastTime = 10 WHERE name = 'retrieve';
