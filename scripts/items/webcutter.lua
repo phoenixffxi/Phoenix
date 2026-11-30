@@ -3,25 +3,25 @@
 -- Item: Webcutter
 -- Additional Effect: Stun (vs. Vermin)
 -----------------------------------
----@type TItemWeapon
+---@type TItem
 local itemObject = {}
 
-itemObject.onAdditionalEffect = function(player, target, damage)
-    if target:getEcosystem() ~= xi.ecosystem.VERMIN then
+itemObject.onItemAdditionalEffect = function(actor, target, baseAttackDamage, item)
+    local ecosystem = target:isMob() and target:getEcosystem() or xi.ecosystem.UNCLASSIFIED
+
+    if ecosystem ~= xi.ecosystem.VERMIN then
         return 0, 0, 0
     end
 
-    local params =
+    local pTable =
     {
-        chance    = 10,
-        subEffect = xi.subEffect.STUN,
-        addStatus = xi.effect.STUN,
-        power     = 1,
-        duration  = 5,
-        element   = xi.element.THUNDER,
+        chance   = 10,
+        effectId = xi.effect.STUN,
+        power    = 1,
+        duration = 5,
     }
 
-    return xi.additionalEffect.procFunctions[xi.additionalEffect.procType.DEBUFF](player, target, nil, params)
+    return xi.combat.action.executeAddEffectEnfeeblement(actor, target, pTable)
 end
 
 return itemObject
