@@ -147,6 +147,14 @@ Replaced by `systems/spawn_handler.lua`.
 
 - `^systems::Spawn Handler::scripted spawns::respawns Simurgh after kill within respawn window`
 
+### Nightingale and Troubadour
+
+`era/lua/globals/job_utils/bard.lua` drops the instant cast chance and song accuracy that the merits gave from March 2012, and puts their recast reduction back.
+There's nothing to replace these with yet.
+
+- `^jobs::brd::Bard song abilities::Nightingale::adds 25% instant cast chance per merit past the first`
+- `^jobs::brd::Bard song abilities::Troubadour::adds 64 song accuracy per merit past the first`
+
 ## Content Phoenix has off
 
 WotG and later content is off on Phoenix, so there's nothing to replace these with.
@@ -167,6 +175,8 @@ WotG and later content is off on Phoenix, so there's nothing to replace these wi
 - `^systems::spells::AoE::Majesty #pld::`
 - `^systems::spells::AoE::Accession #sch::`
 - `^systems::spells::AoE::Songs #brd::forces single target with Pianissimo`
+- `^jobs::brd::Bard song abilities::Pianissimo::halves song cast time`
+- `^systems::Job traits::applies the highest rank`
 - `^systems::TargetFind::Valaineral trust`
 - `^systems::Kid Mithra shops::Macchi Gazlitah::`
 - `^systems::Stable area NPCs::has Palabelle turn away a player outside the CRA`

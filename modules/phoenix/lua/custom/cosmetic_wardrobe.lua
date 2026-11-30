@@ -61,8 +61,8 @@ end)
 m:addOverride('xi.player.onGameIn', function(player, firstLogin, zoning)
     super(player, firstLogin, zoning)
 
-    local size = player:getContainerSize(xi.inv.WARDROBE8)
+    local size = player:getContainerSize(xi.inv.WARDROBE_8)
     if size < 80 then
-        player:changeContainerSize(xi.inv.WARDROBE8, 80 - size)
+        player:changeContainerSize(xi.inv.WARDROBE_8, 80 - size)
     end
 end)

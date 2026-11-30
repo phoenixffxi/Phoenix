@@ -200,6 +200,7 @@ player_data = [
     "auction_house.sql",
     "audit_bazaar.sql",
     "audit_chat.sql",
+    "audit_craft.sql",
     "audit_dbox.sql",
     "audit_gm.sql",
     "audit_trade.sql",
@@ -380,17 +381,44 @@ def write_configs():
         yaml.dump(dump, file)
 
 
-def fetch_module_files():
+def fetch_module_paths():
+    paths = []
     with open(from_server_path("modules/init.txt"), "r", encoding="utf-8") as file:
         for line in file.readlines():
             if not line.startswith("#") and line.strip() and not line in ["\n", "\r\n"]:
-                line = from_server_path("modules/" + line.strip())
-                if pathlib.Path(line).is_dir():
-                    for filename in sorted(pathlib.Path(line).glob("**/*.sql")):
-                        import_files.append(str(filename).replace("\\", "/"))
-                else:
-                    if line.endswith(".sql"):
-                        import_files.append(str(line).replace("\\", "/"))
+                paths.append(from_server_path("modules/" + line.strip()))
+    return paths
+
+
+def fetch_module_sql():
+    files = []
+    for line in fetch_module_paths():
+        if pathlib.Path(line).is_dir():
+            for filename in sorted(pathlib.Path(line).glob("**/*.sql")):
+                files.append(str(filename).replace("\\", "/"))
+        else:
+            if line.endswith(".sql"):
+                files.append(str(line).replace("\\", "/"))
+    return files
+
+
+def fetch_module_files():
+    import_files.extend(fetch_module_sql())
+
+
+# Changes to init.txt count too
+def module_sql_changed():
+    paths = [
+        path
+        for path in fetch_module_paths()
+        if pathlib.Path(path).is_dir() or path.endswith(".sql")
+    ]
+    paths.append(from_server_path("modules/init.txt"))
+    for diff in repo.commit(db_ver).diff(release_version, paths=paths):
+        path = diff.b_path or diff.a_path
+        if path.endswith(".sql") or path == "modules/init.txt":
+            return True
+    return False
 
 
 def check_protected():
@@ -441,10 +469,15 @@ def fetch_files(express=False):
                     > 0
                 ):
                     express_enabled = True
+            if module_sql_changed():
+                express_enabled = True
         except Exception as e:
             print_red("Error checking diffs.\nCheck that hash is valid in config.yaml.")
             print(e)
-    else:
+        if express_enabled and fetch_module_sql():
+            import_files.clear()
+            express = False
+    if not express:
         for _, _, filenames in os.walk(from_server_path("sql/")):
             for filename in sorted(filenames):
                 if filename.endswith(".sql"):
@@ -1045,7 +1078,9 @@ def flag_character_for_rename(charname):
         (charid,),
     )
     db.commit()
-    print_green(f'Flagged "{charname}" (charid {charid}) for a forced rename at next login.')
+    print_green(
+        f'Flagged "{charname}" (charid {charid}) for a forced rename at next login.'
+    )
 
 
 def flag_character_for_race_change(charname):
@@ -1070,7 +1105,9 @@ def flag_character_for_race_change(charname):
         (charid,),
     )
     db.commit()
-    print_green(f'Made "{charname}" (charid {charid}) race change eligible for 14 days.')
+    print_green(
+        f'Made "{charname}" (charid {charid}) race change eligible for 14 days.'
+    )
 
 
 def flag_character_dialog(question, fn):
@@ -1083,11 +1120,15 @@ def flag_character_dialog(question, fn):
 
 
 def flag_character_for_rename_dialog():
-    flag_character_dialog("Which character to flag for a forced rename?", flag_character_for_rename)
+    flag_character_dialog(
+        "Which character to flag for a forced rename?", flag_character_for_rename
+    )
 
 
 def flag_character_for_race_change_dialog():
-    flag_character_dialog("Which character to make race change eligible?", flag_character_for_race_change)
+    flag_character_dialog(
+        "Which character to make race change eligible?", flag_character_for_race_change
+    )
 
 
 def player_admin_menu():
@@ -1098,7 +1139,10 @@ def player_admin_menu():
         "Player Administration",
         {
             "1": ["Flag character for forced rename", flag_character_for_rename_dialog],
-            "2": ["Grant character race change eligibility", flag_character_for_race_change_dialog],
+            "2": [
+                "Grant character race change eligibility",
+                flag_character_for_race_change_dialog,
+            ],
             "q": ["Quit to main menu", NOOP],
         },
     )
@@ -1217,11 +1261,9 @@ def launch_using_zone_settings():
 
     zoneip = result.stdout.split("\n")[1]
 
-    result = db_query(
-        f"""
+    result = db_query(f"""
         SELECT DISTINCT zoneport from zone_settings ORDER BY zoneport ASC;
-        """
-    )
+        """)
 
     ports = result.stdout.split("\n")[1:-1]
 
@@ -1423,6 +1465,7 @@ def dump_all_tables(silent=False):
 
 def validate_yaml_data():
     import tempfile
+
     with tempfile.TemporaryDirectory() as tmp:
         rc = subprocess.call(
             [sys.executable, "-m", "tools.codegen", tmp, "--validate"],
@@ -1508,7 +1551,10 @@ def tasks_menu():
             ],
             "d": ["Dump Table", dump_table],
             "a": ["Dump All Tables", dump_all_tables],
-            "w": ["Add Windows Defender exclusions (speeds up start-up)", add_windows_defender_exclusions],
+            "w": [
+                "Add Windows Defender exclusions (speeds up start-up)",
+                add_windows_defender_exclusions,
+            ],
             "q": ["Quit to main menu", NOOP],
         },
     )

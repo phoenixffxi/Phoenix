@@ -13,7 +13,7 @@ describe('HQ', function()
         -- 40 over the recipe is tier 2.
         player:setSkillLevel(xi.skill.CLOTHCRAFT, 1100)
         player:setMod(xi.mod.SYNTH_SPEED_CLOTHCRAFT, 17000)
-        player:changeContainerSize(xi.inventoryLocation.INVENTORY, 80)
+        player:changeContainerSize(xi.inv.INVENTORY, 80)
 
         local nqTotal = 0
         local hqTotal = 0

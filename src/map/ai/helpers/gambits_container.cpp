@@ -799,7 +799,7 @@ auto CGambitsContainer::Tick(timer::time_point tick) -> Task<void>
                     }
                 }
 
-                if (PAbility->getValidTarget() == TARGET_SELF)
+                if (PAbility->getValidTarget() == xi::TargetType::Self)
                 {
                     target = POwner;
                 }
@@ -1341,10 +1341,10 @@ auto CGambitsContainer::CheckTrigger(const CBattleEntity* triggerTarget, const G
                 bool isElementalMAOnSelf = false;
                 if (triggerTarget->PAI->IsCurrentState<CMagicState>())
                 {
-                    auto spellElement  = static_cast<CMagicState*>(triggerTarget->PAI->GetCurrentState())->GetSpell()->getElement();
-                    auto targetID      = static_cast<CMagicState*>(triggerTarget->PAI->GetCurrentState())->target().resolve()->id;
-                    bool isElementalMA = spellElement >= ELEMENT_FIRE && spellElement <= ELEMENT_WATER;
-                    if (targetID == POwner->id && isElementalMA)
+                    const auto* PState        = static_cast<CMagicState*>(triggerTarget->PAI->GetCurrentState());
+                    const auto  spellElement  = PState->GetSpell()->getElement();
+                    const auto  isElementalMA = spellElement >= ELEMENT_FIRE && spellElement <= ELEMENT_WATER;
+                    if (PState->target() == POwner && isElementalMA)
                     {
                         isElementalMAOnSelf = true;
                     }
@@ -1798,7 +1798,7 @@ auto CGambitsContainer::TryTrustSkill() -> bool
                 return false;
             }
 
-            if (chosen_skill->valid_targets & TARGET_SELF)
+            if ((chosen_skill->valid_targets & xi::TargetType::Self) != xi::TargetType::None)
             {
                 target = POwner;
             }
@@ -1810,7 +1810,7 @@ auto CGambitsContainer::TryTrustSkill() -> bool
         }
         else // Mobskill
         {
-            if (chosen_skill->valid_targets & TARGET_SELF || chosen_skill->valid_targets & TARGET_PLAYER_PARTY)
+            if ((chosen_skill->valid_targets & xi::TargetType::Self) != xi::TargetType::None || (chosen_skill->valid_targets & xi::TargetType::PlayerParty) != xi::TargetType::None)
             {
                 target = POwner;
             }
