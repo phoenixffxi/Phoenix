@@ -1,4 +1,7 @@
 # Old-school Dynamis spawn layout for dynamis_bastok.
+# Regular mobs roll relic armor at very_rare.
+# The Sep 9 2008 update raised relic armor drop rates.
+# Source: http://www.playonline.com/pcd/verup/ff11us/detail/3668/detail.html
 
 templates:
 
@@ -1026,7 +1029,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
@@ -1053,7 +1056,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
@@ -1080,7 +1083,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
@@ -1107,7 +1110,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
@@ -1134,7 +1137,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
@@ -1161,7 +1164,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
@@ -1188,7 +1191,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
@@ -1215,7 +1218,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
@@ -1242,7 +1245,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
@@ -1269,7 +1272,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
@@ -1296,7 +1299,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
@@ -1323,7 +1326,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
@@ -1350,7 +1353,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
@@ -1377,7 +1380,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
@@ -1404,7 +1407,7 @@ templates:
           item:   vial_of_slime_juice
         - chance: very_rare
           one_of: [relic_blade, relic_axe, relic_scythe, ito]
-        - chance: rare
+        - chance: very_rare
           one_of: [valor_coronet, assassins_vest, monster_jackcoat, duelists_gloves, bards_cuffs, saotome_kote, summoners_bracers, sorcerers_tonban, wyrm_brais, melee_gaiters, abyss_sollerets]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_shalwar]
