@@ -2,7 +2,6 @@
 -- Tests GM tiers and targeting.
 -- See: modules/phoenix/lua/commands/gm_command_tiers.lua
 -- See: modules/phoenix/lua/commands/th.lua
--- See: modules/phoenix/lua/commands/treants.lua
 -----------------------------------
 describe('Module: phoenix_gm_command_tiers', function()
     local function newPlayer(level, name, id)
@@ -26,14 +25,6 @@ describe('Module: phoenix_gm_command_tiers', function()
 
             getCursorTarget = function(self)
                 return self.target
-            end,
-
-            getZoneID = function()
-                return xi.zone.WEST_RONFAURE
-            end,
-
-            getZone = function(self)
-                return self.zone
             end,
 
             setCostume = function(self, costumeId)
@@ -70,8 +61,8 @@ describe('Module: phoenix_gm_command_tiers', function()
     end
 
     local function fixture()
-        local actual = { starts = 0, calls = {}, args = {}, players = {}, vars = {}, writes = {}, sends = {}, spawns = 0, moogles = 0 }
-        local testXi = { objType = xi.objType, msg = xi.msg, status = xi.status, zone = xi.zone, server = {} }
+        local actual = { starts = 0, calls = {}, args = {}, players = {} }
+        local testXi = { objType = xi.objType, msg = xi.msg, server = {} }
         local env = setmetatable({ xi = testXi }, { __index = _G })
         env.require = function()
         end
@@ -95,70 +86,13 @@ describe('Module: phoenix_gm_command_tiers', function()
             actual.starts = actual.starts + 1
         end, env)
 
-        testXi.treantEvent =
-        {
-            zones =
-            {
-                [xi.zone.WEST_RONFAURE] = { zone = 'West_Ronfaure', cap = 20, hp = 100 },
-            },
-            cityTeleporters = { [xi.zone.SOUTHERN_SAN_DORIA] = true },
-            spots = function()
-                return { {} }
-            end,
-
-            currentSpot = function()
-                return {}, 1
-            end,
-
-            spawnMoogles = function()
-                actual.moogles = actual.moogles + 1
-            end,
-
-            spawnTreant = function()
-                actual.spawns = actual.spawns + 1
-            end,
-
-            -- An empty zone gets its moogles and a treant.
-            startZone = function()
-                actual.moogles = actual.moogles + 1
-                actual.spawns  = actual.spawns + 1
-            end,
-        }
         env.GetPlayerByName = function(name)
             return actual.players[string.lower(name)]
         end
 
-        env.GetServerVariable = function(name)
-            return actual.vars[name] or 0
-        end
-
-        env.SetServerVariable = function(name, value)
-            actual.vars[name] = value
-            table.insert(actual.writes, { name, value })
-        end
-
-        env.GetSystemTime = function()
-            return 1000
-        end
-
-        env.SendLuaFuncStringToZone = function(...)
-            table.insert(actual.sends, { ... })
-        end
-
-        actual.zone =
-        {
-            getID = function()
-                return xi.zone.WEST_RONFAURE
-            end,
-
-            getLocalVar = function()
-                return 0
-            end,
-        }
         setfenv(assert(loadfile('modules/module_utils.lua')), env)()
         testXi.commands.costume = setfenv(assert(loadfile('scripts/commands/costume.lua')), env)()
         setfenv(assert(loadfile('modules/phoenix/lua/commands/th.lua')), env)()
-        setfenv(assert(loadfile('modules/phoenix/lua/commands/treants.lua')), env)()
         for _, entry in ipairs(testXi.module.commandRegistry) do
             testXi.commands[entry.name] = entry.command
         end
@@ -188,7 +122,6 @@ describe('Module: phoenix_gm_command_tiers', function()
         local testXi, actual = fixture()
         assert(testXi.commands.costume.cmdprops.parameters == 'i')
         assert(testXi.commands.uptime.cmdprops.permission == -1)
-        assert(testXi.commands.treants.cmdprops.permission == 5)
         testXi.server.onServerStart()
         assert(actual.starts == 1)
         assert(testXi.commands.costume.cmdprops.parameters == 'is')
@@ -197,7 +130,6 @@ describe('Module: phoenix_gm_command_tiers', function()
         assert(testXi.commands.debuginfo.cmdprops.permission == 0)
         assert(testXi.commands.TH.cmdprops.permission == 0)
         assert(testXi.commands.th.cmdprops.permission == 0)
-        assert(testXi.commands.treants.cmdprops.permission == 5)
         assert(testXi.commands.jail.cmdprops.permission == 2)
         assert(testXi.commands.additem.cmdprops.permission == 4)
         assert(testXi.commands.exec.cmdprops.permission == 5)
@@ -237,7 +169,7 @@ describe('Module: phoenix_gm_command_tiers', function()
         local testXi, actual = fixture()
         testXi.server.onServerStart()
         for name, command in pairs(testXi.commands) do
-            if name ~= 'costume' and command ~= testXi.commands.TH and name ~= 'treants' then
+            if name ~= 'costume' and command ~= testXi.commands.TH then
                 for level = command.cmdprops.permission, 5 do
                     command.onTrigger(newPlayer(level))
                 end
@@ -373,71 +305,5 @@ describe('Module: phoenix_gm_command_tiers', function()
             assert(message[1] == 'Target a living mob to check its Treasure Hunter level.')
             assert(message[2] == xi.msg.channel.SYSTEM_3)
         end
-    end)
-
-    it('lets T5 read treant status without changing the event', function()
-        local testXi, actual = fixture()
-        local player = newPlayer(5)
-        testXi.server.onServerStart()
-        assert(testXi.commands.treants.cmdprops.permission == 5)
-        testXi.commands.treants.onTrigger(player)
-        testXi.commands.treants.onTrigger(player, 'status')
-        assert(#player.messages == 4)
-        assert(#actual.writes == 0 and #actual.sends == 0 and actual.spawns == 0 and actual.moogles == 0)
-    end)
-
-    it('blocks all treant actions below T5 without side effects', function()
-        local testXi, actual = fixture()
-        actual.vars['[TreantEvent]Started'] = 100
-        testXi.commands.treants.cmdprops.permission = 0
-        for level = 0, 4 do
-            local player = newPlayer(level)
-            player.zone = actual.zone
-            testXi.commands.treants.onTrigger(player)
-            for _, action in ipairs({ 'status', 'spawn', 'start', 'reset', 'complete', 'START', 'spawn extra', 'reset;complete' }) do
-                testXi.commands.treants.onTrigger(player, action)
-            end
-
-            assert(#player.messages == 9)
-            for _, message in ipairs(player.messages) do
-                assert(message[1] == 'Tier 5 is required to use !treants.')
-            end
-        end
-
-        assert(actual.vars['[TreantEvent]Started'] == 100)
-        assert(#actual.writes == 0 and #actual.sends == 0 and actual.spawns == 0 and actual.moogles == 0)
-    end)
-
-    it('allows T5 to spawn a treant during a running event', function()
-        local testXi, actual = fixture()
-        local player = newPlayer(5)
-        player.zone = actual.zone
-        actual.vars['[TreantEvent]Started'] = 100
-        testXi.commands.treants.onTrigger(player, 'spawn')
-        assert(actual.spawns == 1 and actual.moogles == 1)
-    end)
-
-    it('allows T5 to start reset and complete the treant event', function()
-        local testXi, actual = fixture()
-        local player = newPlayer(5)
-        testXi.commands.treants.onTrigger(player, 'start')
-        assert(actual.vars['[TreantEvent]Started'] == 1000 and #actual.sends == 2)
-        testXi.commands.treants.onTrigger(player, 'reset')
-        assert(actual.vars['[TreantEvent]Started'] == 0 and actual.vars['[TreantEvent]Complete'] == 0)
-        assert(#actual.sends == 4)
-        testXi.commands.treants.onTrigger(player, 'complete')
-        assert(actual.vars['[TreantEvent]Started'] == 1000 and actual.vars['[TreantEvent]Complete'] == 1000)
-        assert(actual.vars['[TreantEvent]Dead_' .. xi.zone.WEST_RONFAURE] == 1000 and #actual.sends == 6)
-    end)
-
-    it('rejects unknown treant actions without changing the event', function()
-        local testXi, actual = fixture()
-        for _, action in ipairs({ 'START', 'spawn extra', 'reset;complete' }) do
-            local player = newPlayer(5)
-            testXi.commands.treants.onTrigger(player, action)
-            assert(#player.messages == 1 and player.messages[1][1]:find('Usage:', 1, true))
-        end
-
-        assert(#actual.writes == 0 and #actual.sends == 0 and actual.spawns == 0 and actual.moogles == 0)
     end)
 end)

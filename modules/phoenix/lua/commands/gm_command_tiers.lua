@@ -240,7 +240,6 @@ local commandTiers =
         'reloadnavmesh',
         'reloadquest',
         'reloadrecipes',
-        'treants',
         'updateconquest',
     },
 }

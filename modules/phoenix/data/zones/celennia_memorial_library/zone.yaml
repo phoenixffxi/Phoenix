@@ -1,4 +1,3 @@
-# Mazurka usable in towns and fields only, before the September 8, 2010 update.
-# Source: https://www.bg-wiki.com/ffxi/Version_Update_(09/08/2010)
+# Phoenix: enable /yell (send and receive) in Celennia Memorial Library.
 
-misc: [mazurka, los_player_block]
+misc: [mazurka, los_player_block, yell]
