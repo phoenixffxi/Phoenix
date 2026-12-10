@@ -25,6 +25,7 @@
 
 #include "common/types/cached.h"
 #include "common/types/maybe.h"
+#include "data/enums/mob_skill.h"
 
 enum class FollowType : uint8
 {
@@ -47,17 +48,17 @@ public:
     void Despawn() override;
     void Reset() override;
 
-    virtual auto MobSkill(EntityId target, uint16 wsid, Maybe<timer::duration> castTimeOverride) -> bool;
+    virtual auto MobSkill(EntityId target, xi::MobSkill wsid, Maybe<timer::duration> castTimeOverride) -> bool;
     auto         Ability(EntityId target, uint16 abilityid) -> bool override;
     auto         MobSkill(int listId = 0) -> bool;
-    auto         TryMobSkill(uint16 skillId, CBattleEntity* PTarget) -> bool;
+    auto         TryMobSkill(xi::MobSkill skillId, CBattleEntity* PTarget) -> bool;
     auto         TryCastSpell() -> bool;
     auto         TrySpecialSkill() -> bool;
     auto         CanFollowTarget(CBattleEntity*) const -> bool;
     auto         CanAggroTarget(CBattleEntity*) const -> bool;
     void         TapDeaggroTime();
     void         TapDeclaimTime();
-    auto         Cast(EntityId target, SpellID spellid) -> bool override;
+    auto         Cast(EntityId target, xi::Spell spellid) -> bool override;
     void         SetFollowTarget(CBaseEntity* PTarget, FollowType followType);
     auto         HasFollowTarget() const -> bool;
     void         ClearFollowTarget();
@@ -72,7 +73,7 @@ protected:
     auto         CheckLock(CBattleEntity* PTarget) const -> bool;
     auto         CheckDetection(CBattleEntity* PTarget) -> bool;
     virtual auto CanCastSpells(IgnoreRecastsAndCosts ignoreRecastsAndCosts) -> bool;
-    void         CastSpell(SpellID spellid);
+    void         CastSpell(xi::Spell spellid);
     virtual void Move();
     virtual auto DoCombatTick(timer::time_point tick) -> Task<void>;
     virtual auto DoBuffTick() -> bool;
@@ -110,7 +111,7 @@ private:
     struct IdleBuff
     {
         CBattleEntity* PTarget;
-        SpellID        spellId;
+        xi::Spell      spellId;
     };
 
     struct BuffAllies

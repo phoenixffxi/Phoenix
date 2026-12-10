@@ -9691,7 +9691,7 @@ auto CLuaBaseEntity::getSpentJobPoints() -> uint16
 /************************************************************************
  *  Function: getJobPointLevel()
  *  Purpose : Returns the current value a specific job point
- *  Example : player:getJobPointLevel(JP_MIGHTY_STRIKES_EFFECT)
+ *  Example : player:getJobPointLevel(xi.jp.MIGHTY_STRIKES_EFFECT)
  *  Notes   :
  ************************************************************************/
 auto CLuaBaseEntity::getJobPointLevel(uint16 jpType) -> uint8
@@ -9699,7 +9699,7 @@ auto CLuaBaseEntity::getJobPointLevel(uint16 jpType) -> uint8
     if (m_PBaseEntity->objtype == TYPE_PC)
     {
         CCharEntity* PChar = static_cast<CCharEntity*>(m_PBaseEntity);
-        return PChar->PJobPoints->GetJobPointValue(static_cast<JOBPOINT_TYPE>(jpType));
+        return PChar->PJobPoints->GetJobPointValue(static_cast<xi::JobPoint>(jpType));
     }
 
     return 0;
@@ -9823,7 +9823,7 @@ void CLuaBaseEntity::masterJob()
     auto jpCategory = 0x020 * static_cast<uint8>(PChar->GetMJob());
     for (auto i = jpCategory; i < jpCategory + 0xA; i++)
     {
-        auto points       = PChar->PJobPoints->GetJobPointType((JOBPOINT_TYPE)i);
+        auto points       = PChar->PJobPoints->GetJobPointType(static_cast<xi::JobPoint>(i));
         auto pointsNeeded = 20 - points->value;
         auto currentJP    = PChar->PJobPoints->GetJobPoints();
 
@@ -9831,7 +9831,7 @@ void CLuaBaseEntity::masterJob()
         {
             auto cost = JobPointCost(points->value);
             PChar->PJobPoints->SetJobPoints(currentJP + cost);
-            PChar->PJobPoints->RaiseJobPoint((JOBPOINT_TYPE)i);
+            PChar->PJobPoints->RaiseJobPoint(static_cast<xi::JobPoint>(i));
         }
     }
 
@@ -11603,7 +11603,7 @@ auto CLuaBaseEntity::canLearnSpell(uint16 spellID) -> uint32
     {
         Message = 96;
     }
-    else if (!spell::CanUseSpell(PChar, static_cast<SpellID>(spellID)))
+    else if (!spell::CanUseSpell(PChar, static_cast<xi::Spell>(spellID)))
     {
         Message = 95;
     }
@@ -17557,7 +17557,7 @@ void CLuaBaseEntity::reduceBurden(const float percentReduction, const sol::objec
     {
         uint8 intReduction = (intReductionObj != sol::lua_nil) ? intReductionObj.as<uint8>() : 0;
 
-        burden[i] = (uint8)std::max(0.0f, burden[i] * (1 - ((percentReduction / 100) - PEntity->PJobPoints->GetJobPointValue(JP_COOLDOWN_EFFECT))) - intReduction);
+        burden[i] = (uint8)std::max(0.0f, burden[i] * (1 - ((percentReduction / 100) - PEntity->PJobPoints->GetJobPointValue(xi::JobPoint::CooldownEffect))) - intReduction);
     }
 
     PAutomaton->setBurdenArray(burden);
@@ -19064,17 +19064,17 @@ auto CLuaBaseEntity::getBattleTime() -> uint32
  *  Example : mob:getCrystalElement()
  *  Notes   :
  ************************************************************************/
-auto CLuaBaseEntity::getCrystalElement() const -> ELEMENT
+auto CLuaBaseEntity::getCrystalElement() const -> xi::Element
 {
     const auto* PMob = dynamic_cast<CMobEntity*>(m_PBaseEntity);
 
     if (!PMob)
     {
         ShowWarning("Invalid Entity (NPC: %s) calling function.", m_PBaseEntity->getName());
-        return ELEMENT_NONE;
+        return xi::Element::None;
     }
 
-    return static_cast<ELEMENT>(PMob->m_Element);
+    return static_cast<xi::Element>(PMob->m_Element);
 }
 
 /************************************************************************
@@ -19083,7 +19083,7 @@ auto CLuaBaseEntity::getCrystalElement() const -> ELEMENT
  *  Example : mob:getCrystalElement(xi.element.FIRE)
  *  Notes   :
  ************************************************************************/
-void CLuaBaseEntity::setCrystalElement(ELEMENT crystalElement)
+void CLuaBaseEntity::setCrystalElement(xi::Element crystalElement)
 {
     auto* PMob = dynamic_cast<CMobEntity*>(m_PBaseEntity);
 
@@ -19093,7 +19093,7 @@ void CLuaBaseEntity::setCrystalElement(ELEMENT crystalElement)
         return;
     }
 
-    PMob->m_Element = crystalElement;
+    PMob->m_Element = std::to_underlying(crystalElement);
 }
 
 /************************************************************************
@@ -19337,8 +19337,8 @@ void CLuaBaseEntity::castSpell(const sol::object& spell, const sol::object& enti
 {
     if (spell != sol::lua_nil)
     {
-        SpellID spellid = spell.as<SpellID>();
-        uint16  targid  = 0;
+        xi::Spell spellid = spell.as<xi::Spell>();
+        uint16    targid  = 0;
 
         if (entity != sol::lua_nil)
         {
@@ -19452,7 +19452,7 @@ void CLuaBaseEntity::useMobAbility(sol::variadic_args va)
         return;
     }
 
-    auto     skillid{ va.get<uint16>(0) };
+    auto     skillid{ va.get<xi::MobSkill>(0) };
     EntityId targetId{};
     auto*    PMobSkill{ battleutils::GetMobSkill(skillid) };
 
@@ -19588,17 +19588,17 @@ void CLuaBaseEntity::usePetAbility(uint16 skillId, const sol::object& target) co
 
 /************************************************************************
  *  Function: getAbilityDistance()
- *  Purpose : Returns the distance for a specified ability from mob_skills
- *  Example : mob:getAbilityDistance(740)
+ *  Purpose : Returns the distance for a specified ability from data/mob_skills.yaml
+ *  Example : mob:getAbilityDistance(xi.mobSkill.KICK_OUT)
  *  Notes   : Uses Ability ID Only
  ************************************************************************/
-auto CLuaBaseEntity::getAbilityDistance(uint16 skillID) -> float
+auto CLuaBaseEntity::getAbilityDistance(const xi::MobSkill skillID) -> float
 {
     auto* PMobSkill = battleutils::GetMobSkill(skillID);
 
     if (PMobSkill == nullptr)
     {
-        ShowWarning("Invalid SkillID (%d) returned null, returning 0 for distance.", skillID);
+        ShowWarning("Invalid SkillID (%d) returned null, returning 0 for distance.", std::to_underlying(skillID));
         return 0.0f;
     }
 
@@ -19631,7 +19631,7 @@ auto CLuaBaseEntity::hasTPMoves() -> bool
         skillListID = PMob->m_MobSkillList;
     }
 
-    const std::vector<uint16>& MobSkills = battleutils::GetMobSkillList(skillListID);
+    const auto& MobSkills = battleutils::GetMobSkillList(skillListID);
     return !MobSkills.empty();
 }
 

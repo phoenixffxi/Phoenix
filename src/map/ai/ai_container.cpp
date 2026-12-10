@@ -63,7 +63,7 @@ CAIContainer::CAIContainer(CBaseEntity*                   entity,
 {
 }
 
-auto CAIContainer::Cast(const EntityId& target, SpellID spellid) const -> bool
+auto CAIContainer::Cast(const EntityId& target, xi::Spell spellid) const -> bool
 {
     if (Controller)
     {
@@ -108,7 +108,7 @@ auto CAIContainer::WeaponSkill(const EntityId& target, const uint16 wsid) const 
     return false;
 }
 
-auto CAIContainer::MobSkill(const EntityId& target, const uint16 wsid, const Maybe<timer::duration> castTimeOverride) const -> bool
+auto CAIContainer::MobSkill(const EntityId& target, const xi::MobSkill wsid, const Maybe<timer::duration> castTimeOverride) const -> bool
 {
     auto* AIController = dynamic_cast<CMobController*>(Controller.get());
     if (AIController)
@@ -224,7 +224,7 @@ auto CAIContainer::Internal_Engage(EntityId target) -> bool
     return false;
 }
 
-auto CAIContainer::Internal_Cast(EntityId target, SpellID spellid) -> bool
+auto CAIContainer::Internal_Cast(EntityId target, xi::Spell spellid) -> bool
 {
     auto* entity = dynamic_cast<CBattleEntity*>(PEntity);
     if (entity)
@@ -283,7 +283,7 @@ auto CAIContainer::Internal_WeaponSkill(const EntityId& target, uint16 wsid) -> 
     return false;
 }
 
-auto CAIContainer::Internal_MobSkill(const EntityId& target, uint16 wsid, Maybe<timer::duration> castTimeOverride, Maybe<uint16> tpCostOverride) -> bool
+auto CAIContainer::Internal_MobSkill(const EntityId& target, xi::MobSkill wsid, Maybe<timer::duration> castTimeOverride, Maybe<uint16> tpCostOverride) -> bool
 {
     auto* entity = dynamic_cast<CBattleEntity*>(PEntity);
     if (entity)
