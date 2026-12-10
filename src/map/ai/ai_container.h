@@ -27,6 +27,7 @@
 #include <vector>
 
 #include "ai/controllers/controller.h"
+#include "data/enums/mob_skill.h"
 #include "entities/base_entity.h"
 #include "helpers/action_queue.h"
 #include "helpers/event_handler.h"
@@ -52,12 +53,12 @@ public:
 
     DISALLOW_COPY_AND_MOVE(CAIContainer);
 
-    auto Cast(const EntityId& target, SpellID spellid) const -> bool;
+    auto Cast(const EntityId& target, xi::Spell spellid) const -> bool;
     auto Engage(const EntityId& target) const -> bool;
     auto ChangeTarget(const EntityId& target) const -> bool;
     auto Disengage() const -> bool;
     auto WeaponSkill(const EntityId& target, uint16 wsid) const -> bool;
-    auto MobSkill(const EntityId& target, uint16 wsid, Maybe<timer::duration> castTimeOverride) const -> bool;
+    auto MobSkill(const EntityId& target, xi::MobSkill wsid, Maybe<timer::duration> castTimeOverride) const -> bool;
     auto PetSkill(const EntityId& target, uint16 wsid) const -> bool;
     auto Ability(const EntityId& target, uint16 abilityid) const -> bool;
     auto RangedAttack(const EntityId& target) const -> bool;
@@ -71,11 +72,11 @@ public:
     //
 
     auto Internal_Engage(EntityId target) -> bool;
-    auto Internal_Cast(EntityId target, SpellID spellid) -> bool;
+    auto Internal_Cast(EntityId target, xi::Spell spellid) -> bool;
     auto Internal_ChangeTarget(const EntityId& target) const -> bool;
     auto Internal_Disengage() const -> bool;
     auto Internal_WeaponSkill(const EntityId& target, uint16 wsid) -> bool;
-    auto Internal_MobSkill(const EntityId& target, uint16 wsid, Maybe<timer::duration> castTimeOverride, Maybe<uint16> tpCostOverride = std::nullopt) -> bool;
+    auto Internal_MobSkill(const EntityId& target, xi::MobSkill wsid, Maybe<timer::duration> castTimeOverride, Maybe<uint16> tpCostOverride = std::nullopt) -> bool;
     auto Internal_PetSkill(const EntityId& target, uint16 abilityid) -> bool;
     auto Internal_Ability(const EntityId& target, uint16 abilityid) -> bool;
     auto Internal_RangedAttack(const EntityId& target) -> bool;

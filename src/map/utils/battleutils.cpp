@@ -47,6 +47,7 @@
 #include "attackutils.h"
 #include "charutils.h"
 #include "data/datasets/animation_locks/dataset.h"
+#include "data/datasets/mob_skills/dataset.h"
 #include "data/datasets/skills/dataset.h"
 #include "data/datasets/weapon_skills/dataset.h"
 #include "data/enums/claim_type.h"
@@ -102,7 +103,8 @@ std::array<CMobSkill*, MAX_MOBSKILL_ID>       g_PMobSkillList;    // List of mob
 HashMap<uint32, CPetSkill*>                   g_PPetSkillList;    // List of pet skills
 
 std::array<std::list<CWeaponSkill*>, MAX_SKILLTYPE> g_PWeaponSkillsList;
-HashMap<uint16, std::vector<uint16>>                g_PMobSkillLists; // List of mob skills defined from mob_skill_lists.sql
+HashMap<uint16, std::vector<xi::MobSkill>>          g_PMobSkillLists; // List of mob skills defined from mob_skill_lists.sql
+xi::data::AnimationLocks                            g_AnimationLocks; // Caster lock per animation, for mob skills resolved when they finish
 
 } // namespace
 
@@ -206,53 +208,83 @@ void LoadWeaponSkillsList()
 
 void LoadMobSkillsList()
 {
-    // Load all mob skills
-    auto rset = db::preparedStmt("SELECT mob_skill_id, mob_anim_id, mob_skill_name, "
-                                 "mob_skill_aoe, mob_skill_aoe_radius, mob_skill_distance, mob_anim_time, mob_prepare_time, "
-                                 "mob_valid_targets, mob_skill_flag, mob_skill_param, knockback, primary_sc, secondary_sc, tertiary_sc "
-                                 "FROM mob_skills");
-    FOR_DB_MULTIPLE_RESULTS(rset)
+    g_AnimationLocks     = xi::data::loadDataset<xi::data::datasets::animation_locks::Dataset>();
+    const auto mobSkills = xi::data::loadDataset<xi::data::datasets::mob_skills::Dataset>();
+
+    for (const auto& entry : mobSkills.Skills)
     {
-        const auto mobSkillId = rset->get<uint16>("mob_skill_id");
+        const auto mobSkillId = std::to_underlying(entry.Id);
         if (mobSkillId >= MAX_MOBSKILL_ID)
         {
             ShowErrorFmt("mob_skill_id {} is out of range, MAX_MOBSKILL_ID is {}. Skipping.", mobSkillId, MAX_MOBSKILL_ID);
             continue;
         }
 
-        auto* PMobSkill = new CMobSkill(mobSkillId);
+        auto* PMobSkill = new CMobSkill(entry.Id);
 
-        PMobSkill->setAnimationID(rset->get<uint16>("mob_anim_id"));
-        PMobSkill->setName(rset->get<std::string>("mob_skill_name"));
-        PMobSkill->setAoe(rset->get<uint8>("mob_skill_aoe"));
-        PMobSkill->setAoeRadius(rset->get<float>("mob_skill_aoe_radius"));
-        PMobSkill->setDistance(rset->get<float>("mob_skill_distance"));
-        PMobSkill->setAnimationTime(std::chrono::milliseconds(rset->get<uint32>("mob_anim_time")));
-        PMobSkill->setActivationTime(std::chrono::milliseconds(rset->get<uint32>("mob_prepare_time")));
-        auto validTargets = rset->get<xi::TargetType>("mob_valid_targets");
-        if ((validTargets & xi::TargetType::Self) != xi::TargetType::None && (validTargets & xi::TargetType::Enemy) != xi::TargetType::None)
+        PMobSkill->setAnimationID(entry.Animation);
+        PMobSkill->setName(entry.Name);
+        PMobSkill->setDistance(entry.Range);
+        if (const auto& aoe = entry.Aoe)
         {
-            ShowWarningFmt("Mob skill {} ({}) has both TARGET_SELF and TARGET_ENEMY set", PMobSkill->getName(), PMobSkill->getID());
+            if (const auto* sphere = std::get_if<xi::data::AoeSphereData>(&aoe->Shape))
+            {
+                auto origin = AOE_RADIUS::TARGET;
+                if (sphere->Origin == xi::SphereOrigin::Caster)
+                {
+                    origin = AOE_RADIUS::ATTACKER;
+                }
+
+                PMobSkill->setAoe(static_cast<uint8>(origin));
+                PMobSkill->setAoeRadius(sphere->Radius);
+            }
+            else
+            {
+                const auto& cone = std::get<xi::data::AoeConeData>(aoe->Shape);
+                if (cone.Origin == xi::ConeOrigin::Front)
+                {
+                    PMobSkill->setAoe(CONE);
+                }
+                else
+                {
+                    PMobSkill->setAoe(REAR_CONE);
+                }
+
+                PMobSkill->setAoeRadius(cone.Distance);
+            }
         }
-        PMobSkill->setValidTargets(validTargets);
-        PMobSkill->setFlag(rset->get<uint16>("mob_skill_flag"));
-        PMobSkill->setParam(rset->get<int16>("mob_skill_param"));
-        PMobSkill->setKnockback(rset->get<Knockback>("knockback"));
-        PMobSkill->setPrimarySkillchain(rset->get<uint8>("primary_sc"));
-        PMobSkill->setSecondarySkillchain(rset->get<uint8>("secondary_sc"));
-        PMobSkill->setTertiarySkillchain(rset->get<uint8>("tertiary_sc"));
+
+        PMobSkill->setActivationTime(entry.ReadyTime);
+        if ((entry.Target & xi::TargetType::Self) != xi::TargetType::None && (entry.Target & xi::TargetType::Enemy) != xi::TargetType::None)
+        {
+            ShowWarningFmt("Mob skill {} ({}) has both TARGET_SELF and TARGET_ENEMY set", PMobSkill->getName(), mobSkillId);
+        }
+        PMobSkill->setValidTargets(entry.Target);
+        PMobSkill->setFlag(entry.Flags);
+        PMobSkill->setParam(entry.Param);
+        PMobSkill->setKnockback(entry.Knockback);
+
+        std::array<uint8, 3> skillchains{};
+        for (std::size_t index = 0; index < entry.Skillchain.size(); ++index)
+        {
+            skillchains[index] = std::to_underlying(entry.Skillchain[index]);
+        }
+
+        PMobSkill->setPrimarySkillchain(skillchains[0]);
+        PMobSkill->setSecondarySkillchain(skillchains[1]);
+        PMobSkill->setTertiarySkillchain(skillchains[2]);
         PMobSkill->setMsg(xi::MsgBasic::Damage); // standard damage message. Scripters will change this.
-        g_PMobSkillList[PMobSkill->getID()] = PMobSkill;
+        g_PMobSkillList[mobSkillId] = PMobSkill;
 
         auto filename = fmt::format("./scripts/actions/mobskills/{}.lua", PMobSkill->getName());
         luautils::LoadLuaObjectFromFile(filename);
     }
 
-    rset = db::preparedStmt("SELECT skill_list_id, mob_skill_id FROM mob_skill_lists");
+    const auto rset = db::preparedStmt("SELECT skill_list_id, mob_skill_id FROM mob_skill_lists");
     FOR_DB_MULTIPLE_RESULTS(rset)
     {
         const auto skillListId = rset->get<uint16>("skill_list_id");
-        auto       skillId     = rset->get<uint16>("mob_skill_id");
+        const auto skillId     = rset->get<xi::MobSkill>("mob_skill_id");
 
         g_PMobSkillLists[skillListId].emplace_back(skillId);
     }
@@ -447,13 +479,13 @@ auto GetWeaponSkills(uint8 skill) -> const std::list<CWeaponSkill*>&
  *                                                                       *
  ************************************************************************/
 
-auto GetMobSkill(uint16 SkillID) -> CMobSkill*
+auto GetMobSkill(const xi::MobSkill skillId) -> CMobSkill*
 {
-    if (SkillID < g_PMobSkillList.size())
+    if (const auto index = std::to_underlying(skillId); index < g_PMobSkillList.size())
     {
         // False positive: this is CMobSkill*, so it's OK
         // cppcheck-suppress CastIntegerToAddressAtReturn
-        return g_PMobSkillList[SkillID];
+        return g_PMobSkillList[index];
     }
     else
     {
@@ -485,16 +517,21 @@ auto GetPetSkill(uint16 SkillID) -> CPetSkill*
  *                                                                       *
  ************************************************************************/
 
-auto GetMobSkillList(uint16 ListID) -> const std::vector<uint16>&
+auto GetMobSkillList(const uint16 listId) -> const std::vector<xi::MobSkill>&
 {
-    return g_PMobSkillLists[ListID];
+    return g_PMobSkillLists[listId];
+}
+
+auto GetAnimationLock(const ActionCategory category, const uint16 animation) -> Maybe<timer::duration>
+{
+    return g_AnimationLocks.find(category, animation);
 }
 
 namespace
 {
 
 // TODO: Apply fire in generous quantities. Replace with existing lua functions.
-auto CalculateEnspellDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, uint8 Tier, uint8 element, CItemWeapon* pWeaponHit) -> int32
+auto CalculateEnspellDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, uint8 Tier, xi::Element element, CItemWeapon* pWeaponHit) -> int32
 {
     int32 damage = 0;
 
@@ -567,7 +604,7 @@ auto CalculateEnspellDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, 
         }
         else
         {
-            if (element == ELEMENT_DARK)
+            if (element == xi::Element::Dark)
             {
                 PAttacker->StatusEffectContainer->DelStatusEffect(xi::StatusEffect::Endark);
             }
@@ -697,7 +734,7 @@ auto CalculateEnspellDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, 
         PChar->GetMJob() == xi::Job::RDM &&
         PAttacker->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Composure) &&
         (Tier == 1 || Tier == 2) &&
-        (element >= 1 && element <= 6))
+        (element >= xi::Element::Fire && element <= xi::Element::Water))
     {
         mult += 2.0f; // +200% => triple
     }
@@ -724,7 +761,7 @@ auto CalculateEnspellDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, 
     xi::Mod     resistarray[8]         = { xi::Mod::FIRE_MEVA, xi::Mod::ICE_MEVA, xi::Mod::WIND_MEVA, xi::Mod::EARTH_MEVA, xi::Mod::THUNDER_MEVA, xi::Mod::WATER_MEVA, xi::Mod::LIGHT_MEVA, xi::Mod::DARK_MEVA };
     bool        obiBonus               = false;
 
-    double half      = (double)(PDefender->getMod(resistarray[element - 1])) / 100;
+    double half      = (double)(PDefender->getMod(resistarray[std::to_underlying(element) - 1])) / 100;
     double quart     = pow(half, 2);
     double eighth    = pow(half, 3);
     double sixteenth = pow(half, 4);
@@ -751,7 +788,7 @@ auto CalculateEnspellDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, 
     if (auto* PChar = dynamic_cast<CCharEntity*>(PAttacker))
     {
         CItemEquipment* waist = PChar->getEquip(SLOT_WAIST);
-        if (waist && waist->getID() == obi[element - 1])
+        if (waist && waist->getID() == obi[std::to_underlying(element) - 1])
         {
             obiBonus = true;
         }
@@ -761,34 +798,34 @@ auto CalculateEnspellDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, 
         // mobs random multiplier
         dBonus += xirand::GetRandomNumber(100) / 1000.0f;
     }
-    if (WeekDay == strongDay[element - 1] && (obiBonus || xirand::GetRandomNumber(100) < 33))
+    if (WeekDay == strongDay[std::to_underlying(element) - 1] && (obiBonus || xirand::GetRandomNumber(100) < 33))
     {
         dBonus += 0.1f;
     }
-    else if (WeekDay == weakDay[element - 1] && (obiBonus || xirand::GetRandomNumber(100) < 33))
+    else if (WeekDay == weakDay[std::to_underlying(element) - 1] && (obiBonus || xirand::GetRandomNumber(100) < 33))
     {
         dBonus -= 0.1f;
     }
-    if (weather == strongWeatherSingle[element - 1] && (obiBonus || xirand::GetRandomNumber(100) < 33))
+    if (weather == strongWeatherSingle[std::to_underlying(element) - 1] && (obiBonus || xirand::GetRandomNumber(100) < 33))
     {
         dBonus += 0.1f;
     }
-    else if (weather == strongWeatherDouble[element - 1] && (obiBonus || xirand::GetRandomNumber(100) < 33))
+    else if (weather == strongWeatherDouble[std::to_underlying(element) - 1] && (obiBonus || xirand::GetRandomNumber(100) < 33))
     {
         dBonus += 0.25f;
     }
-    else if (weather == weakWeatherSingle[element - 1] && (obiBonus || xirand::GetRandomNumber(100) < 33))
+    else if (weather == weakWeatherSingle[std::to_underlying(element) - 1] && (obiBonus || xirand::GetRandomNumber(100) < 33))
     {
         dBonus -= 0.1f;
     }
-    else if (weather == weakWeatherDouble[element - 1] && (obiBonus || xirand::GetRandomNumber(100) < 33))
+    else if (weather == weakWeatherDouble[std::to_underlying(element) - 1] && (obiBonus || xirand::GetRandomNumber(100) < 33))
     {
         dBonus -= 0.25f;
     }
 
     damage = (int32)(damage * resist);
     damage = (int32)(damage * dBonus);
-    damage = MagicDmgTaken(PDefender, damage, (ELEMENT)(element));
+    damage = MagicDmgTaken(PDefender, damage, element);
 
     if (damage > 0)
     {
@@ -812,7 +849,7 @@ auto CalculateEnspellDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, 
 
 auto CalculateSpikeDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_result_t* Action, uint16 damageTaken) -> int32
 {
-    auto  spikeElement = static_cast<ELEMENT>(static_cast<uint8>(GetSpikesDamageType(Action->spikesEffect)) - (uint8)xi::DamageType::Elemental);
+    auto  spikeElement = static_cast<xi::Element>(static_cast<uint8>(GetSpikesDamageType(Action->spikesEffect)) - std::to_underlying(xi::DamageType::Elemental));
     int32 damage       = Action->spikesParam;
 
     if (PDefender->getMod(xi::Mod::SPIKES_DMG_BONUS) > 0)
@@ -826,10 +863,10 @@ auto CalculateSpikeDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, ac
         damage = damageTaken;
     }
 
-    if (static_cast<uint8>(Action->spikesEffect) > static_cast<uint8>(ELEMENT::ELEMENT_DARK))
+    if (static_cast<uint8>(Action->spikesEffect) > static_cast<uint8>(xi::Element::Dark))
     {
         ShowWarningFmt("CalculateSpikeDamage: Spike Element from PDefender ({}, id {}) out of range, got {}. Setting to Fire.", PDefender->getName(), PDefender->id, static_cast<int32>(spikeElement));
-        spikeElement = ELEMENT::ELEMENT_FIRE;
+        spikeElement = xi::Element::Fire;
     }
 
     damage = MagicDmgTaken(PAttacker, damage, spikeElement); // apply MDT/MDT2/DT, liement to whoever is taking damage
@@ -1414,7 +1451,7 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
             if (auto* PChar = dynamic_cast<CCharEntity*>(PAttacker))
             {
                 absorbed += (int32)floor(
-                    absorbed * 0.02f * PChar->PJobPoints->GetJobPointValue(JP_BLOOD_WEAPON_EFFECT));
+                    absorbed * 0.02f * PChar->PJobPoints->GetJobPointValue(xi::JobPoint::BloodWeaponEffect));
             }
 
             Action->addEffectParam = PAttacker->addHP(absorbed);
@@ -1431,7 +1468,7 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
             int              highestRuneCount  = PAttacker->StatusEffectContainer->GetEffectsCount(highestRuneEffect);
 
             xi::DamageType damageType = xi::DamageType::None;
-            int            element    = 0;
+            xi::Element    element    = xi::Element::None;
 
             if (highestRuneCount == 1) // only have unique or one rune, set element to newest.
             {
@@ -1464,7 +1501,7 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
         {
             Action->additionalEffect = ActionProcAddEffect::LightDamage;
             Action->addEffectMessage = xi::MsgBasic::AddEffectAdditionalDamage;
-            Action->addEffectParam   = CalculateEnspellDamage(PAttacker, PDefender, 2, 7, weapon);
+            Action->addEffectParam   = CalculateEnspellDamage(PAttacker, PDefender, 2, xi::Element::Light, weapon);
 
             if (Action->addEffectParam < 0)
             {
@@ -1480,18 +1517,18 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
             {
                 // Enlight II and Endark II currently not implemented; may vary
                 Action->additionalEffect = enspell_subeffects[enspell - 9];
-                Action->addEffectParam   = CalculateEnspellDamage(PAttacker, PDefender, 2, enspell - 8, weapon);
+                Action->addEffectParam   = CalculateEnspellDamage(PAttacker, PDefender, 2, static_cast<xi::Element>(enspell - 8), weapon);
             }
             else if (enspell <= ENSPELL_I_DARK) // Tier I elemental enspell
             {
                 Action->additionalEffect = enspell_subeffects[enspell - 1];
                 if (enspell >= ENSPELL_I_LIGHT) // Enlight or Endark
                 {
-                    Action->addEffectParam = CalculateEnspellDamage(PAttacker, PDefender, 3, enspell, weapon);
+                    Action->addEffectParam = CalculateEnspellDamage(PAttacker, PDefender, 3, static_cast<xi::Element>(enspell), weapon);
                 }
                 else
                 {
-                    Action->addEffectParam = CalculateEnspellDamage(PAttacker, PDefender, 1, enspell, weapon);
+                    Action->addEffectParam = CalculateEnspellDamage(PAttacker, PDefender, 1, static_cast<xi::Element>(enspell), weapon);
                 }
             }
 
@@ -3009,76 +3046,13 @@ auto GetEcosystemStrongAgainst(const xi::Ecosystem ecosystem) -> xi::Ecosystem
     return strongAgainst[std::to_underlying(ecosystem)];
 }
 
-/************************************************************************
- *                                                                       *
- *  Returns the number of hits for multihit weapons if applicable        *
- *  (Keeping this for backwards compatibility with the old system)       *
- *                                                                       *
- ************************************************************************/
-
-auto CheckMultiHits(CBattleEntity* PEntity, CItemWeapon* PWeapon) -> uint8
+// hasso zanshin and seigan counters use (25 + ZANSHIN_CAP)% of the zanshin rate
+auto GetCappedZanshinRate(CBattleEntity* PEntity) -> uint16
 {
-    if (!PWeapon)
-    {
-        return 0;
-    }
+    const int32 zanshin = std::clamp(PEntity->getMod(xi::Mod::ZANSHIN) + GetMeritValue(PEntity, xi::Merit::ZanshinAttackRate), 0, 100);
+    const int32 cap     = std::max(0, 25 + PEntity->getMod(xi::Mod::ZANSHIN_CAP));
 
-    // checking players weapon hit count
-    uint8 num = PWeapon->getHitCount();
-
-    int16 tripleAttack = PEntity->getMod(xi::Mod::TRIPLE_ATTACK);
-    int16 doubleAttack = PEntity->getMod(xi::Mod::DOUBLE_ATTACK);
-    int16 quadAttack   = PEntity->getMod(xi::Mod::QUAD_ATTACK);
-
-    // check for merit upgrades
-    if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
-    {
-        // merit chance only applies if player has the job trait
-        if (charutils::hasTrait(PChar, xi::Trait::TripleAttack))
-        {
-            tripleAttack += PChar->PMeritPoints->GetMeritValue(xi::Merit::TripleAttackRate, PChar);
-        }
-        if (charutils::hasTrait(PChar, xi::Trait::DoubleAttack))
-        {
-            doubleAttack += PChar->PMeritPoints->GetMeritValue(xi::Merit::DoubleAttackRate, PChar);
-        }
-    }
-
-    quadAttack   = std::clamp<int16>(quadAttack, 0, 100);
-    doubleAttack = std::clamp<int16>(doubleAttack, 0, 100);
-    tripleAttack = std::clamp<int16>(tripleAttack, 0, 100);
-
-    if (xirand::GetRandomNumber(100) < quadAttack)
-    {
-        num += 3;
-    }
-    else if (xirand::GetRandomNumber(100) < tripleAttack)
-    {
-        num += 2;
-    }
-    else if (xirand::GetRandomNumber(100) < doubleAttack)
-    {
-        num += 1;
-    }
-
-    // Hasso Zanshin bonus: requires HASSO_ZANSHIN_BONUS mod (applied by Hasso effect when SAM is main job)
-    if (PEntity->getMod(xi::Mod::HASSO_ZANSHIN_BONUS) > 0)
-    {
-        if (PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Hasso))
-        {
-            uint16 zanshin = PEntity->getMod(xi::Mod::ZANSHIN);
-            if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
-            {
-                zanshin += PChar->PMeritPoints->GetMeritValue(xi::Merit::ZanshinAttackRate, PChar);
-            }
-
-            if (xirand::GetRandomNumber(100) < (zanshin / 4))
-            {
-                num++;
-            }
-        }
-    }
-    return std::min<uint8>(num, 8);
+    return static_cast<uint16>(zanshin * cap / 100);
 }
 
 /************************************************************************
@@ -3488,28 +3462,28 @@ auto GetSkillChainEffect(const CBattleEntity* PDefender, uint8 primary, uint8 se
     return ActionProcSkillChain::None;
 }
 
-auto GetSkillchainMagicElement(xi::SkillchainType skillchain) -> std::vector<ELEMENT>
+auto GetSkillchainMagicElement(xi::SkillchainType skillchain) -> std::vector<xi::Element>
 {
-    static const HashMap<xi::SkillchainType, std::vector<ELEMENT>> resonanceToElement = {
+    static const HashMap<xi::SkillchainType, std::vector<xi::Element>> resonanceToElement = {
         { xi::SkillchainType::None, {} },
-        { xi::SkillchainType::Transfixion, { ELEMENT_LIGHT } },
-        { xi::SkillchainType::Compression, { ELEMENT_DARK } },
-        { xi::SkillchainType::Liquefaction, { ELEMENT_FIRE } },
-        { xi::SkillchainType::Scission, { ELEMENT_EARTH } },
-        { xi::SkillchainType::Reverberation, { ELEMENT_WATER } },
-        { xi::SkillchainType::Detonation, { ELEMENT_WIND } },
-        { xi::SkillchainType::Induration, { ELEMENT_ICE } },
-        { xi::SkillchainType::Impaction, { ELEMENT_THUNDER } },
+        { xi::SkillchainType::Transfixion, { xi::Element::Light } },
+        { xi::SkillchainType::Compression, { xi::Element::Dark } },
+        { xi::SkillchainType::Liquefaction, { xi::Element::Fire } },
+        { xi::SkillchainType::Scission, { xi::Element::Earth } },
+        { xi::SkillchainType::Reverberation, { xi::Element::Water } },
+        { xi::SkillchainType::Detonation, { xi::Element::Wind } },
+        { xi::SkillchainType::Induration, { xi::Element::Ice } },
+        { xi::SkillchainType::Impaction, { xi::Element::Thunder } },
 
-        { xi::SkillchainType::Gravitation, { ELEMENT_DARK, ELEMENT_EARTH } },
-        { xi::SkillchainType::Distortion, { ELEMENT_WATER, ELEMENT_ICE } },
-        { xi::SkillchainType::Fusion, { ELEMENT_LIGHT, ELEMENT_FIRE } },
-        { xi::SkillchainType::Fragmentation, { ELEMENT_WIND, ELEMENT_THUNDER } },
+        { xi::SkillchainType::Gravitation, { xi::Element::Dark, xi::Element::Earth } },
+        { xi::SkillchainType::Distortion, { xi::Element::Water, xi::Element::Ice } },
+        { xi::SkillchainType::Fusion, { xi::Element::Light, xi::Element::Fire } },
+        { xi::SkillchainType::Fragmentation, { xi::Element::Wind, xi::Element::Thunder } },
 
-        { xi::SkillchainType::Light, { ELEMENT_LIGHT, ELEMENT_FIRE, ELEMENT_WIND, ELEMENT_THUNDER } },
-        { xi::SkillchainType::Darkness, { ELEMENT_DARK, ELEMENT_EARTH, ELEMENT_WATER, ELEMENT_ICE } },
-        { xi::SkillchainType::LightIi, { ELEMENT_LIGHT, ELEMENT_FIRE, ELEMENT_WIND, ELEMENT_THUNDER } },
-        { xi::SkillchainType::DarknessIi, { ELEMENT_DARK, ELEMENT_EARTH, ELEMENT_WATER, ELEMENT_ICE } }
+        { xi::SkillchainType::Light, { xi::Element::Light, xi::Element::Fire, xi::Element::Wind, xi::Element::Thunder } },
+        { xi::SkillchainType::Darkness, { xi::Element::Dark, xi::Element::Earth, xi::Element::Water, xi::Element::Ice } },
+        { xi::SkillchainType::LightIi, { xi::Element::Light, xi::Element::Fire, xi::Element::Wind, xi::Element::Thunder } },
+        { xi::SkillchainType::DarknessIi, { xi::Element::Dark, xi::Element::Earth, xi::Element::Water, xi::Element::Ice } }
     };
 
     return resonanceToElement.at(skillchain);
@@ -4458,12 +4432,12 @@ auto CheckAndApplyDamageCap(int32 damage, CBattleEntity* PDefender) -> int32
 }
 
 // TODO: Study using lua functions.
-auto MagicDmgTaken(CBattleEntity* PDefender, int32 damage, ELEMENT element) -> int32
+auto MagicDmgTaken(CBattleEntity* PDefender, int32 damage, xi::Element element) -> int32
 {
     xi::Mod absorb[8]    = { xi::Mod::FIRE_ABSORB, xi::Mod::ICE_ABSORB, xi::Mod::WIND_ABSORB, xi::Mod::EARTH_ABSORB, xi::Mod::LTNG_ABSORB, xi::Mod::WATER_ABSORB, xi::Mod::LIGHT_ABSORB, xi::Mod::DARK_ABSORB };
     xi::Mod nullarray[8] = { xi::Mod::FIRE_NULL, xi::Mod::ICE_NULL, xi::Mod::WIND_NULL, xi::Mod::EARTH_NULL, xi::Mod::LTNG_NULL, xi::Mod::WATER_NULL, xi::Mod::LIGHT_NULL, xi::Mod::DARK_NULL };
 
-    xi::DamageType damageType = static_cast<xi::DamageType>((uint8)xi::DamageType::Elemental + (uint8)element);
+    xi::DamageType damageType = static_cast<xi::DamageType>(std::to_underlying(xi::DamageType::Elemental) + std::to_underlying(element));
 
     // Liement here
     float liement = CheckLiementAbsorb(PDefender, damageType);
@@ -4484,17 +4458,17 @@ auto MagicDmgTaken(CBattleEntity* PDefender, int32 damage, ELEMENT element) -> i
     damage = (int32)(damage * resist);
 
     // Handle damage absorption.
-    if (xirand::GetRandomNumber(100) < PDefender->getMod(xi::Mod::ABSORB_DMG_CHANCE) ||     // All damage.
-        xirand::GetRandomNumber(100) < PDefender->getMod(xi::Mod::MAGIC_ABSORB) ||          // Magical damage
-        (element && xirand::GetRandomNumber(100) < PDefender->getMod(absorb[element - 1]))) // Elemental damage.
+    if (xirand::GetRandomNumber(100) < PDefender->getMod(xi::Mod::ABSORB_DMG_CHANCE) ||                                              // All damage.
+        xirand::GetRandomNumber(100) < PDefender->getMod(xi::Mod::MAGIC_ABSORB) ||                                                   // Magical damage
+        (element != xi::Element::None && xirand::GetRandomNumber(100) < PDefender->getMod(absorb[std::to_underlying(element) - 1]))) // Elemental damage.
     {
         damage = -damage;
     }
 
     // Handle damage nullification.
-    else if (xirand::GetRandomNumber(100) < PDefender->getMod(xi::Mod::NULL_DAMAGE) ||              // All damage.
-             xirand::GetRandomNumber(100) < PDefender->getMod(xi::Mod::NULL_MAGICAL_DAMAGE) ||      // Magical damage
-             (element && xirand::GetRandomNumber(100) < PDefender->getMod(nullarray[element - 1]))) // Elemental damage.
+    else if (xirand::GetRandomNumber(100) < PDefender->getMod(xi::Mod::NULL_DAMAGE) ||                                                       // All damage.
+             xirand::GetRandomNumber(100) < PDefender->getMod(xi::Mod::NULL_MAGICAL_DAMAGE) ||                                               // Magical damage
+             (element != xi::Element::None && xirand::GetRandomNumber(100) < PDefender->getMod(nullarray[std::to_underlying(element) - 1]))) // Elemental damage.
     {
         damage = 0;
     }
@@ -4604,7 +4578,7 @@ void HandleIssekiganEnmityBonus(CBattleEntity* PDefender, CBattleEntity* PAttack
         // JP is known to give 10 VE per point
         // Only give jpBonus if the defender is a player, as mobs don't have job points.
         const auto* PChar   = dynamic_cast<CCharEntity*>(PDefender);
-        uint16      jpBonus = PChar ? PChar->PJobPoints->GetJobPointValue(JP_ISSEKIGAN_EFFECT) * 10 : 0;
+        uint16      jpBonus = PChar ? PChar->PJobPoints->GetJobPointValue(xi::JobPoint::IssekiganEffect) * 10 : 0;
         static_cast<CMobEntity*>(PAttacker)->PEnmityContainer->UpdateEnmity(PDefender, 300, 0 + jpBonus, false, false);
     }
 }
@@ -4871,29 +4845,29 @@ void assistTarget(CCharEntity* PChar, uint16 TargID)
     }
 }
 
-auto GetDayElement() -> ELEMENT
+auto GetDayElement() -> xi::Element
 {
     DAYTYPE weekday = static_cast<DAYTYPE>(vanadiel_time::get_weekday());
     switch (weekday)
     {
         case FIRESDAY:
-            return ELEMENT_FIRE;
+            return xi::Element::Fire;
         case EARTHSDAY:
-            return ELEMENT_EARTH;
+            return xi::Element::Earth;
         case WATERSDAY:
-            return ELEMENT_WATER;
+            return xi::Element::Water;
         case WINDSDAY:
-            return ELEMENT_WIND;
+            return xi::Element::Wind;
         case ICEDAY:
-            return ELEMENT_ICE;
+            return xi::Element::Ice;
         case LIGHTNINGDAY:
-            return ELEMENT_THUNDER;
+            return xi::Element::Thunder;
         case LIGHTSDAY:
-            return ELEMENT_LIGHT;
+            return xi::Element::Light;
         case DARKSDAY:
-            return ELEMENT_DARK;
+            return xi::Element::Dark;
         default:
-            return ELEMENT_NONE;
+            return xi::Element::None;
     }
 }
 
@@ -4966,13 +4940,13 @@ auto GetWeather(CBattleEntity* PEntity, bool ignoreScholar, xi::Weather zoneWeat
     }
 }
 
-auto WeatherMatchesElement(const xi::Weather weather, const uint8 element) -> bool
+auto WeatherMatchesElement(const xi::Weather weather, const xi::Element element) -> bool
 {
     switch (element)
     {
-        case ELEMENT_NONE:
+        case xi::Element::None:
             return false; // Can't match with no element...
-        case ELEMENT_FIRE:
+        case xi::Element::Fire:
             switch (weather)
             {
                 case xi::Weather::HotSpell:
@@ -4982,7 +4956,7 @@ auto WeatherMatchesElement(const xi::Weather weather, const uint8 element) -> bo
                     return false;
             }
             break;
-        case ELEMENT_ICE:
+        case xi::Element::Ice:
             switch (weather)
             {
                 case xi::Weather::Snow:
@@ -4992,7 +4966,7 @@ auto WeatherMatchesElement(const xi::Weather weather, const uint8 element) -> bo
                     return false;
             }
             break;
-        case ELEMENT_WIND:
+        case xi::Element::Wind:
             switch (weather)
             {
                 case xi::Weather::Wind:
@@ -5002,7 +4976,7 @@ auto WeatherMatchesElement(const xi::Weather weather, const uint8 element) -> bo
                     return false;
             }
             break;
-        case ELEMENT_EARTH:
+        case xi::Element::Earth:
             switch (weather)
             {
                 case xi::Weather::DustStorm:
@@ -5012,7 +4986,7 @@ auto WeatherMatchesElement(const xi::Weather weather, const uint8 element) -> bo
                     return false;
             }
             break;
-        case ELEMENT_THUNDER:
+        case xi::Element::Thunder:
             switch (weather)
             {
                 case xi::Weather::Thunder:
@@ -5022,7 +4996,7 @@ auto WeatherMatchesElement(const xi::Weather weather, const uint8 element) -> bo
                     return false;
             }
             break;
-        case ELEMENT_WATER:
+        case xi::Element::Water:
             switch (weather)
             {
                 case xi::Weather::Rain:
@@ -5032,7 +5006,7 @@ auto WeatherMatchesElement(const xi::Weather weather, const uint8 element) -> bo
                     return false;
             }
             break;
-        case ELEMENT_LIGHT:
+        case xi::Element::Light:
             switch (weather)
             {
                 case xi::Weather::Auroras:
@@ -5042,7 +5016,7 @@ auto WeatherMatchesElement(const xi::Weather weather, const uint8 element) -> bo
                     return false;
             }
             break;
-        case ELEMENT_DARK:
+        case xi::Element::Dark:
             switch (weather)
             {
                 case xi::Weather::Gloom:
@@ -5503,13 +5477,13 @@ auto CalculateSpellCastTime(CBattleEntity* PEntity, CMagicState* PMagicState) ->
         cast = std::chrono::floor<std::chrono::milliseconds>(cast * 1.5);
     }
 
-    if (PSpell->getSpellGroup() == SPELLGROUP_BLACK)
+    if (PSpell->getSpellGroup() == xi::SpellGroup::Black)
     {
         if (PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Alacrity))
         {
             uint16 bonus = 0;
             // Only apply Alacrity/celerity mod if the spell element matches the weather.
-            if (battleutils::WeatherMatchesElement(battleutils::GetWeather(PEntity, false), (uint8)PSpell->getElement()))
+            if (battleutils::WeatherMatchesElement(battleutils::GetWeather(PEntity, false), PSpell->getElement()))
             {
                 bonus += PEntity->getMod(xi::Mod::ALACRITY_CELERITY_EFFECT);
             }
@@ -5517,7 +5491,7 @@ auto CalculateSpellCastTime(CBattleEntity* PEntity, CMagicState* PMagicState) ->
             // SCH JP: Stratagem II - 1% reduction in cast time per point
             if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
             {
-                bonus += PChar->PJobPoints->GetJobPointValue(JP_STRATEGEM_EFFECT_II);
+                bonus += PChar->PJobPoints->GetJobPointValue(xi::JobPoint::StratagemEffectIi);
             }
 
             cast -= std::chrono::floor<std::chrono::milliseconds>(base * ((50 + bonus) / 100.0f));
@@ -5544,13 +5518,13 @@ auto CalculateSpellCastTime(CBattleEntity* PEntity, CMagicState* PMagicState) ->
             }
         }
     }
-    else if (PSpell->getSpellGroup() == SPELLGROUP_WHITE)
+    else if (PSpell->getSpellGroup() == xi::SpellGroup::White)
     {
         if (PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Celerity))
         {
             uint16 bonus = 0;
             // Only apply Alacrity/celerity mod if the spell element matches the weather.
-            if (battleutils::WeatherMatchesElement(battleutils::GetWeather(PEntity, false), (uint8)PSpell->getElement()))
+            if (battleutils::WeatherMatchesElement(battleutils::GetWeather(PEntity, false), PSpell->getElement()))
             {
                 bonus += PEntity->getMod(xi::Mod::ALACRITY_CELERITY_EFFECT);
             }
@@ -5558,7 +5532,7 @@ auto CalculateSpellCastTime(CBattleEntity* PEntity, CMagicState* PMagicState) ->
             // SCH JP: Stratagem II - 1% reduction in cast time per point
             if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
             {
-                bonus += PChar->PJobPoints->GetJobPointValue(JP_STRATEGEM_EFFECT_II);
+                bonus += PChar->PJobPoints->GetJobPointValue(xi::JobPoint::StratagemEffectIi);
             }
 
             cast -= std::chrono::floor<std::chrono::milliseconds>(base * ((50 + bonus) / 100.0f));
@@ -5577,7 +5551,7 @@ auto CalculateSpellCastTime(CBattleEntity* PEntity, CMagicState* PMagicState) ->
             }
         }
     }
-    else if (PSpell->getSpellGroup() == SPELLGROUP_SUMMONING)
+    else if (PSpell->getSpellGroup() == xi::SpellGroup::Summoning)
     {
         auto amount = 1000ms * PEntity->getMod(xi::Mod::SUMMONING_MAGIC_CAST);
 
@@ -5595,10 +5569,10 @@ auto CalculateSpellCastTime(CBattleEntity* PEntity, CMagicState* PMagicState) ->
             cast = 0s;
         }
     }
-    else if (PSpell->getSpellGroup() == SPELLGROUP_SONG)
+    else if (PSpell->getSpellGroup() == xi::SpellGroup::Song)
     {
         // Effect power: cast time reduction (%)
-        if (auto* PPianissimo = PEntity->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::Pianissimo); PPianissimo && PSpell->getAOE() == SPELLAOE_PIANISSIMO)
+        if (auto* PPianissimo = PEntity->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::Pianissimo); PPianissimo && PSpell->getAOE() == xi::SpellAoe::Pianissimo)
         {
             cast = std::chrono::floor<std::chrono::milliseconds>(base * (1.0f - PPianissimo->GetPower() / 100.0f));
         }
@@ -5618,11 +5592,11 @@ auto CalculateSpellCastTime(CBattleEntity* PEntity, CMagicState* PMagicState) ->
         uint16 songcasting = PEntity->getMod(xi::Mod::SONG_SPELLCASTING_TIME);
         cast               = std::chrono::floor<std::chrono::milliseconds>(cast * (1.0f - (std::min<uint16>(songcasting, 50) / 100.0f)));
     }
-    else if (PSpell->getSpellGroup() == SPELLGROUP_NINJUTSU)
+    else if (PSpell->getSpellGroup() == xi::SpellGroup::Ninjutsu)
     {
         if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
         {
-            uint8 jpValue = PChar->PJobPoints->GetJobPointValue(JP_NINJITSU_CAST_TIME_BONUS);
+            uint8 jpValue = PChar->PJobPoints->GetJobPointValue(xi::JobPoint::NinjutsuCastTimeBonus);
             cast          = std::chrono::floor<std::chrono::milliseconds>(cast * (1.0f - (0.03f * jpValue)));
         }
     }
@@ -5642,7 +5616,7 @@ auto CalculateSpellCastTime(CBattleEntity* PEntity, CMagicState* PMagicState) ->
     }
     else if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity); PSpell->getSkillType() == xi::SkillType::Geomancy && PChar)
     {
-        fastCast += PChar->PJobPoints->GetJobPointValue(JP_WIDENED_COMPASS_EFFECT);
+        fastCast += PChar->PJobPoints->GetJobPointValue(xi::JobPoint::WidenedCompassEffect);
     }
 
     fastCast                  = std::clamp<int16>(fastCast, -100, 80);
@@ -5676,16 +5650,16 @@ auto CalculateSpellCost(CBattleEntity* PEntity, CSpell* PSpell) -> uint16
 
     bool   applyArts = true;
     uint16 base      = PSpell->getMPCost();
-    if (PSpell->getID() == SpellID::Embrava || PSpell->getID() == SpellID::Kaustra) // Embrava/Kaustra
+    if (PSpell->getID() == xi::Spell::Embrava || PSpell->getID() == xi::Spell::Kaustra) // Embrava/Kaustra
     {
         base = (uint16)(PEntity->health.maxmp * 0.2);
     }
 
     int16 cost = base;
 
-    if (PSpell->getSpellGroup() == SPELLGROUP_BLACK)
+    if (PSpell->getSpellGroup() == xi::SpellGroup::Black)
     {
-        if (PSpell->getAOE() == SPELLAOE_RADIAL_MANI && PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Manifestation))
+        if (PSpell->getAOE() == xi::SpellAoe::RadialMani && PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Manifestation))
         {
             cost *= 2;
             applyArts = false;
@@ -5700,9 +5674,9 @@ auto CalculateSpellCost(CBattleEntity* PEntity, CSpell* PSpell) -> uint16
             cost += (int16)(base * (PEntity->getMod(xi::Mod::BLACK_MAGIC_COST) / 100.0f));
         }
     }
-    else if (PSpell->getSpellGroup() == SPELLGROUP_WHITE)
+    else if (PSpell->getSpellGroup() == xi::SpellGroup::White)
     {
-        if (PSpell->getAOE() == SPELLAOE_RADIAL_ACCE && PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Accession))
+        if (PSpell->getAOE() == xi::SpellAoe::RadialAcce && PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Accession))
         {
             cost *= 2;
             applyArts = false;
@@ -5796,7 +5770,7 @@ auto CalculateSpellRecastTime(CBattleEntity* PEntity, CSpell* PSpell) -> timer::
     int32 haste      = hasteMagic + hasteGear;
     recast           = std::chrono::floor<std::chrono::milliseconds>(recast * ((10000.0f - haste) / 10000.0f));
 
-    if (PSpell->getSpellGroup() == SPELLGROUP_SONG)
+    if (PSpell->getSpellGroup() == xi::SpellGroup::Song)
     {
         if (PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Nightingale))
         {
@@ -5806,13 +5780,13 @@ auto CalculateSpellRecastTime(CBattleEntity* PEntity, CSpell* PSpell) -> timer::
         // The following modifiers are not multiplicative - as such they must be applied last.
         if (auto* PChar = dynamic_cast<CCharEntity*>(PEntity))
         {
-            if (PSpell->getID() == SpellID::Magic_Finale) // apply Finale recast merits
+            if (PSpell->getID() == xi::Spell::MagicFinale) // apply Finale recast merits
             {
                 recast -= std::chrono::seconds(PChar->PMeritPoints->GetMeritValue(xi::Merit::FinaleRecast, PChar));
             }
 
-            if (PSpell->getID() == SpellID::Foe_Lullaby || PSpell->getID() == SpellID::Foe_Lullaby_II || PSpell->getID() == SpellID::Horde_Lullaby ||
-                PSpell->getID() == SpellID::Horde_Lullaby_II) // apply Lullaby recast merits
+            if (PSpell->getID() == xi::Spell::FoeLullaby || PSpell->getID() == xi::Spell::FoeLullabyIi || PSpell->getID() == xi::Spell::HordeLullaby ||
+                PSpell->getID() == xi::Spell::HordeLullabyIi) // apply Lullaby recast merits
             {
                 recast -= std::chrono::seconds(PChar->PMeritPoints->GetMeritValue(xi::Merit::LullabyRecast, PChar));
             }
@@ -5857,9 +5831,9 @@ auto CalculateSpellRecastTime(CBattleEntity* PEntity, CSpell* PSpell) -> timer::
     recast = std::chrono::floor<std::chrono::milliseconds>(recast * ((100.0f + recastMod) / 100.0f));
 
     // Light/Dark arts recast bonus/penalties applies after other bonuses
-    if (PSpell->getSpellGroup() == SPELLGROUP_BLACK)
+    if (PSpell->getSpellGroup() == xi::SpellGroup::Black)
     {
-        if (PSpell->getAOE() == SPELLAOE_RADIAL_MANI && PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Manifestation))
+        if (PSpell->getAOE() == xi::SpellAoe::RadialMani && PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Manifestation))
         {
             if (PEntity->GetMJob() == xi::Job::SCH)
             {
@@ -5890,7 +5864,7 @@ auto CalculateSpellRecastTime(CBattleEntity* PEntity, CSpell* PSpell) -> timer::
             auto reductionCap = recastReductionCap;
 
             // the relic feet bonus only applies when the spell element matches the weather, and only then does the cap extend to 90%
-            if (battleutils::WeatherMatchesElement(battleutils::GetWeather(PEntity, false), static_cast<uint8>(PSpell->getElement())))
+            if (battleutils::WeatherMatchesElement(battleutils::GetWeather(PEntity, false), PSpell->getElement()))
             {
                 uint16 bonus = PEntity->getMod(xi::Mod::ALACRITY_CELERITY_EFFECT);
                 if (bonus > 0)
@@ -5903,9 +5877,9 @@ auto CalculateSpellRecastTime(CBattleEntity* PEntity, CSpell* PSpell) -> timer::
             recast = std::max<timer::duration>(recast, recastCapFloor(reductionCap));
         }
     }
-    else if (PSpell->getSpellGroup() == SPELLGROUP_WHITE)
+    else if (PSpell->getSpellGroup() == xi::SpellGroup::White)
     {
-        if (PSpell->getAOE() == SPELLAOE_RADIAL_ACCE && PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Accession))
+        if (PSpell->getAOE() == xi::SpellAoe::RadialAcce && PEntity->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Accession))
         {
             if (PEntity->GetMJob() == xi::Job::SCH)
             {
@@ -5937,7 +5911,7 @@ auto CalculateSpellRecastTime(CBattleEntity* PEntity, CSpell* PSpell) -> timer::
             auto reductionCap = recastReductionCap;
 
             // the relic feet bonus only applies when the spell element matches the weather, and only then does the cap extend to 90%
-            if (battleutils::WeatherMatchesElement(battleutils::GetWeather(PEntity, false), static_cast<uint8>(PSpell->getElement())))
+            if (battleutils::WeatherMatchesElement(battleutils::GetWeather(PEntity, false), PSpell->getElement()))
             {
                 uint16 bonus = PEntity->getMod(xi::Mod::ALACRITY_CELERITY_EFFECT);
                 if (bonus > 0)
@@ -6208,28 +6182,28 @@ auto GetRuneEnhancementDamageType(xi::StatusEffect runeEffect) -> xi::DamageType
     }
 }
 
-auto GetRuneEnhancementElement(xi::StatusEffect runeEffect) -> ELEMENT
+auto GetRuneEnhancementElement(xi::StatusEffect runeEffect) -> xi::Element
 {
     switch (runeEffect)
     {
         case xi::StatusEffect::Ignis:
-            return ELEMENT_FIRE;
+            return xi::Element::Fire;
         case xi::StatusEffect::Gelus:
-            return ELEMENT_ICE;
+            return xi::Element::Ice;
         case xi::StatusEffect::Flabra:
-            return ELEMENT_WIND;
+            return xi::Element::Wind;
         case xi::StatusEffect::Tellus:
-            return ELEMENT_EARTH;
+            return xi::Element::Earth;
         case xi::StatusEffect::Sulpor:
-            return ELEMENT_THUNDER;
+            return xi::Element::Thunder;
         case xi::StatusEffect::Unda:
-            return ELEMENT_WATER;
+            return xi::Element::Water;
         case xi::StatusEffect::Lux:
-            return ELEMENT_LIGHT;
+            return xi::Element::Light;
         case xi::StatusEffect::Tenebrae:
-            return ELEMENT_DARK;
+            return xi::Element::Dark;
         default:
-            return ELEMENT_NONE;
+            return xi::Element::None;
     }
 }
 
