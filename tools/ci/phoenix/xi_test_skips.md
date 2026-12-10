@@ -38,7 +38,7 @@ Replaced by `systems/spawn_handler.lua`.
 
 ### Chocobo digging
 
-`phoenix/lua/globals/hobbies/chocobo_digging` replaces digging with era rules that have no raised chocobo abilities, and keeps fatigue in account vars.
+`phoenix/lua/globals/hobbies/chocobo_digging` replaces digging with era rules, Burrow and Bore included, and keeps fatigue in account vars.
 Replaced by `systems/chocobo_raising/digging.lua`.
 
 - `^systems::chocobo_raising::Chocobo digging::`
