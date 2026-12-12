@@ -635,3 +635,587 @@ xi.chocoboDig.zoneTable =
         { xi.item.CHUNK_OF_ADAMAN_ORE,      xi.craftRank.EXPERT,        1,    1,    2,    5,    5,   10,   15,   20,   25,   30,   40 },
     }
 }
+
+-----------------------------------
+-- Burrow and Bore tables, rolled only when the regular dig misses.
+-- Items per zone follow a 2009 player's blog, which lists each zone's Burrow and Bore items.
+-- Unlike wiki.ffo.jp, it has no Darksteel Ore in Meriphataud Burrow, no Cactus Stems with Yellow Ginseng, no Reishi Mushroom and no clusters.
+-- It also has Adaman Ore beside Kaolin in Wajaom and Bhaflau Bore.
+-- Bibiki Bay and Carpenters' Landing aren't in the blog, so they follow the 2007 Guild Masters Guide and wiki.ffo.jp.
+-- Capture needed. Weights copy Phoenix's own rows for the same item, or Phoenix rows of the same bg-wiki rarity.
+-- Beastcoin, mushroom and log tables are scaled to match a 2007 player's Burrow log at Novice rank. Light and Dark Crystals are half weight, as in that log.
+-- Feather tables are scaled the same way to a 2009 player's Burrow finds in Valkurm Dunes and Western Altepa. A 2007 Valkurm report gives the same order.
+-- Black Chocobo Feather and Phoenix Feather are flat across ranks there, and both take the rank of Phoenix's own common Black Chocobo Feather row.
+-- Dragon Scales and Demon Skull use the Orichalcum Ore row to keep them rare. They go into Dragon Mail and Demon Helm.
+-- Titanictus Shell uses the very rare row in every Bore table, as in 2008 player lists of Bore finds.
+-- Source: https://ameblo.jp/littlelilys/theme-10015939174.html
+-- Source: https://ameblo.jp/littlelilys/theme-10035682370.html
+-- Source: https://wiki.ffo.jp/html/35727.html
+-- Source: https://www.bg-wiki.com/ffxi/Category:Chocobo_Digging
+-- Source: https://josia.exblog.jp/5881443/
+-----------------------------------
+xi.chocoboDig.abilityTable =
+{
+    [xi.chocoboRaising.ability.BURROW] =
+    {
+        [xi.zone.BATALLIA_DOWNS] =
+        {
+            { xi.item.BEASTCOIN,                       xi.craftRank.AMATEUR,     887,  887,  887,  887,  887,  887,  887,  887,  887,  887,  887 },
+            { xi.item.SILVER_BEASTCOIN,                xi.craftRank.AMATEUR,     730,  730,  730,  730,  730,  730,  730,  730,  730,  730,  730 },
+            { xi.item.MYTHRIL_BEASTCOIN,               xi.craftRank.JOURNEYMAN,   61,  115,  164,  207,  249,  292,  292,  292,  292,  292,  292 },
+            { xi.item.GOLD_BEASTCOIN,                  xi.craftRank.ARTISAN,       8,   14,   17,   36,   50,   63,   74,   88,   88,   88,   88 },
+            { xi.item.PLATINUM_BEASTCOIN,              xi.craftRank.ADEPT,         1,    1,    3,    6,   11,   17,   22,   28,   33,   41,   41 },
+        },
+
+        [xi.zone.BHAFLAU_THICKETS] =
+        {
+            { xi.item.ARROWWOOD_LOG,                   xi.craftRank.AMATEUR,    1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568 },
+            { xi.item.YEW_LOG,                         xi.craftRank.NOVICE,      151,  191,  232,  273,  273,  273,  273,  273,  273,  273,  273 },
+            { xi.item.ELM_LOG,                         xi.craftRank.NOVICE,       37,   48,   58,   68,   68,   68,   68,   68,   68,   68,   68 },
+            { xi.item.OAK_LOG,                         xi.craftRank.JOURNEYMAN,   14,   28,   39,   49,   59,   70,   70,   70,   70,   70,   70 },
+            { xi.item.MAHOGANY_LOG,                    xi.craftRank.APPRENTICE,   31,   36,   42,   48,   69,   78,   78,   78,   78,   78,   78 },
+            { xi.item.EBONY_LOG,                       xi.craftRank.JOURNEYMAN,   11,   22,   29,   39,   49,   59,   68,   68,   68,   68,   68 },
+            { xi.item.ROSEWOOD_LOG,                    xi.craftRank.APPRENTICE,   24,   38,   49,   62,   73,   80,   80,   80,   80,   80,   80 },
+            { xi.item.PIECE_OF_ANCIENT_LUMBER,         xi.craftRank.ADEPT,         1,    1,    2,    3,    6,    9,   12,   15,   19,   23,   23 },
+            { xi.item.LACQUER_TREE_LOG,                xi.craftRank.ADEPT,         1,    1,    2,    3,    6,    9,   12,   15,   19,   23,   23 },
+        },
+
+        [xi.zone.BIBIKI_BAY] =
+        {
+            { xi.item.BLACK_CHOCOBO_FEATHER,           xi.craftRank.RECRUIT,     358,  358,  358,  358,  358,  358,  358,  358,  358,  358,  358 },
+            { xi.item.PHOENIX_FEATHER,                 xi.craftRank.RECRUIT,     199,  199,  199,  199,  199,  199,  199,  199,  199,  199,  199 },
+            { xi.item.CLUMP_OF_RED_MOKO_GRASS,         xi.craftRank.RECRUIT,      33,   35,   39,   40,   40,   39,   39,   39,   39,   39,   39 },
+            { xi.item.SPIDER_WEB,                      xi.craftRank.VETERAN,       1,    1,    1,    2,    3,    7,    9,   12,   14,   17,   17 },
+            { xi.item.GIANT_BIRD_PLUME,                xi.craftRank.ARTISAN,       4,    7,   10,   18,   25,   28,   33,   36,   36,   36,   36 },
+        },
+
+        [xi.zone.BUBURIMU_PENINSULA] =
+        {
+            { xi.item.BLACK_CHOCOBO_FEATHER,           xi.craftRank.RECRUIT,     358,  358,  358,  358,  358,  358,  358,  358,  358,  358,  358 },
+            { xi.item.PHOENIX_FEATHER,                 xi.craftRank.RECRUIT,     199,  199,  199,  199,  199,  199,  199,  199,  199,  199,  199 },
+            { xi.item.CLUMP_OF_RED_MOKO_GRASS,         xi.craftRank.RECRUIT,      33,   35,   39,   40,   40,   39,   39,   39,   39,   39,   39 },
+            { xi.item.SPIDER_WEB,                      xi.craftRank.VETERAN,       1,    1,    1,    2,    3,    7,    9,   12,   14,   17,   17 },
+            { xi.item.GIANT_BIRD_PLUME,                xi.craftRank.ARTISAN,       4,    7,   10,   18,   25,   28,   33,   36,   36,   36,   36 },
+        },
+
+        [xi.zone.CARPENTERS_LANDING] =
+        {
+            { xi.item.FIRE_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.ICE_CRYSTAL,                     xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WIND_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.EARTH_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHTNING_CRYSTAL,               xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WATER_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHT_CRYSTAL,                   xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+            { xi.item.DARK_CRYSTAL,                    xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+        },
+
+        [xi.zone.EASTERN_ALTEPA_DESERT] =
+        {
+            { xi.item.BAG_OF_GRAIN_SEEDS,              xi.craftRank.CRAFTSMAN,    25,   35,   70,   95,  120,  145,  170,  170,  170,  170,  170 },
+            { xi.item.BAG_OF_HERB_SEEDS,               xi.craftRank.CRAFTSMAN,    25,   35,   70,   95,  120,  145,  170,  170,  170,  170,  170 },
+            { xi.item.BAG_OF_VEGETABLE_SEEDS,          xi.craftRank.CRAFTSMAN,    25,   35,   70,   95,  120,  145,  170,  170,  170,  170,  170 },
+            { xi.item.BAG_OF_FRUIT_SEEDS,              xi.craftRank.CRAFTSMAN,    25,   35,   70,   95,  120,  145,  170,  170,  170,  170,  170 },
+            { xi.item.BAG_OF_WILDGRASS_SEEDS,          xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.BAG_OF_TREE_CUTTINGS,            xi.craftRank.CRAFTSMAN,    25,   35,   70,   95,  120,  145,  170,  170,  170,  170,  170 },
+            { xi.item.BAG_OF_CACTUS_STEMS,             xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+        },
+
+        [xi.zone.EAST_RONFAURE] =
+        {
+            { xi.item.BUNCH_OF_GYSAHL_GREENS,          xi.craftRank.AMATEUR,     810,  810,  810,  810,  810,  810,  810,  810,  810,  810,  810 },
+            { xi.item.CHAMOMILE,                       xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.GINGER_ROOT,                     xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.HEAD_OF_NAPA,                    xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+        },
+
+        [xi.zone.EAST_SARUTABARUTA] =
+        {
+            { xi.item.BUNCH_OF_GYSAHL_GREENS,          xi.craftRank.AMATEUR,     810,  810,  810,  810,  810,  810,  810,  810,  810,  810,  810 },
+            { xi.item.CHAMOMILE,                       xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.GINGER_ROOT,                     xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.HEAD_OF_NAPA,                    xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+        },
+
+        [xi.zone.JUGNER_FOREST] =
+        {
+            { xi.item.FIRE_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.ICE_CRYSTAL,                     xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WIND_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.EARTH_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHTNING_CRYSTAL,               xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WATER_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHT_CRYSTAL,                   xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+            { xi.item.DARK_CRYSTAL,                    xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+        },
+
+        [xi.zone.KONSCHTAT_HIGHLANDS] =
+        {
+            { xi.item.FIRE_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.ICE_CRYSTAL,                     xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WIND_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.EARTH_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHTNING_CRYSTAL,               xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WATER_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHT_CRYSTAL,                   xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+            { xi.item.DARK_CRYSTAL,                    xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+        },
+
+        [xi.zone.LA_THEINE_PLATEAU] =
+        {
+            { xi.item.BUNCH_OF_GYSAHL_GREENS,          xi.craftRank.AMATEUR,     810,  810,  810,  810,  810,  810,  810,  810,  810,  810,  810 },
+            { xi.item.CHAMOMILE,                       xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.GINGER_ROOT,                     xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.HEAD_OF_NAPA,                    xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+        },
+
+        [xi.zone.MERIPHATAUD_MOUNTAINS] =
+        {
+            { xi.item.CHUNK_OF_IRON_ORE,               xi.craftRank.APPRENTICE,  130,  185,  230,  280,  330,  330,  330,  330,  330,  330,  330 },
+            { xi.item.CHUNK_OF_KOPPARNICKEL_ORE,       xi.craftRank.APPRENTICE,  130,  185,  230,  280,  330,  330,  330,  330,  330,  330,  330 },
+            { xi.item.CHUNK_OF_SILVER_ORE,             xi.craftRank.NOVICE,      137,  177,  212,  250,  250,  250,  250,  250,  250,  250,  250 },
+            { xi.item.CHUNK_OF_MYTHRIL_ORE,            xi.craftRank.ARTISAN,      20,   25,   35,   70,   95,  120,  150,  175,  175,  175,  175 },
+        },
+
+        [xi.zone.NORTH_GUSTABERG] =
+        {
+            { xi.item.BUNCH_OF_GYSAHL_GREENS,          xi.craftRank.AMATEUR,     810,  810,  810,  810,  810,  810,  810,  810,  810,  810,  810 },
+            { xi.item.CHAMOMILE,                       xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.GINGER_ROOT,                     xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.HEAD_OF_NAPA,                    xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+        },
+
+        [xi.zone.PASHHOW_MARSHLANDS] =
+        {
+            { xi.item.PIECE_OF_YELLOW_GINSENG,         xi.craftRank.AMATEUR,     810,  810,  810,  810,  810,  810,  810,  810,  810,  810,  810 },
+            { xi.item.BAG_OF_WILDGRASS_SEEDS,          xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.BAG_OF_TREE_CUTTINGS,            xi.craftRank.CRAFTSMAN,    25,   35,   70,   95,  120,  145,  170,  170,  170,  170,  170 },
+        },
+
+        [xi.zone.ROLANBERRY_FIELDS] =
+        {
+            { xi.item.BEASTCOIN,                       xi.craftRank.AMATEUR,     887,  887,  887,  887,  887,  887,  887,  887,  887,  887,  887 },
+            { xi.item.SILVER_BEASTCOIN,                xi.craftRank.AMATEUR,     730,  730,  730,  730,  730,  730,  730,  730,  730,  730,  730 },
+            { xi.item.MYTHRIL_BEASTCOIN,               xi.craftRank.JOURNEYMAN,   61,  115,  164,  207,  249,  292,  292,  292,  292,  292,  292 },
+            { xi.item.GOLD_BEASTCOIN,                  xi.craftRank.ARTISAN,       8,   14,   17,   36,   50,   63,   74,   88,   88,   88,   88 },
+            { xi.item.PLATINUM_BEASTCOIN,              xi.craftRank.ADEPT,         1,    1,    3,    6,   11,   17,   22,   28,   33,   41,   41 },
+        },
+
+        [xi.zone.SAUROMUGUE_CHAMPAIGN] =
+        {
+            { xi.item.BEASTCOIN,                       xi.craftRank.AMATEUR,     887,  887,  887,  887,  887,  887,  887,  887,  887,  887,  887 },
+            { xi.item.SILVER_BEASTCOIN,                xi.craftRank.AMATEUR,     730,  730,  730,  730,  730,  730,  730,  730,  730,  730,  730 },
+            { xi.item.MYTHRIL_BEASTCOIN,               xi.craftRank.JOURNEYMAN,   61,  115,  164,  207,  249,  292,  292,  292,  292,  292,  292 },
+            { xi.item.GOLD_BEASTCOIN,                  xi.craftRank.ARTISAN,       8,   14,   17,   36,   50,   63,   74,   88,   88,   88,   88 },
+            { xi.item.PLATINUM_BEASTCOIN,              xi.craftRank.ADEPT,         1,    1,    3,    6,   11,   17,   22,   28,   33,   41,   41 },
+        },
+
+        [xi.zone.SOUTH_GUSTABERG] =
+        {
+            { xi.item.BUNCH_OF_GYSAHL_GREENS,          xi.craftRank.AMATEUR,     810,  810,  810,  810,  810,  810,  810,  810,  810,  810,  810 },
+            { xi.item.CHAMOMILE,                       xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.GINGER_ROOT,                     xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.HEAD_OF_NAPA,                    xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+        },
+
+        [xi.zone.TAHRONGI_CANYON] =
+        {
+            { xi.item.BEASTCOIN,                       xi.craftRank.AMATEUR,     887,  887,  887,  887,  887,  887,  887,  887,  887,  887,  887 },
+            { xi.item.SILVER_BEASTCOIN,                xi.craftRank.AMATEUR,     730,  730,  730,  730,  730,  730,  730,  730,  730,  730,  730 },
+            { xi.item.MYTHRIL_BEASTCOIN,               xi.craftRank.JOURNEYMAN,   61,  115,  164,  207,  249,  292,  292,  292,  292,  292,  292 },
+            { xi.item.GOLD_BEASTCOIN,                  xi.craftRank.ARTISAN,       8,   14,   17,   36,   50,   63,   74,   88,   88,   88,   88 },
+            { xi.item.PLATINUM_BEASTCOIN,              xi.craftRank.ADEPT,         1,    1,    3,    6,   11,   17,   22,   28,   33,   41,   41 },
+        },
+
+        [xi.zone.THE_SANCTUARY_OF_ZITAH] =
+        {
+            { xi.item.BEASTCOIN,                       xi.craftRank.AMATEUR,     887,  887,  887,  887,  887,  887,  887,  887,  887,  887,  887 },
+            { xi.item.SILVER_BEASTCOIN,                xi.craftRank.AMATEUR,     730,  730,  730,  730,  730,  730,  730,  730,  730,  730,  730 },
+            { xi.item.MYTHRIL_BEASTCOIN,               xi.craftRank.JOURNEYMAN,   61,  115,  164,  207,  249,  292,  292,  292,  292,  292,  292 },
+            { xi.item.GOLD_BEASTCOIN,                  xi.craftRank.ARTISAN,       8,   14,   17,   36,   50,   63,   74,   88,   88,   88,   88 },
+            { xi.item.PLATINUM_BEASTCOIN,              xi.craftRank.ADEPT,         1,    1,    3,    6,   11,   17,   22,   28,   33,   41,   41 },
+        },
+
+        [xi.zone.VALKURM_DUNES] =
+        {
+            { xi.item.BLACK_CHOCOBO_FEATHER,           xi.craftRank.RECRUIT,     358,  358,  358,  358,  358,  358,  358,  358,  358,  358,  358 },
+            { xi.item.PHOENIX_FEATHER,                 xi.craftRank.RECRUIT,     199,  199,  199,  199,  199,  199,  199,  199,  199,  199,  199 },
+            { xi.item.CLUMP_OF_RED_MOKO_GRASS,         xi.craftRank.RECRUIT,      33,   35,   39,   40,   40,   39,   39,   39,   39,   39,   39 },
+            { xi.item.SPIDER_WEB,                      xi.craftRank.VETERAN,       1,    1,    1,    2,    3,    7,    9,   12,   14,   17,   17 },
+            { xi.item.GIANT_BIRD_PLUME,                xi.craftRank.ARTISAN,       4,    7,   10,   18,   25,   28,   33,   36,   36,   36,   36 },
+        },
+
+        [xi.zone.WAJAOM_WOODLANDS] =
+        {
+            { xi.item.ARROWWOOD_LOG,                   xi.craftRank.AMATEUR,    1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568 },
+            { xi.item.YEW_LOG,                         xi.craftRank.NOVICE,      151,  191,  232,  273,  273,  273,  273,  273,  273,  273,  273 },
+            { xi.item.ELM_LOG,                         xi.craftRank.NOVICE,       37,   48,   58,   68,   68,   68,   68,   68,   68,   68,   68 },
+            { xi.item.OAK_LOG,                         xi.craftRank.JOURNEYMAN,   14,   28,   39,   49,   59,   70,   70,   70,   70,   70,   70 },
+            { xi.item.MAHOGANY_LOG,                    xi.craftRank.APPRENTICE,   31,   36,   42,   48,   69,   78,   78,   78,   78,   78,   78 },
+            { xi.item.EBONY_LOG,                       xi.craftRank.JOURNEYMAN,   11,   22,   29,   39,   49,   59,   68,   68,   68,   68,   68 },
+            { xi.item.ROSEWOOD_LOG,                    xi.craftRank.APPRENTICE,   24,   38,   49,   62,   73,   80,   80,   80,   80,   80,   80 },
+            { xi.item.PIECE_OF_ANCIENT_LUMBER,         xi.craftRank.ADEPT,         1,    1,    2,    3,    6,    9,   12,   15,   19,   23,   23 },
+            { xi.item.LACQUER_TREE_LOG,                xi.craftRank.ADEPT,         1,    1,    2,    3,    6,    9,   12,   15,   19,   23,   23 },
+        },
+
+        [xi.zone.WESTERN_ALTEPA_DESERT] =
+        {
+            { xi.item.BLACK_CHOCOBO_FEATHER,           xi.craftRank.RECRUIT,     358,  358,  358,  358,  358,  358,  358,  358,  358,  358,  358 },
+            { xi.item.PHOENIX_FEATHER,                 xi.craftRank.RECRUIT,     199,  199,  199,  199,  199,  199,  199,  199,  199,  199,  199 },
+            { xi.item.CLUMP_OF_RED_MOKO_GRASS,         xi.craftRank.RECRUIT,      33,   35,   39,   40,   40,   39,   39,   39,   39,   39,   39 },
+            { xi.item.SPIDER_WEB,                      xi.craftRank.VETERAN,       1,    1,    1,    2,    3,    7,    9,   12,   14,   17,   17 },
+            { xi.item.GIANT_BIRD_PLUME,                xi.craftRank.ARTISAN,       4,    7,   10,   18,   25,   28,   33,   36,   36,   36,   36 },
+        },
+
+        [xi.zone.WEST_RONFAURE] =
+        {
+            { xi.item.BUNCH_OF_GYSAHL_GREENS,          xi.craftRank.AMATEUR,     810,  810,  810,  810,  810,  810,  810,  810,  810,  810,  810 },
+            { xi.item.CHAMOMILE,                       xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.GINGER_ROOT,                     xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.HEAD_OF_NAPA,                    xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+        },
+
+        [xi.zone.WEST_SARUTABARUTA] =
+        {
+            { xi.item.BUNCH_OF_GYSAHL_GREENS,          xi.craftRank.AMATEUR,     810,  810,  810,  810,  810,  810,  810,  810,  810,  810,  810 },
+            { xi.item.CHAMOMILE,                       xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.GINGER_ROOT,                     xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.HEAD_OF_NAPA,                    xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+        },
+
+        [xi.zone.YHOATOR_JUNGLE] =
+        {
+            { xi.item.SLEEPSHROOM,                     xi.craftRank.AMATEUR,     641,  641,  641,  641,  641,  641,  641,  641,  641,  641,  641 },
+            { xi.item.WOOZYSHROOM,                     xi.craftRank.AMATEUR,    1401, 1401, 1401, 1401, 1401, 1401, 1401, 1401, 1401, 1401, 1401 },
+            { xi.item.DANCESHROOM,                     xi.craftRank.INITIATE,     17,   20,   24,   24,   24,   24,   24,   24,   24,   24,   24 },
+            { xi.item.DEATHBALL,                       xi.craftRank.ADEPT,         2,    4,    9,   18,   36,   54,   72,   90,  108,  135,  135 },
+            { xi.item.PUFFBALL,                        xi.craftRank.ARTISAN,       1,    3,    4,    6,    7,    8,    9,   10,   11,   11,   11 },
+            { xi.item.KING_TRUFFLE,                    xi.craftRank.EXPERT,        1,    1,    1,    1,    1,    1,    2,    3,    3,    4,    5 },
+        },
+
+        [xi.zone.YUHTUNGA_JUNGLE] =
+        {
+            { xi.item.SLEEPSHROOM,                     xi.craftRank.RECRUIT,     479,  507,  563,  569,  574,  563,  563,  563,  563,  563,  563 },
+            { xi.item.WOOZYSHROOM,                     xi.craftRank.AMATEUR,    1244, 1244, 1244, 1244, 1244, 1244, 1244, 1244, 1244, 1244, 1244 },
+            { xi.item.DANCESHROOM,                     xi.craftRank.INITIATE,     15,   18,   21,   21,   21,   21,   21,   21,   21,   21,   21 },
+            { xi.item.DEATHBALL,                       xi.craftRank.ARTISAN,       4,    6,    9,   16,   22,   25,   30,   32,   32,   32,   32 },
+            { xi.item.PUFFBALL,                        xi.craftRank.ARTISAN,       1,    3,    4,    5,    6,    8,    8,    9,    9,   10,   10 },
+            { xi.item.KING_TRUFFLE,                    xi.craftRank.EXPERT,        1,    1,    1,    1,    1,    1,    2,    2,    3,    4,    4 },
+        },
+    },
+
+    [xi.chocoboRaising.ability.BORE] =
+    {
+        [xi.zone.BATALLIA_DOWNS] =
+        {
+            { xi.item.PIECE_OF_YELLOW_GINSENG,         xi.craftRank.AMATEUR,     810,  810,  810,  810,  810,  810,  810,  810,  810,  810,  810 },
+            { xi.item.BAG_OF_WILDGRASS_SEEDS,          xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.BAG_OF_TREE_CUTTINGS,            xi.craftRank.CRAFTSMAN,    25,   35,   70,   95,  120,  145,  170,  170,  170,  170,  170 },
+        },
+
+        [xi.zone.BHAFLAU_THICKETS] =
+        {
+            { xi.item.FLINT_STONE,                     xi.craftRank.AMATEUR,     737,  737,  737,  737,  737,  737,  737,  737,  737,  737,  737 },
+            { xi.item.CHUNK_OF_GOLD_ORE,               xi.craftRank.ARTISAN,      20,   30,   40,   80,  110,  140,  170,  195,  195,  195,  195 },
+            { xi.item.CHUNK_OF_PLATINUM_ORE,           xi.craftRank.ADEPT,         3,    5,    8,   12,   25,   37,   47,   57,   70,   70,   70 },
+            { xi.item.CHUNK_OF_ALUMINUM_ORE,           xi.craftRank.ARTISAN,       3,    5,    8,   12,   25,   37,   47,   57,   70,   70,   70 },
+            { xi.item.CHUNK_OF_DARKSTEEL_ORE,          xi.craftRank.ADEPT,         6,   10,   17,   22,   45,   65,   82,   97,  117,  117,  117 },
+            { xi.item.CHUNK_OF_KAOLIN,                 xi.craftRank.ADEPT,         1,    2,    5,   10,   20,   30,   40,   50,   60,   75,   75 },
+            { xi.item.CHUNK_OF_ADAMAN_ORE,             xi.craftRank.EXPERT,        1,    1,    1,    3,    5,   10,   17,   22,   27,   35,   42 },
+            { xi.item.CHUNK_OF_ORICHALCUM_ORE,         xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+        },
+
+        [xi.zone.BIBIKI_BAY] =
+        {
+            { xi.item.BONE_CHIP,                       xi.craftRank.AMATEUR,     815,  815,  815,  815,  815,  815,  815,  815,  815,  815,  815 },
+            { xi.item.SEASHELL,                        xi.craftRank.AMATEUR,    1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025 },
+            { xi.item.HANDFUL_OF_FISH_SCALES,          xi.craftRank.AMATEUR,     520,  520,  520,  520,  520,  520,  520,  520,  520,  520,  520 },
+            { xi.item.HIGH_QUALITY_PUGIL_SCALES,       xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.TURTLE_SHELL,                    xi.craftRank.VETERAN,       1,    2,    4,    9,   15,   30,   42,   55,   67,   80,   80 },
+            { xi.item.TITANICTUS_SHELL,                xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+            { xi.item.DEMON_HORN,                      xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+            { xi.item.DEMON_SKULL,                     xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+            { xi.item.HANDFUL_OF_WYVERN_SCALES,        xi.craftRank.ARTISAN,      25,   35,   45,   90,  125,  160,  195,  230,  230,  230,  230 },
+            { xi.item.HANDFUL_OF_DRAGON_SCALES,        xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+        },
+
+        [xi.zone.BUBURIMU_PENINSULA] =
+        {
+            { xi.item.BONE_CHIP,                       xi.craftRank.AMATEUR,     815,  815,  815,  815,  815,  815,  815,  815,  815,  815,  815 },
+            { xi.item.SEASHELL,                        xi.craftRank.AMATEUR,    1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025 },
+            { xi.item.HANDFUL_OF_FISH_SCALES,          xi.craftRank.AMATEUR,     520,  520,  520,  520,  520,  520,  520,  520,  520,  520,  520 },
+            { xi.item.HIGH_QUALITY_PUGIL_SCALES,       xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.TURTLE_SHELL,                    xi.craftRank.VETERAN,       1,    2,    4,    9,   15,   30,   42,   55,   67,   80,   80 },
+            { xi.item.TITANICTUS_SHELL,                xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+            { xi.item.DEMON_HORN,                      xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+            { xi.item.DEMON_SKULL,                     xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+            { xi.item.HANDFUL_OF_WYVERN_SCALES,        xi.craftRank.ARTISAN,      25,   35,   45,   90,  125,  160,  195,  230,  230,  230,  230 },
+            { xi.item.HANDFUL_OF_DRAGON_SCALES,        xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+        },
+
+        [xi.zone.CARPENTERS_LANDING] =
+        {
+            { xi.item.ARROWWOOD_LOG,                   xi.craftRank.AMATEUR,    1672, 1672, 1672, 1672, 1672, 1672, 1672, 1672, 1672, 1672, 1672 },
+            { xi.item.YEW_LOG,                         xi.craftRank.NOVICE,      161,  204,  248,  291,  291,  291,  291,  291,  291,  291,  291 },
+            { xi.item.ELM_LOG,                         xi.craftRank.NOVICE,       40,   51,   62,   73,   73,   73,   73,   73,   73,   73,   73 },
+            { xi.item.OAK_LOG,                         xi.craftRank.JOURNEYMAN,   12,   25,   34,   43,   52,   62,   62,   62,   62,   62,   62 },
+            { xi.item.MAHOGANY_LOG,                    xi.craftRank.APPRENTICE,   27,   32,   37,   43,   60,   69,   69,   69,   69,   69,   69 },
+            { xi.item.EBONY_LOG,                       xi.craftRank.JOURNEYMAN,   10,   19,   26,   34,   43,   52,   60,   60,   60,   60,   60 },
+            { xi.item.ROSEWOOD_LOG,                    xi.craftRank.APPRENTICE,   21,   33,   43,   54,   64,   71,   71,   71,   71,   71,   71 },
+            { xi.item.PIECE_OF_ANCIENT_LUMBER,         xi.craftRank.ADEPT,         1,    1,    2,    3,    6,    9,   12,   15,   19,   23,   23 },
+            { xi.item.LACQUER_TREE_LOG,                xi.craftRank.ADEPT,         1,    1,    2,    3,    6,    9,   12,   15,   19,   23,   23 },
+        },
+
+        [xi.zone.EASTERN_ALTEPA_DESERT] =
+        {
+            { xi.item.FLINT_STONE,                     xi.craftRank.AMATEUR,     737,  737,  737,  737,  737,  737,  737,  737,  737,  737,  737 },
+            { xi.item.CHUNK_OF_GOLD_ORE,               xi.craftRank.ARTISAN,      20,   30,   40,   80,  110,  140,  170,  195,  195,  195,  195 },
+            { xi.item.CHUNK_OF_PLATINUM_ORE,           xi.craftRank.ADEPT,         3,    5,    8,   12,   25,   37,   47,   57,   70,   70,   70 },
+            { xi.item.CHUNK_OF_ALUMINUM_ORE,           xi.craftRank.ARTISAN,       3,    5,    8,   12,   25,   37,   47,   57,   70,   70,   70 },
+            { xi.item.CHUNK_OF_DARKSTEEL_ORE,          xi.craftRank.ADEPT,         6,   10,   17,   22,   45,   65,   82,   97,  117,  117,  117 },
+            { xi.item.CHUNK_OF_ADAMAN_ORE,             xi.craftRank.EXPERT,        1,    1,    1,    3,    5,   10,   17,   22,   27,   35,   42 },
+            { xi.item.CHUNK_OF_ORICHALCUM_ORE,         xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+        },
+
+        [xi.zone.EAST_RONFAURE] =
+        {
+            { xi.item.FIRE_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.ICE_CRYSTAL,                     xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WIND_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.EARTH_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHTNING_CRYSTAL,               xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WATER_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHT_CRYSTAL,                   xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+            { xi.item.DARK_CRYSTAL,                    xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+        },
+
+        [xi.zone.EAST_SARUTABARUTA] =
+        {
+            { xi.item.FIRE_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.ICE_CRYSTAL,                     xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WIND_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.EARTH_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHTNING_CRYSTAL,               xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WATER_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHT_CRYSTAL,                   xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+            { xi.item.DARK_CRYSTAL,                    xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+        },
+
+        [xi.zone.JUGNER_FOREST] =
+        {
+            { xi.item.ARROWWOOD_LOG,                   xi.craftRank.AMATEUR,    1620, 1620, 1620, 1620, 1620, 1620, 1620, 1620, 1620, 1620, 1620 },
+            { xi.item.YEW_LOG,                         xi.craftRank.NOVICE,      156,  198,  240,  282,  282,  282,  282,  282,  282,  282,  282 },
+            { xi.item.ELM_LOG,                         xi.craftRank.NOVICE,       39,   50,   60,   70,   70,   70,   70,   70,   70,   70,   70 },
+            { xi.item.OAK_LOG,                         xi.craftRank.JOURNEYMAN,   13,   27,   36,   46,   55,   66,   66,   66,   66,   66,   66 },
+            { xi.item.MAHOGANY_LOG,                    xi.craftRank.APPRENTICE,   29,   34,   40,   45,   64,   73,   73,   73,   73,   73,   73 },
+            { xi.item.EBONY_LOG,                       xi.craftRank.JOURNEYMAN,   10,   20,   27,   36,   46,   55,   63,   63,   63,   63,   63 },
+            { xi.item.ROSEWOOD_LOG,                    xi.craftRank.APPRENTICE,   22,   35,   46,   58,   68,   75,   75,   75,   75,   75,   75 },
+            { xi.item.PIECE_OF_ANCIENT_LUMBER,         xi.craftRank.ADEPT,         1,    1,    1,    3,    6,    9,   12,   14,   17,   22,   22 },
+            { xi.item.LACQUER_TREE_LOG,                xi.craftRank.ADEPT,         1,    1,    2,    3,    6,    9,   12,   15,   19,   23,   23 },
+        },
+
+        [xi.zone.KONSCHTAT_HIGHLANDS] =
+        {
+            { xi.item.BLACK_CHOCOBO_FEATHER,           xi.craftRank.RECRUIT,     358,  358,  358,  358,  358,  358,  358,  358,  358,  358,  358 },
+            { xi.item.PHOENIX_FEATHER,                 xi.craftRank.RECRUIT,     199,  199,  199,  199,  199,  199,  199,  199,  199,  199,  199 },
+            { xi.item.CLUMP_OF_RED_MOKO_GRASS,         xi.craftRank.RECRUIT,      33,   35,   39,   40,   40,   39,   39,   39,   39,   39,   39 },
+            { xi.item.SPIDER_WEB,                      xi.craftRank.VETERAN,       1,    1,    1,    2,    3,    7,    9,   12,   14,   17,   17 },
+            { xi.item.GIANT_BIRD_PLUME,                xi.craftRank.ARTISAN,       4,    7,   10,   18,   25,   28,   33,   36,   36,   36,   36 },
+        },
+
+        [xi.zone.LA_THEINE_PLATEAU] =
+        {
+            { xi.item.PIECE_OF_YELLOW_GINSENG,         xi.craftRank.AMATEUR,     810,  810,  810,  810,  810,  810,  810,  810,  810,  810,  810 },
+            { xi.item.BAG_OF_WILDGRASS_SEEDS,          xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.BAG_OF_TREE_CUTTINGS,            xi.craftRank.CRAFTSMAN,    25,   35,   70,   95,  120,  145,  170,  170,  170,  170,  170 },
+        },
+
+        [xi.zone.MERIPHATAUD_MOUNTAINS] =
+        {
+            { xi.item.FLINT_STONE,                     xi.craftRank.AMATEUR,     737,  737,  737,  737,  737,  737,  737,  737,  737,  737,  737 },
+            { xi.item.CHUNK_OF_GOLD_ORE,               xi.craftRank.ARTISAN,      20,   30,   40,   80,  110,  140,  170,  195,  195,  195,  195 },
+            { xi.item.CHUNK_OF_PLATINUM_ORE,           xi.craftRank.ADEPT,         3,    5,    8,   12,   25,   37,   47,   57,   70,   70,   70 },
+            { xi.item.CHUNK_OF_ALUMINUM_ORE,           xi.craftRank.ADEPT,         1,    2,    5,   10,   20,   30,   40,   50,   60,   70,   70 },
+            { xi.item.CHUNK_OF_DARKSTEEL_ORE,          xi.craftRank.ADEPT,         6,   10,   17,   22,   45,   65,   82,   97,  117,  117,  117 },
+            { xi.item.CHUNK_OF_ADAMAN_ORE,             xi.craftRank.EXPERT,        1,    1,    1,    3,    5,   10,   17,   22,   27,   35,   42 },
+            { xi.item.CHUNK_OF_ORICHALCUM_ORE,         xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+        },
+
+        [xi.zone.NORTH_GUSTABERG] =
+        {
+            { xi.item.FIRE_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.ICE_CRYSTAL,                     xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WIND_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.EARTH_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHTNING_CRYSTAL,               xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WATER_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHT_CRYSTAL,                   xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+            { xi.item.DARK_CRYSTAL,                    xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+        },
+
+        [xi.zone.PASHHOW_MARSHLANDS] =
+        {
+            { xi.item.FIRE_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.ICE_CRYSTAL,                     xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WIND_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.EARTH_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHTNING_CRYSTAL,               xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WATER_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHT_CRYSTAL,                   xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+            { xi.item.DARK_CRYSTAL,                    xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+        },
+
+        [xi.zone.ROLANBERRY_FIELDS] =
+        {
+            { xi.item.SLEEPSHROOM,                     xi.craftRank.AMATEUR,     641,  641,  641,  641,  641,  641,  641,  641,  641,  641,  641 },
+            { xi.item.WOOZYSHROOM,                     xi.craftRank.AMATEUR,    1401, 1401, 1401, 1401, 1401, 1401, 1401, 1401, 1401, 1401, 1401 },
+            { xi.item.DANCESHROOM,                     xi.craftRank.INITIATE,     17,   20,   24,   24,   24,   24,   24,   24,   24,   24,   24 },
+            { xi.item.DEATHBALL,                       xi.craftRank.ADEPT,         2,    4,    9,   18,   36,   54,   72,   90,  108,  135,  135 },
+            { xi.item.PUFFBALL,                        xi.craftRank.ARTISAN,       1,    3,    4,    6,    7,    8,    9,   10,   11,   11,   11 },
+            { xi.item.KING_TRUFFLE,                    xi.craftRank.EXPERT,        1,    1,    1,    1,    1,    1,    2,    3,    3,    4,    5 },
+        },
+
+        [xi.zone.SAUROMUGUE_CHAMPAIGN] =
+        {
+            { xi.item.BONE_CHIP,                       xi.craftRank.AMATEUR,     815,  815,  815,  815,  815,  815,  815,  815,  815,  815,  815 },
+            { xi.item.SEASHELL,                        xi.craftRank.AMATEUR,    1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025 },
+            { xi.item.HANDFUL_OF_FISH_SCALES,          xi.craftRank.AMATEUR,     520,  520,  520,  520,  520,  520,  520,  520,  520,  520,  520 },
+            { xi.item.HIGH_QUALITY_PUGIL_SCALES,       xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.TURTLE_SHELL,                    xi.craftRank.VETERAN,       1,    2,    4,    9,   15,   30,   42,   55,   67,   80,   80 },
+            { xi.item.TITANICTUS_SHELL,                xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+            { xi.item.DEMON_HORN,                      xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+            { xi.item.DEMON_SKULL,                     xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+            { xi.item.HANDFUL_OF_WYVERN_SCALES,        xi.craftRank.ARTISAN,      25,   35,   45,   90,  125,  160,  195,  230,  230,  230,  230 },
+            { xi.item.HANDFUL_OF_DRAGON_SCALES,        xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+        },
+
+        [xi.zone.SOUTH_GUSTABERG] =
+        {
+            { xi.item.FIRE_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.ICE_CRYSTAL,                     xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WIND_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.EARTH_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHTNING_CRYSTAL,               xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WATER_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHT_CRYSTAL,                   xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+            { xi.item.DARK_CRYSTAL,                    xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+        },
+
+        [xi.zone.TAHRONGI_CANYON] =
+        {
+            { xi.item.BONE_CHIP,                       xi.craftRank.AMATEUR,     815,  815,  815,  815,  815,  815,  815,  815,  815,  815,  815 },
+            { xi.item.SEASHELL,                        xi.craftRank.AMATEUR,    1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025 },
+            { xi.item.HANDFUL_OF_FISH_SCALES,          xi.craftRank.AMATEUR,     520,  520,  520,  520,  520,  520,  520,  520,  520,  520,  520 },
+            { xi.item.HIGH_QUALITY_PUGIL_SCALES,       xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.TURTLE_SHELL,                    xi.craftRank.VETERAN,       1,    2,    4,    9,   15,   30,   42,   55,   67,   80,   80 },
+            { xi.item.TITANICTUS_SHELL,                xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+            { xi.item.DEMON_HORN,                      xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+            { xi.item.DEMON_SKULL,                     xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+            { xi.item.HANDFUL_OF_WYVERN_SCALES,        xi.craftRank.ARTISAN,      25,   35,   45,   90,  125,  160,  195,  230,  230,  230,  230 },
+            { xi.item.HANDFUL_OF_DRAGON_SCALES,        xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+        },
+
+        [xi.zone.THE_SANCTUARY_OF_ZITAH] =
+        {
+            { xi.item.ARROWWOOD_LOG,                   xi.craftRank.AMATEUR,    1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568 },
+            { xi.item.YEW_LOG,                         xi.craftRank.NOVICE,      151,  191,  232,  273,  273,  273,  273,  273,  273,  273,  273 },
+            { xi.item.ELM_LOG,                         xi.craftRank.NOVICE,       37,   48,   58,   68,   68,   68,   68,   68,   68,   68,   68 },
+            { xi.item.OAK_LOG,                         xi.craftRank.JOURNEYMAN,   14,   28,   39,   49,   59,   70,   70,   70,   70,   70,   70 },
+            { xi.item.MAHOGANY_LOG,                    xi.craftRank.APPRENTICE,   31,   36,   42,   48,   69,   78,   78,   78,   78,   78,   78 },
+            { xi.item.EBONY_LOG,                       xi.craftRank.JOURNEYMAN,   11,   22,   29,   39,   49,   59,   68,   68,   68,   68,   68 },
+            { xi.item.ROSEWOOD_LOG,                    xi.craftRank.APPRENTICE,   24,   38,   49,   62,   73,   80,   80,   80,   80,   80,   80 },
+            { xi.item.PIECE_OF_ANCIENT_LUMBER,         xi.craftRank.ADEPT,         1,    1,    2,    3,    6,    9,   12,   15,   19,   23,   23 },
+            { xi.item.LACQUER_TREE_LOG,                xi.craftRank.ADEPT,         1,    1,    2,    3,    6,    9,   12,   15,   19,   23,   23 },
+        },
+
+        [xi.zone.VALKURM_DUNES] =
+        {
+            { xi.item.BONE_CHIP,                       xi.craftRank.AMATEUR,     815,  815,  815,  815,  815,  815,  815,  815,  815,  815,  815 },
+            { xi.item.SEASHELL,                        xi.craftRank.AMATEUR,    1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025 },
+            { xi.item.HANDFUL_OF_FISH_SCALES,          xi.craftRank.AMATEUR,     520,  520,  520,  520,  520,  520,  520,  520,  520,  520,  520 },
+            { xi.item.HIGH_QUALITY_PUGIL_SCALES,       xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.TURTLE_SHELL,                    xi.craftRank.VETERAN,       1,    2,    4,    9,   15,   30,   42,   55,   67,   80,   80 },
+            { xi.item.TITANICTUS_SHELL,                xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+            { xi.item.DEMON_HORN,                      xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+            { xi.item.DEMON_SKULL,                     xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+            { xi.item.HANDFUL_OF_WYVERN_SCALES,        xi.craftRank.ARTISAN,      25,   35,   45,   90,  125,  160,  195,  230,  230,  230,  230 },
+            { xi.item.HANDFUL_OF_DRAGON_SCALES,        xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+        },
+
+        [xi.zone.WAJAOM_WOODLANDS] =
+        {
+            { xi.item.FLINT_STONE,                     xi.craftRank.AMATEUR,     737,  737,  737,  737,  737,  737,  737,  737,  737,  737,  737 },
+            { xi.item.CHUNK_OF_GOLD_ORE,               xi.craftRank.ARTISAN,      20,   30,   40,   80,  110,  140,  170,  195,  195,  195,  195 },
+            { xi.item.CHUNK_OF_PLATINUM_ORE,           xi.craftRank.ADEPT,         3,    5,    8,   12,   25,   37,   47,   57,   70,   70,   70 },
+            { xi.item.CHUNK_OF_ALUMINUM_ORE,           xi.craftRank.ARTISAN,       3,    5,    8,   12,   25,   37,   47,   57,   70,   70,   70 },
+            { xi.item.CHUNK_OF_DARKSTEEL_ORE,          xi.craftRank.ADEPT,         6,   10,   17,   22,   45,   65,   82,   97,  117,  117,  117 },
+            { xi.item.CHUNK_OF_KAOLIN,                 xi.craftRank.ADEPT,         1,    2,    5,   10,   20,   30,   40,   50,   60,   75,   75 },
+            { xi.item.CHUNK_OF_ADAMAN_ORE,             xi.craftRank.EXPERT,        1,    1,    1,    3,    5,   10,   17,   22,   27,   35,   42 },
+            { xi.item.CHUNK_OF_ORICHALCUM_ORE,         xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+        },
+
+        [xi.zone.WESTERN_ALTEPA_DESERT] =
+        {
+            { xi.item.BONE_CHIP,                       xi.craftRank.AMATEUR,     815,  815,  815,  815,  815,  815,  815,  815,  815,  815,  815 },
+            { xi.item.SEASHELL,                        xi.craftRank.AMATEUR,    1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025, 1025 },
+            { xi.item.HANDFUL_OF_FISH_SCALES,          xi.craftRank.AMATEUR,     520,  520,  520,  520,  520,  520,  520,  520,  520,  520,  520 },
+            { xi.item.HIGH_QUALITY_PUGIL_SCALES,       xi.craftRank.RECRUIT,     425,  450,  500,  505,  510,  500,  500,  500,  500,  500,  500 },
+            { xi.item.TURTLE_SHELL,                    xi.craftRank.VETERAN,       1,    2,    4,    9,   15,   30,   42,   55,   67,   80,   80 },
+            { xi.item.TITANICTUS_SHELL,                xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+            { xi.item.DEMON_HORN,                      xi.craftRank.ARTISAN,      20,   30,   45,   80,  110,  125,  150,  160,  160,  160,  160 },
+            { xi.item.DEMON_SKULL,                     xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+            { xi.item.HANDFUL_OF_WYVERN_SCALES,        xi.craftRank.ARTISAN,      25,   35,   45,   90,  125,  160,  195,  230,  230,  230,  230 },
+            { xi.item.HANDFUL_OF_DRAGON_SCALES,        xi.craftRank.EXPERT,        1,    1,    1,    1,    3,    7,   15,   22,   27,   37,   45 },
+        },
+
+        [xi.zone.WEST_RONFAURE] =
+        {
+            { xi.item.FIRE_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.ICE_CRYSTAL,                     xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WIND_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.EARTH_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHTNING_CRYSTAL,               xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WATER_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHT_CRYSTAL,                   xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+            { xi.item.DARK_CRYSTAL,                    xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+        },
+
+        [xi.zone.WEST_SARUTABARUTA] =
+        {
+            { xi.item.FIRE_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.ICE_CRYSTAL,                     xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WIND_CRYSTAL,                    xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.EARTH_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHTNING_CRYSTAL,               xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.WATER_CRYSTAL,                   xi.craftRank.AMATEUR,     440,  560,  680,  800,  800,  800,  800,  800,  800,  800,  800 },
+            { xi.item.LIGHT_CRYSTAL,                   xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+            { xi.item.DARK_CRYSTAL,                    xi.craftRank.AMATEUR,     220,  280,  340,  400,  400,  400,  400,  400,  400,  400,  400 },
+        },
+
+        [xi.zone.YHOATOR_JUNGLE] =
+        {
+            { xi.item.ARROWWOOD_LOG,                   xi.craftRank.AMATEUR,    1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568 },
+            { xi.item.YEW_LOG,                         xi.craftRank.NOVICE,      151,  191,  232,  273,  273,  273,  273,  273,  273,  273,  273 },
+            { xi.item.ELM_LOG,                         xi.craftRank.NOVICE,       37,   48,   58,   68,   68,   68,   68,   68,   68,   68,   68 },
+            { xi.item.OAK_LOG,                         xi.craftRank.JOURNEYMAN,   14,   28,   39,   49,   59,   70,   70,   70,   70,   70,   70 },
+            { xi.item.MAHOGANY_LOG,                    xi.craftRank.APPRENTICE,   31,   36,   42,   48,   69,   78,   78,   78,   78,   78,   78 },
+            { xi.item.EBONY_LOG,                       xi.craftRank.JOURNEYMAN,   11,   22,   29,   39,   49,   59,   68,   68,   68,   68,   68 },
+            { xi.item.ROSEWOOD_LOG,                    xi.craftRank.APPRENTICE,   24,   38,   49,   62,   73,   80,   80,   80,   80,   80,   80 },
+            { xi.item.PIECE_OF_ANCIENT_LUMBER,         xi.craftRank.ADEPT,         1,    1,    2,    3,    6,    9,   12,   15,   19,   23,   23 },
+            { xi.item.LACQUER_TREE_LOG,                xi.craftRank.ADEPT,         1,    1,    2,    3,    6,    9,   12,   15,   19,   23,   23 },
+        },
+
+        [xi.zone.YUHTUNGA_JUNGLE] =
+        {
+            { xi.item.ARROWWOOD_LOG,                   xi.craftRank.AMATEUR,    1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568, 1568 },
+            { xi.item.YEW_LOG,                         xi.craftRank.NOVICE,      151,  191,  232,  273,  273,  273,  273,  273,  273,  273,  273 },
+            { xi.item.ELM_LOG,                         xi.craftRank.NOVICE,       37,   48,   58,   68,   68,   68,   68,   68,   68,   68,   68 },
+            { xi.item.OAK_LOG,                         xi.craftRank.JOURNEYMAN,   14,   28,   39,   49,   59,   70,   70,   70,   70,   70,   70 },
+            { xi.item.MAHOGANY_LOG,                    xi.craftRank.APPRENTICE,   31,   36,   42,   48,   69,   78,   78,   78,   78,   78,   78 },
+            { xi.item.EBONY_LOG,                       xi.craftRank.JOURNEYMAN,   11,   22,   29,   39,   49,   59,   68,   68,   68,   68,   68 },
+            { xi.item.ROSEWOOD_LOG,                    xi.craftRank.APPRENTICE,   24,   38,   49,   62,   73,   80,   80,   80,   80,   80,   80 },
+            { xi.item.PIECE_OF_ANCIENT_LUMBER,         xi.craftRank.ADEPT,         1,    1,    2,    3,    6,    9,   12,   15,   19,   23,   23 },
+            { xi.item.LACQUER_TREE_LOG,                xi.craftRank.ADEPT,         1,    1,    2,    3,    6,    9,   12,   15,   19,   23,   23 },
+        },
+    },
+}

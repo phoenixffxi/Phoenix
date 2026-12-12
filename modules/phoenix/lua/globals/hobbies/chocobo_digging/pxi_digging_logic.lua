@@ -1,8 +1,13 @@
 -----------------------------------
 -- Phoenix Chocobo Digging Logic
 -- TODO: send upstream
+-- Burrow and Bore follow the rules from before the June 7, 2016 version update, and a chocobo's stats do nothing for digging.
+-- Source: https://forum.square-enix.com/ffxi/threads/50759?p=579904#post579904
+-- Source: https://forum.square-enix.com/ffxi/threads/50760?p=579911#post579911
+-- Source: https://wiki.ffo.jp/html/29351.html
 -----------------------------------
 require('modules/module_utils')
+require('scripts/globals/hobbies/chocobo_raising/whistle')
 require('modules/phoenix/lua/globals/hobbies/chocobo_digging/pxi_digging_data')
 -----------------------------------
 local m = Module:new('pxi_digging')
@@ -41,9 +46,8 @@ local function awardExperience(player, text, itemRank)
 end
 
 -- Handle item roll
-local function handleItemRoll(player, zoneId, rank, currentHour, currentWeather, elementalOreActive)
+local function handleItemRoll(player, zoneId, rank, isNight, currentWeather, elementalOreActive)
     local entries = {}
-    local isNight = currentHour >= 20 or currentHour < 4
     local crystal = xi.chocoboDig.crystalByWeather[currentWeather]
     local cluster = xi.chocoboDig.clusterByWeather[currentWeather]
     local ore     = xi.chocoboDig.elementalOreByDay[VanadielDayOfTheWeek()]
@@ -83,6 +87,42 @@ local function handleItemRoll(player, zoneId, rank, currentHour, currentWeather,
     local loot = utils.selectFromLootGroups(player, { entries })
 
     return loot[1]
+end
+
+-- Burrow and Bore each get one try at half the accuracy, made only after the regular dig misses. A dig still finds one item at most.
+-- Half matches a 2007 player's Burrow log, and a try for each matches a 2009 player's greens use with a chocobo that had both.
+-- Capture needed. A chocobo with both tries them in a random order, since no era source says which came first.
+local function handleAbilityRoll(player, zoneId, rank, isNight, abilities, accuracy)
+    local tables = {}
+
+    for _, ability in ipairs(abilities) do
+        local rows    = xi.chocoboDig.abilityTable[ability] and xi.chocoboDig.abilityTable[ability][zoneId]
+        local entries = {}
+
+        if rows then
+            for _, row in ipairs(rows) do
+                if isNight or not xi.chocoboDig.nightOnlyItems[row[1]] then
+                    table.insert(entries, { itemId = row[1], rank = row[2], weight = row[rank + 3] })
+                end
+            end
+        end
+
+        if #entries > 0 then
+            table.insert(tables, entries)
+        end
+    end
+
+    if #tables == 2 and math.randomInt(1, 2) == 2 then
+        tables[1], tables[2] = tables[2], tables[1]
+    end
+
+    for _, entries in ipairs(tables) do
+        if math.randomInt(1, 200) <= accuracy then
+            return utils.selectFromLootGroups(player, { entries })[1]
+        end
+    end
+
+    return nil
 end
 
 -- Make sure we have enough room for the item.
@@ -171,8 +211,37 @@ m:addOverride('xi.chocoboDig.start', function(player)
     player:setLocalVar('[DIG]LastZPosSign', currentZSign)
     player:setLocalVar('[DIG]LastDigTime', GetSystemTime())
 
-    -- Accuracy check
-    if math.randomInt(1, 100) > xi.chocoboDig.accuracy[skillRank] then
+    -- A rental brings no abilities. A registered chocobo, called by whistle or /mount, brings its registered ones.
+    local abilities = {}
+    local mount     = player:getStatusEffect(xi.effect.MOUNTED)
+    if
+        mount and
+        mount:getPower() == xi.mount.CHOCOBO and
+        bit.band(mount:getSubPower(), xi.chocoboRaising.personalChocoboFlag) ~= 0 and
+        player:getFieldChocobo()
+    then
+        abilities = xi.chocoboRaising.whistle.registeredAbilities(player)
+    end
+
+    local accuracy       = xi.chocoboDig.accuracy[skillRank]
+    local currentWeather = player:getWeather(true)
+    local currentHour    = VanadielHour()
+    local isNight        = currentHour >= 20 or currentHour < 4
+    local result         = nil
+
+    if math.randomInt(1, 100) <= accuracy then
+        local currentMoonPhase   = getVanadielMoonCycle()
+        local isActiveWeather    = currentWeather ~= xi.weather.NONE and currentWeather ~= xi.weather.SUNSHINE and currentWeather ~= xi.weather.CLOUDS
+        local isWaxingCrescent   = currentMoonPhase == xi.moonCycle.LESSER_WAXING_CRESCENT
+        local elementalOreActive = xi.chocoboDig.elementalOreZones[zoneId] and isActiveWeather and isWaxingCrescent
+
+        -- Check for regular items. Crystals, Clusters & Elemental Ores are all inserted into this layer.
+        result = handleItemRoll(player, zoneId, skillRank, isNight, currentWeather, elementalOreActive)
+    else
+        result = handleAbilityRoll(player, zoneId, skillRank, isNight, abilities, accuracy)
+    end
+
+    if not result then
         player:timer(3000, function(playerArg)
             playerArg:messageText(playerArg, text.FIND_NOTHING)
         end)
@@ -180,18 +249,9 @@ m:addOverride('xi.chocoboDig.start', function(player)
         return true
     end
 
-    local currentWeather     = player:getWeather(true)
-    local currentMoonPhase   = getVanadielMoonCycle()
-    local currentHour        = VanadielHour()
-    local isActiveWeather    = currentWeather ~= xi.weather.NONE and currentWeather ~= xi.weather.SUNSHINE and currentWeather ~= xi.weather.CLOUDS
-    local isWaxingCrescent   = currentMoonPhase == xi.moonCycle.LESSER_WAXING_CRESCENT
-    local elementalOreActive = xi.chocoboDig.elementalOreZones[zoneId] and isActiveWeather and isWaxingCrescent
-
-    -- Check for regular items. Crystals, Clusters & Elemental Ores are all inserted into this layer.
-    local result = handleItemRoll(player, zoneId, skillRank, currentHour, currentWeather, elementalOreActive)
-
     handleItemObtained(player, text, result.itemId, result.rank)
 
+    -- Burrow and Bore finds count toward the daily limit like any other find.
     xi.chocoboDig.updateFatigue(player, itemsDug + 1)
 
     -- Dig ended. Send digging animation to players.
