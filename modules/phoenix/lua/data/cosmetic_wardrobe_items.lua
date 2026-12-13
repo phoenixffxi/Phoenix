@@ -155,6 +155,9 @@ local cosmeticItems =
     xi.item.TIDAL_TALISMAN,
     xi.item.DROVERS_MANTLE,
     xi.item.TRICK_STAFF_II,
+    xi.item.KINGDOM_STABLES_COLLAR,
+    xi.item.REPUBLIC_STABLES_MEDAL,
+    xi.item.FEDERATION_STABLES_SCARF,
 
     -- Beta Tester rewards
     xi.item.CELESTE_CAP,
