@@ -64,8 +64,8 @@ public:
     CAutomatonController(CAutomatonEntity* PPet);
 
     auto Disengage() -> bool override;
-    auto Cast(EntityId target, SpellID spellid) -> bool override;
-    auto MobSkill(EntityId target, uint16 wsid, Maybe<timer::duration> castTimeOverride) -> bool override;
+    auto Cast(EntityId target, xi::Spell spellid) -> bool override;
+    auto MobSkill(EntityId target, xi::MobSkill wsid, Maybe<timer::duration> castTimeOverride) -> bool override;
 
 protected:
     auto DoCombatTick(timer::time_point tick) -> Task<void> override;
@@ -92,17 +92,15 @@ private:
 
     CAutomatonEntity* PAutomaton;
 
-    timer::duration      m_actionCooldown{ 3s };
-    timer::duration      m_rangedCooldown{};
-    static constexpr int m_RangedAbility{ 1949 };
-    timer::duration      m_magicCooldown{};
-    timer::duration      m_enfeebleCooldown{};
-    timer::duration      m_elementalCooldown{};
-    timer::duration      m_healCooldown{};
-    timer::duration      m_enhanceCooldown{};
-    timer::duration      m_statusCooldown{};
-    timer::duration      m_shieldbashCooldown{};
-    static constexpr int m_ShieldBashAbility{ 1944 };
+    timer::duration m_actionCooldown{ 3s };
+    timer::duration m_rangedCooldown{};
+    timer::duration m_magicCooldown{};
+    timer::duration m_enfeebleCooldown{};
+    timer::duration m_elementalCooldown{};
+    timer::duration m_healCooldown{};
+    timer::duration m_enhanceCooldown{};
+    timer::duration m_statusCooldown{};
+    timer::duration m_shieldbashCooldown{};
 
     timer::time_point m_LastActionTime;
     timer::time_point m_LastMagicTime;
@@ -119,9 +117,9 @@ namespace automaton
 {
 
 void LoadAutomatonSpellList();
-auto CanUseSpell(CAutomatonEntity* PCaster, SpellID spellid) -> bool;
-auto CanUseEnfeeble(CBattleEntity* PTarget, SpellID spell) -> bool;
-auto FindNaSpell(const CStatusEffect* PStatus) -> Maybe<SpellID>;
+auto CanUseSpell(CAutomatonEntity* PCaster, xi::Spell spellid) -> bool;
+auto CanUseEnfeeble(CBattleEntity* PTarget, xi::Spell spell) -> bool;
+auto FindNaSpell(const CStatusEffect* PStatus) -> Maybe<xi::Spell>;
 void LoadAutomatonAbilities();
 
 }; // namespace automaton

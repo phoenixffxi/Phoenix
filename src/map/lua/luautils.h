@@ -39,6 +39,7 @@
 #include "data/enums/content.h"
 #include "data/enums/emote.h"
 #include "data/enums/item_flag.h"
+#include "data/enums/mob_skill.h"
 #include "data/enums/nation.h"
 #include "data/enums/region.h"
 
@@ -71,6 +72,7 @@ class IPP;
 namespace xi
 {
 
+enum class Spell : uint16_t;
 enum class Weather : uint16_t;
 
 } // namespace xi
@@ -317,7 +319,7 @@ void ZNMPopPriceDecay();   // Price of ZNM pop items decay over time
 
 auto GetReadOnlyItem(uint32 id) -> const CItem*; // Returns a read only lookup item object of the specified ID
 auto GetAbility(uint16 id) -> CAbility*;
-auto GetSpell(uint16 id) -> CSpell*;
+auto GetSpell(xi::Spell id) -> CSpell*;
 
 auto SpawnMob(uint32 mobid, const sol::object& arg2, const sol::object& arg3) -> CBaseEntity*; // Spawn Mob By Mob Id - NMs, BCNM...
 void DespawnMob(uint32 mobid, const sol::object& arg2);                                        // Despawn (Fade Out) Mob By Id
@@ -440,7 +442,7 @@ auto OnSpellCast(CBattleEntity* PCaster, CBattleEntity* PTarget, CSpell* PSpell,
 void OnSpellPrecast(CBattleEntity* PCaster, CSpell* PSpell);
 void OnSpellCastStart(CBattleEntity* PCaster, CBattleEntity* PTarget, CSpell* PSpell);
 void OnSpellInterrupted(CBattleEntity* PCaster, CSpell* PSpell);
-auto OnMobSpellChoose(CBattleEntity* PCaster, CBattleEntity* PTarget, Maybe<SpellID> startingSpellId) -> std::tuple<Maybe<SpellID>, Maybe<CBattleEntity*>>;
+auto OnMobSpellChoose(CBattleEntity* PCaster, CBattleEntity* PTarget, Maybe<xi::Spell> startingSpellId) -> std::tuple<Maybe<xi::Spell>, Maybe<CBattleEntity*>>;
 void OnMagicHit(CBattleEntity* PCaster, CBattleEntity* PTarget, CSpell* PSpell);
 void OnWeaponskillHit(CBattleEntity* PMob, CBaseEntity* PAttacker, uint16 PWeaponskill);
 auto OnTrustSpellCastCheckBattlefieldTrusts(CBattleEntity* PCaster) -> bool; // Triggered if spell is a trust spell during onCast to determine to interrupt spell or not
@@ -482,7 +484,7 @@ void OnBattlefieldKick(CCharEntity* PChar);
 void OnBattlefieldRegister(CCharEntity* PChar, CBattlefield* PBattlefield);
 void OnBattlefieldDestroy(CBattlefield* PBattlefield);
 
-auto OnMobMobskillChoose(CBattleEntity* PMob, CBattleEntity* PTarget, uint16 chosenSkillId) -> uint16;
+auto OnMobMobskillChoose(CBattleEntity* PMob, CBattleEntity* PTarget, xi::MobSkill chosenSkill) -> xi::MobSkill;
 auto OnMobWeaponSkill(CBaseEntity* PMob, CBaseEntity* PTarget, CMobSkill* PMobSkill, action_t* action) -> int32;
 auto OnMobSkillCheck(CBaseEntity* PChar, CBaseEntity* PMob, CMobSkill* PMobSkill) -> int32; // triggers before mob weapon skill is used, returns 0 if the move is valid
 auto OnMobSkillTarget(CBattleEntity* PTarget, CBaseEntity* PMob, CMobSkill* PMobSkill) -> CBattleEntity*;
