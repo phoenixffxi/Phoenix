@@ -6,10 +6,10 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Armet_Beetle:
-    id:            244
-    display_name:  Locus_Armet_Beetle
-    species:       beetle
-    skill_list_id: 49
+    id:           244
+    display_name: Locus_Armet_Beetle
+    species:      beetle
+    skill_list:   beetle
     attributes:
       combat:
         skill: polearm
@@ -39,10 +39,10 @@ templates:
         beetle_jaw:   0
 
   Cutlass_Scorpion:
-    id:            871
-    display_name:  Cutlass_Scorpion_AC
-    species:       scorpion
-    skill_list_id: 217
+    id:           871
+    display_name: Cutlass_Scorpion_AC
+    species:      scorpion
+    skill_list:   scorpion
     attributes:
       combat:
         skill: scythe
@@ -72,10 +72,10 @@ templates:
         scorpion_claw:  0
 
   Dire_Bat:
-    id:            6456
-    display_name:  Dire_Bat_UDT_TC_SSG
-    species:       bat
-    skill_list_id: 46
+    id:           6456
+    display_name: Dire_Bat_UDT_TC_SSG
+    species:      bat
+    skill_list:   bat
     attributes:
       combat:
         skill: club
@@ -107,11 +107,11 @@ templates:
         bat_wing: 0
 
   Lemures:
-    id:            1514
-    display_name:  Ghost
-    species:       ghost
-    spell_list_id: 28
-    skill_list_id: 121
+    id:           1514
+    display_name: Ghost
+    species:      ghost
+    spell_list:   undead
+    skill_list:   ghost
     attributes:
       combat:
         skill: staff
@@ -137,11 +137,11 @@ templates:
         square_of_cotton_cloth: 0
 
   Thousand_Eyes:
-    id:            1073
-    display_name:  Dodomeki
-    species:       hecteye
-    spell_list_id: 10
-    skill_list_id: 139
+    id:           1073
+    display_name: Dodomeki
+    species:      hecteye
+    spell_list:   hecteyes
+    skill_list:   hecteyes
     attributes:
       combat:
         skill: staff
@@ -170,12 +170,12 @@ templates:
         hecteyes_eye: 0
 
   Tomb_Worm:
-    id:            3946
-    display_name:  Locus_Tomb_Worm
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list_id: 258
+    id:           3946
+    display_name: Locus_Tomb_Worm
+    species:      worm
+    roam:         [worm]
+    spell_list:   worm
+    skill_list:   worm
     attributes:
       combat:
         skill: scythe

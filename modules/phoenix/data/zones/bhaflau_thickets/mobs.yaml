@@ -34,10 +34,10 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Wivre:
-    id:            5648
-    display_name:  Wivre_past
-    species:       wivre
-    skill_list_id: 257
+    id:           5648
+    display_name: Wivre_past
+    species:      wivre
+    skill_list:   wivre
     attributes:
       combat:
         skill: axe

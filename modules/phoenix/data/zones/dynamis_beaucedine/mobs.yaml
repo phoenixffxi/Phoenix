@@ -8,11 +8,11 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Dynamis_Effigy:
-    id:            1152
-    species:       quadav_statue
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list_id: 94
+    id:         1152
+    species:    quadav_statue
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: dynamis_statue_quadav
     attributes:
       combat:
         skill: staff
@@ -44,11 +44,11 @@ templates:
           item:   one_hundred_byne_bill
 
   Dynamis_Icon:
-    id:            1153
-    species:       yagudo_statue
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list_id: 95
+    id:         1153
+    species:    yagudo_statue
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff
@@ -80,11 +80,11 @@ templates:
           item:   lungo-nango_jadeshell
 
   Dynamis_Statue:
-    id:            1155
-    species:       goblin_statue
-    type:          [notorious, battlefield]
-    spell_list_id: 20
-    skill_list_id: 92
+    id:         1155
+    species:    goblin_statue
+    type:       [notorious, battlefield]
+    spell_list: beastmen_whm
+    skill_list: dynamis_statue_goblin
     attributes:
       combat:
         skill: club
@@ -116,11 +116,11 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Dynamis_Tombstone:
-    id:            1156
-    species:       orc_statue
-    type:          [notorious, battlefield]
-    spell_list_id: 3
-    skill_list_id: 93
+    id:         1156
+    species:    orc_statue
+    type:       [notorious, battlefield]
+    spell_list: beastmen_rdm
+    skill_list: dynamis_statue_orc
     attributes:
       combat:
         skill: club
@@ -753,7 +753,7 @@ templates:
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hee_Mida_the_Meticulous:
-    spell_list_id: 0
+    spell_list: null
     attributes:
       spawn:
         type: [scripted]

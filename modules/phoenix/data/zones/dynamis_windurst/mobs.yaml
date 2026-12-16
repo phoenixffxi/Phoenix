@@ -8,11 +8,11 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Manifest_Icon:
-    id:            5122
-    species:       yagudo_statue
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 95
+    id:         5122
+    species:    yagudo_statue
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff

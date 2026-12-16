@@ -8,11 +8,11 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   AaNyu_Dismantler:
-    id:            16
-    species:       dynamis_quadav
-    type:          [notorious, battlefield]
-    spell_list_id: 5
-    skill_list_id: 705
+    id:         16
+    species:    dynamis_quadav
+    type:       [notorious, battlefield]
+    spell_list: beastmen_drk
+    skill_list: dynamis_quadav_nm
     attributes:
       combat:
         skill: great_sword
@@ -58,10 +58,10 @@ templates:
       steal: one_byne_bill
 
   BeEbo_Tortoisedriver:
-    id:            20015
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 337
+    id:         20015
+    species:    dynamis_quadav
+    type:       [notorious]
+    skill_list: quadav_nm
     attributes:
       combat:
         skill: axe
@@ -109,11 +109,11 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_WAR:
-    id:            20000
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 705
+    id:           20000
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: great_axe
@@ -160,12 +160,12 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_WHM:
-    id:            20001
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list_id: 705
+    id:           20001
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    spell_list:   beastmen_whm
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: club
@@ -213,11 +213,11 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_MNK:
-    id:            20002
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 705
+    id:           20002
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: hand_to_hand
@@ -265,12 +265,12 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_BLM:
-    id:            20003
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 2
-    skill_list_id: 705
+    id:           20003
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    spell_list:   default_no_buff
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: club
@@ -318,11 +318,11 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_THF:
-    id:            20004
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 705
+    id:           20004
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: dagger
@@ -369,12 +369,12 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_DRK:
-    id:            20005
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list_id: 705
+    id:           20005
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    spell_list:   beastmen_drk
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: great_axe
@@ -422,12 +422,12 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_PLD:
-    id:            20006
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list_id: 705
+    id:           20006
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    spell_list:   beastmen_pld
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: great_sword
@@ -475,12 +475,12 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_BRD:
-    id:            20007
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 6
-    skill_list_id: 705
+    id:           20007
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    spell_list:   beastmen_brd
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: club
@@ -528,12 +528,12 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_NIN:
-    id:            20008
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 7
-    skill_list_id: 705
+    id:           20008
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    spell_list:   beastmen_nin
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: great_axe
@@ -581,11 +581,11 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_SAM:
-    id:            20009
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 705
+    id:           20009
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: katana
@@ -632,11 +632,11 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_RNG:
-    id:            20010
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 705
+    id:           20010
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: club
@@ -683,12 +683,12 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_SMN:
-    id:            20011
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 141
-    skill_list_id: 705
+    id:           20011
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    spells:       [carbuncle, ifrit, titan, leviathan, garuda, shiva, ramuh]
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: club
@@ -736,12 +736,12 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_RDM:
-    id:            20012
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list_id: 705
+    id:           20012
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    spell_list:   beastmen_rdm
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: sword
@@ -789,11 +789,11 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_DRG:
-    id:            20013
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 705
+    id:           20013
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: sword
@@ -840,11 +840,11 @@ templates:
       steal: one_byne_bill
 
   Effigy_Shield_BST:
-    id:            20014
-    display_name:  Effigy_Shield
-    species:       dynamis_quadav
-    type:          [notorious]
-    skill_list_id: 705
+    id:           20014
+    display_name: Effigy_Shield
+    species:      dynamis_quadav
+    type:         [notorious]
+    skill_list:   dynamis_quadav_nm
     attributes:
       combat:
         skill: axe

@@ -8,11 +8,10 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Air_Elemental:
-    id:            71
-    species:       air_elemental
-    type:          [notorious]
-    spell_list_id: 12
-    skill_list_id: 99
+    id:         71
+    species:    air_elemental
+    type:       [notorious]
+    spell_list: elemental_air
     attributes:
       combat:
         skill: staff
@@ -57,11 +56,10 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Dark_Elemental:
-    id:            913
-    species:       dark_elemental
-    type:          [notorious]
-    spell_list_id: 18
-    skill_list_id: 100
+    id:         913
+    species:    dark_elemental
+    type:       [notorious]
+    spell_list: elemental_dark
     attributes:
       combat:
         skill: club
@@ -98,11 +96,10 @@ templates:
           item:   dark_cluster
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    type:          [notorious]
-    spell_list_id: 13
-    skill_list_id: 101
+    id:         1160
+    species:    earth_elemental
+    type:       [notorious]
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -139,11 +136,10 @@ templates:
           item:   earth_cluster
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    type:          [notorious]
-    spell_list_id: 17
-    skill_list_id: 102
+    id:         1341
+    species:    fire_elemental
+    type:       [notorious]
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -180,11 +176,10 @@ templates:
           item:   fire_cluster
 
   Ice_Elemental:
-    id:            2043
-    species:       ice_elemental
-    type:          [notorious]
-    spell_list_id: 14
-    skill_list_id: 103
+    id:         2043
+    species:    ice_elemental
+    type:       [notorious]
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -221,11 +216,10 @@ templates:
           item:   ice_cluster
 
   Light_Elemental:
-    id:            2413
-    species:       light_elemental
-    type:          [notorious]
-    spell_list_id: 19
-    skill_list_id: 104
+    id:         2413
+    species:    light_elemental
+    type:       [notorious]
+    spell_list: elemental_light
     attributes:
       combat:
         skill: club
@@ -260,11 +254,10 @@ templates:
           item:   light_cluster
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    type:          [notorious]
-    spell_list_id: 16
-    skill_list_id: 105
+    id:         3912
+    species:    thunder_elemental
+    type:       [notorious]
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -301,11 +294,10 @@ templates:
           item:   lightning_cluster
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    type:          [notorious]
-    spell_list_id: 15
-    skill_list_id: 106
+    id:         4309
+    species:    water_elemental
+    type:       [notorious]
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff
