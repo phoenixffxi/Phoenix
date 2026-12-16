@@ -35,9 +35,9 @@ templates:
 
   # Links, unlike the Lesser Colibri.
   Greater_Colibri:
-    id:            1802
-    species:       colibri
-    skill_list_id: 72
+    id:         1802
+    species:    colibri
+    skill_list: colibri
     attributes:
       combat:
         skill: dagger

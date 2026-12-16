@@ -46,6 +46,7 @@ phoenix/data
 era/data/wotg
 era/data/rov
 era/data/soa
+era/data/abyssea
 
 # Sql
 phoenix/sql
