@@ -14,7 +14,7 @@ describe('Phoenix wardrobe unlocks', function()
     -- New characters start with full wardrobes, so shrink them to see the unlock land.
     before_each(function()
         player = xi.test.world:spawnPlayer({ zone = xi.zone.WEST_RONFAURE })
-        for _, bag in ipairs({ xi.inv.WARDROBE, xi.inv.WARDROBE2, xi.inv.WARDROBE3 }) do
+        for _, bag in ipairs({ xi.inv.WARDROBE, xi.inv.WARDROBE_2, xi.inv.WARDROBE_3 }) do
             player:changeContainerSize(bag, -20)
         end
 
@@ -45,16 +45,16 @@ describe('Phoenix wardrobe unlocks', function()
         it('adds 10 slots to Mog Wardrobe 2 for Three Paths', function()
             npcUtil.completeMission(player, xi.mission.log_id.COP, xi.mission.id.cop.THREE_PATHS)
 
-            assertSize(player, xi.inv.WARDROBE2, 70)
+            assertSize(player, xi.inv.WARDROBE_2, 70)
             moduleTest.assertChatLines(player, { 'Your Mog Wardrobe 2 capacity has been increased by 10!' })
         end)
 
         it('holds the notice for a mission that warps until the next zone-in', function()
             npcUtil.completeMission(player, xi.mission.log_id.COP, xi.mission.id.cop.THE_MOTHERCRYSTALS)
 
-            assertSize(player, xi.inv.WARDROBE2, 65)
+            assertSize(player, xi.inv.WARDROBE_2, 65)
             moduleTest.assertChatLines(player, {})
-            assert(player:getCharVar('[Wardrobe]PendingBag') == xi.inv.WARDROBE2, 'the pending bag was not stored')
+            assert(player:getCharVar('[Wardrobe]PendingBag') == xi.inv.WARDROBE_2, 'the pending bag was not stored')
             assert(player:getCharVar('[Wardrobe]PendingAmount') == 5, 'the pending amount was not stored')
 
             player:gotoZone(xi.zone.EAST_RONFAURE)
@@ -72,7 +72,7 @@ describe('Phoenix wardrobe unlocks', function()
         it('adds 5 slots to Mog Wardrobe 2 for an advanced job quest', function()
             npcUtil.completeQuest(player, xi.questLog.SANDORIA, xi.quest.id.sandoria.A_KNIGHTS_TEST, {})
 
-            assertSize(player, xi.inv.WARDROBE2, 65)
+            assertSize(player, xi.inv.WARDROBE_2, 65)
             assert(player:getCharVar('[Wardrobe]Advanced') == 1, 'the unlock was not recorded')
             moduleTest.assertChatLines(player, { 'Your Mog Wardrobe 2 capacity has been increased by 5!' })
         end)
@@ -82,7 +82,7 @@ describe('Phoenix wardrobe unlocks', function()
             npcUtil.giveKeyItem(player, { xi.keyItem.BOARDING_PERMIT })
 
             assertSize(player, xi.inv.WARDROBE, 65)
-            assertSize(player, xi.inv.WARDROBE3, 65)
+            assertSize(player, xi.inv.WARDROBE_3, 65)
             assert(player:getCharVar('[Wardrobe]UnlockMerits') == 1, 'the merit unlock was not recorded')
             assert(player:getCharVar('[Wardrobe]ToAU_Access') == 1, 'the ToAU unlock was not recorded')
         end)

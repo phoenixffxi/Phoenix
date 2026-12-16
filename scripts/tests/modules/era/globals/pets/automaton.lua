@@ -38,7 +38,7 @@ describe('Era automaton pets', function()
 
             assert(cooldowns[xi.automaton.head.HARLEQUIN].global == 30, string.format('Harlequin: expected 30 second global cooldown, got %s', cooldowns[xi.automaton.head.HARLEQUIN].global))
             assert(cooldowns[xi.automaton.head.STORMWAKER].elemental == 30, string.format('Stormwaker: expected 30 second elemental cooldown, got %s', cooldowns[xi.automaton.head.STORMWAKER].elemental))
-            assert(cooldowns[xi.automaton.head.SOULSOOTHER].enhancing == nil, 'Soulsoother: expected no enhancing cooldown')
+            assert(cooldowns[xi.automaton.head.SOULSOOTHER].enhancing == 25, string.format('Soulsoother: expected 25 second enhancing cooldown, got %s', cooldowns[xi.automaton.head.SOULSOOTHER].enhancing))
         end)
 
         it('drops frame damage taken cuts and the Valoredge shield', function()

@@ -9,6 +9,8 @@ local ffi = require('ffi')
 -- Raises a merit through the client's merit menu packet, from the player's Mog House.
 local function raiseMerit(player, merit, ranks)
     for _ = 1, ranks do
+        -- A rank costs at most 5 points, which fits under Phoenix's 10-point cap (map.MAX_MERIT_POINTS)
+        player:setMerits(5)
         local packet = ffi.new('uint8_t[12]')
         packet[4] = 3 -- edit mode
         packet[5] = 1 -- raise
@@ -118,7 +120,6 @@ describe('Phoenix enhancing songs', function()
                 bard.events:finish()
             end
 
-            bard:setMerits(30)
             raiseMerit(bard, xi.merit.FOE_SIRVENTE, 2)
             raiseMerit(bard, xi.merit.ADVENTURERS_DIRGE, 3)
 

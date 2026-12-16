@@ -9,6 +9,8 @@ local moduleTest = require('scripts.tests.helpers.modules')
 -- Raises a merit through the client's merit menu packet, from the player's Mog House.
 local function raiseMerit(player, merit, ranks)
     for _ = 1, ranks do
+        -- A rank costs at most 5 points, which fits under Phoenix's 10-point cap (map.MAX_MERIT_POINTS)
+        player:setMerits(5)
         local packet = ffi.new('uint8_t[12]')
         packet[4] = 3 -- edit mode
         packet[5] = 1 -- raise
@@ -26,7 +28,6 @@ local function spawnWithMerits(job, merits)
         player.events:finish()
     end
 
-    player:setMerits(30)
     for _, entry in ipairs(merits) do
         raiseMerit(player, entry[1], entry[2])
         assert(player:getMerit(entry[1]) == entry[3], string.format('merit %d is %d, expected %d', entry[1], player:getMerit(entry[1]), entry[3]))

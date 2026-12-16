@@ -9,6 +9,8 @@ local moduleTest = require('scripts.tests.helpers.modules')
 -- Raises a merit through the client's merit menu packet, from the player's Mog House.
 local function raiseMerit(player, merit, ranks)
     for _ = 1, ranks do
+        -- A rank costs at most 5 points, which fits under Phoenix's 10-point cap (map.MAX_MERIT_POINTS)
+        player:setMerits(5)
         local packet = ffi.new('uint8_t[12]')
         packet[4] = 3 -- edit mode
         packet[5] = 1 -- raise
@@ -142,7 +144,6 @@ describe('Phoenix enfeebling spells', function()
                     rdm.events:finish()
                 end
 
-                rdm:setMerits(30)
                 raiseMerit(rdm, xi.merit.SLOW_II, 3)
                 raiseMerit(rdm, xi.merit.PARALYZE_II, 3)
                 assert(rdm:getMerit(xi.merit.SLOW_II) == 3, string.format('Slow II merit is %d, expected 3', rdm:getMerit(xi.merit.SLOW_II)))

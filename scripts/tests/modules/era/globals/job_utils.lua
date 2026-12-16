@@ -2,7 +2,9 @@
 -- Era job abilities: pre-Abyssea powers and durations, merit recast cuts, Phantom Roll values
 -- and spirit perpetuation.
 -- Every job's overrides are checked, then one ability for each kind of change.
+-- Covers: modules/era/lua/globals/job_utils/bard.lua
 -- Covers: modules/era/lua/globals/job_utils/beastmaster.lua
+-- Covers: modules/era/lua/globals/job_utils/blue_mage.lua
 -- Covers: modules/era/lua/globals/job_utils/corsair.lua
 -- Covers: modules/era/lua/globals/job_utils/dark_knight.lua
 -- Covers: modules/era/lua/globals/job_utils/dragoon.lua
@@ -80,6 +82,44 @@ describe('Era job abilities', function()
 
         assert(ally:getHP() - 1 == cost * 2, string.format('expected +%d HP, got %+d', cost * 2, ally:getHP() - 1))
         assert(action.recast == 750, string.format('expected recast 750, got %d', action.recast))
+    end)
+
+    it('gives Pianissimo no song cast time cut', function()
+        local player = xi.test.world:spawnPlayer({ job = xi.job.BRD, level = 75 })
+
+        xi.job_utils.bard.usePianissimo(player, player, nil)
+
+        local effect = player:getStatusEffect(xi.effect.PIANISSIMO)
+        assert(effect, 'Pianissimo gave no effect')
+        assert(effect:getPower() == 0, string.format('expected power 0, got %d', effect:getPower()))
+    end)
+
+    -- Without merits the merit term is 0 - 150, so the recast grows by 150 s.
+    for _, entry in ipairs({
+        { name = 'Nightingale', use = 'useNightingale', effect = xi.effect.NIGHTINGALE },
+        { name = 'Troubadour',  use = 'useTroubadour',  effect = xi.effect.TROUBADOUR  },
+    }) do
+        it(string.format('sets the %s recast from merits and gives it no power', entry.name), function()
+            local player = xi.test.world:spawnPlayer({ job = xi.job.BRD, level = 75 })
+            local action = fakeAction(600)
+
+            xi.job_utils.bard[entry.use](player, player, nil, action)
+
+            local effect = player:getStatusEffect(entry.effect)
+            assert(effect, string.format('%s gave no effect', entry.name))
+            assert(effect:getPower() == 0, string.format('expected power 0, got %d', effect:getPower()))
+            assert(action.recast == 750, string.format('expected recast 750, got %d', action.recast))
+        end)
+    end
+
+    it('keeps blue magic out of skillchains and magic bursts under Azure Lore', function()
+        local player = xi.test.world:spawnPlayer({ job = xi.job.BLU, level = 75 })
+
+        player:addStatusEffect(xi.effect.AZURE_LORE, { duration = 30, origin = player })
+
+        player.assert
+            :hasEffect(xi.effect.AZURE_LORE)
+            :hasModifier(xi.mod.AZURE_LORE_CHAIN_BURST, 0)
     end)
 
     it('uses the pre-Abyssea Ninja Roll powers and bonus', function()

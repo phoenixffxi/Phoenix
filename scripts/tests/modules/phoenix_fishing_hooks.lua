@@ -97,8 +97,9 @@ local function releaseLine(player)
     waitForHookDelay()
 end
 
+-- Phoenix requires level 15 to fish (map.FISHING_MIN_LEVEL)
 local function spawnAngler(zone)
-    local player = xi.test.world:spawnPlayer({ zone = zone })
+    local player = xi.test.world:spawnPlayer({ zone = zone, level = 15 })
     player:setAccountVar(dailyPoints, 0, 0)
     player:setAccountVar(fatigue, 0, 0)
     player:setSkillLevel(xi.skill.FISHING, 1000)
@@ -139,7 +140,7 @@ describe('Module: phoenix fishing hooks', function()
     end)
 
     it('counts a cast only when the line goes out', function()
-        local player = xi.test.world:spawnPlayer({ zone = xi.zone.NASHMAU })
+        local player = xi.test.world:spawnPlayer({ zone = xi.zone.NASHMAU, level = 15 })
         local before = GetFishingRecords(player:getName()).linesCast
 
         sendCast(player)

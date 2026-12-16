@@ -60,14 +60,14 @@ describe('Era spell adjustments', function()
         moduleTest.assertOverridesApplied('modules/era/lua/actions/spells/spell_adjustments.lua', {
             targets =
             {
-                'xi.actions.spells.black.absorb-str.onSpellCast',
-                'xi.actions.spells.black.absorb-dex.onSpellCast',
-                'xi.actions.spells.black.absorb-vit.onSpellCast',
-                'xi.actions.spells.black.absorb-agi.onSpellCast',
-                'xi.actions.spells.black.absorb-int.onSpellCast',
-                'xi.actions.spells.black.absorb-mnd.onSpellCast',
-                'xi.actions.spells.black.absorb-chr.onSpellCast',
-                'xi.actions.spells.black.absorb-acc.onSpellCast',
+                'xi.actions.spells.black.absorb_str.onSpellCast',
+                'xi.actions.spells.black.absorb_dex.onSpellCast',
+                'xi.actions.spells.black.absorb_vit.onSpellCast',
+                'xi.actions.spells.black.absorb_agi.onSpellCast',
+                'xi.actions.spells.black.absorb_int.onSpellCast',
+                'xi.actions.spells.black.absorb_mnd.onSpellCast',
+                'xi.actions.spells.black.absorb_chr.onSpellCast',
+                'xi.actions.spells.black.absorb_acc.onSpellCast',
             },
         })
     end)
@@ -107,14 +107,14 @@ describe('Era spell adjustments', function()
 
             local absorbSpells =
             {
-                { 'absorb-str', xi.magic.spell.ABSORB_STR, xi.effect.STR_BOOST,      xi.effect.STR_DOWN      },
-                { 'absorb-dex', xi.magic.spell.ABSORB_DEX, xi.effect.DEX_BOOST,      xi.effect.DEX_DOWN      },
-                { 'absorb-vit', xi.magic.spell.ABSORB_VIT, xi.effect.VIT_BOOST,      xi.effect.VIT_DOWN      },
-                { 'absorb-agi', xi.magic.spell.ABSORB_AGI, xi.effect.AGI_BOOST,      xi.effect.AGI_DOWN      },
-                { 'absorb-int', xi.magic.spell.ABSORB_INT, xi.effect.INT_BOOST,      xi.effect.INT_DOWN      },
-                { 'absorb-mnd', xi.magic.spell.ABSORB_MND, xi.effect.MND_BOOST,      xi.effect.MND_DOWN      },
-                { 'absorb-chr', xi.magic.spell.ABSORB_CHR, xi.effect.CHR_BOOST,      xi.effect.CHR_DOWN      },
-                { 'absorb-acc', xi.magic.spell.ABSORB_ACC, xi.effect.ACCURACY_BOOST, xi.effect.ACCURACY_DOWN },
+                { 'absorb_str', xi.magic.spell.ABSORB_STR, xi.effect.STR_BOOST,      xi.effect.STR_DOWN      },
+                { 'absorb_dex', xi.magic.spell.ABSORB_DEX, xi.effect.DEX_BOOST,      xi.effect.DEX_DOWN      },
+                { 'absorb_vit', xi.magic.spell.ABSORB_VIT, xi.effect.VIT_BOOST,      xi.effect.VIT_DOWN      },
+                { 'absorb_agi', xi.magic.spell.ABSORB_AGI, xi.effect.AGI_BOOST,      xi.effect.AGI_DOWN      },
+                { 'absorb_int', xi.magic.spell.ABSORB_INT, xi.effect.INT_BOOST,      xi.effect.INT_DOWN      },
+                { 'absorb_mnd', xi.magic.spell.ABSORB_MND, xi.effect.MND_BOOST,      xi.effect.MND_DOWN      },
+                { 'absorb_chr', xi.magic.spell.ABSORB_CHR, xi.effect.CHR_BOOST,      xi.effect.CHR_DOWN      },
+                { 'absorb_acc', xi.magic.spell.ABSORB_ACC, xi.effect.ACCURACY_BOOST, xi.effect.ACCURACY_DOWN },
             }
 
             for _, entry in ipairs(absorbSpells) do

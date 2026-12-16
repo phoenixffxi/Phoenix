@@ -46,6 +46,14 @@ describe('Era vendors', function()
         assert(stock[xi.item.CAN_OF_AUTOMATON_OIL_P3] == nil, 'Automaton Oil +3 is for sale')
     end)
 
+    it('sells Jajaroon\'s Dragoon and Puppetmaster Dice at their prices from before the 2012 level swap', function()
+        local player = xi.test.world:spawnPlayer({ zone = xi.zone.NASHMAU })
+        local stock  = moduleTest.shopReader()(player, 'Jajaroon')
+
+        assert(stock[xi.item.DRAGOON_DIE] == 82500, string.format('expected Dragoon Dice at 82500 gil, got %s', tostring(stock[xi.item.DRAGOON_DIE])))
+        assert(stock[xi.item.PUPPETMASTER_DIE] == 9216, string.format('expected Puppetmaster Dice at 9216 gil, got %s', tostring(stock[xi.item.PUPPETMASTER_DIE])))
+    end)
+
     it('sells Coullave\'s monk gear from rank 1 and no Silver Earring', function()
         local player = xi.test.world:spawnPlayer({ zone = xi.zone.PORT_SAN_DORIA })
         local ranks  = {}

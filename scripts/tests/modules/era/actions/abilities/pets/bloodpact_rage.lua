@@ -65,11 +65,11 @@ describe('Era Blood Pact: Rage', function()
         moduleTest.assertOverridesApplied(modulePath)
     end)
 
-    it('gives Axe Kick 1.0 fTP after the first hit', function()
-        local params = damageParams(skillRunner()(xi.actions.abilities.pets.axe_kick.onPetAbility, 1000))
+    it('gives Double Punch 1.0 fTP after the first hit', function()
+        local params = damageParams(skillRunner()(xi.actions.abilities.pets.double_punch.onPetAbility, 1000))
 
-        assert(params, 'Axe Kick passed no params')
-        assert(params.fTP[1] == 2 and params.fTP[2] == 2 and params.fTP[3] == 2, 'expected fTP 2.0 at every TP')
+        assert(params, 'Double Punch passed no params')
+        assert(params.fTP[1] == 5 and params.fTP[2] == 5 and params.fTP[3] == 5, 'expected fTP 5.0 at every TP')
         assert(params.fTPSubsequentHits[1] == 1 and params.fTPSubsequentHits[2] == 1 and params.fTPSubsequentHits[3] == 1, string.format('expected 1.0 fTP after the first hit, got %s / %s / %s', params.fTPSubsequentHits[1], params.fTPSubsequentHits[2], params.fTPSubsequentHits[3]))
     end)
 
@@ -89,41 +89,34 @@ describe('Era Blood Pact: Rage', function()
             end
         end)
 
-        it('uses 1.0 fTP after the first hit, except Burning Strike and Camisado', function()
-            local run  = skillRunner()
-            local kept = set{ 'burning_strike', 'camisado' }
+        it('uses 1.0 fTP after the first hit', function()
+            local run = skillRunner()
 
             for _, override in ipairs(moduleTest.declarations(modulePath)) do
-                local name = override:match('^xi%.actions%.abilities%.pets%.([%w_]+)%.')
-                if not kept[name] then
-                    local params = damageParams(run(xi.actions.abilities.pets[name].onPetAbility, 3000))
-                    for i = 1, 3 do
-                        assert(params.fTPSubsequentHits[i] == 1, string.format('%s: expected 1.0 fTP after the first hit, got %s', name, params.fTPSubsequentHits[i]))
-                    end
+                local name   = override:match('^xi%.actions%.abilities%.pets%.([%w_]+)%.')
+                local params = damageParams(run(xi.actions.abilities.pets[name].onPetAbility, 3000))
+                for i = 1, 3 do
+                    assert(params.fTPSubsequentHits[i] == 1, string.format('%s: expected 1.0 fTP after the first hit, got %s', name, params.fTPSubsequentHits[i]))
                 end
             end
         end)
 
-        it('acts differently from upstream on every blood pact it changes', function()
-            local run       = skillRunner()
-            -- These overrides match upstream today.
-            local unchanged = set{ 'burning_strike', 'camisado', 'flaming_crush', 'moonlit_charge', 'regal_scratch', 'rock_throw' }
+        it('acts differently from upstream on every blood pact it overrides', function()
+            local run = skillRunner()
 
             for _, override in ipairs(moduleTest.declarations(modulePath)) do
-                local name = override:match('^xi%.actions%.abilities%.pets%.([%w_]+)%.')
-                if not unchanged[name] then
-                    local ours, upstream = moduleTest.overrideAndUpstream(override, modulePath)
-                    assert(ours, string.format('%s: no override from %s in the chain', name, modulePath))
+                local name           = override:match('^xi%.actions%.abilities%.pets%.([%w_]+)%.')
+                local ours, upstream = moduleTest.overrideAndUpstream(override, modulePath)
+                assert(ours, string.format('%s: no override from %s in the chain', name, modulePath))
 
-                    local oursLog     = {}
-                    local upstreamLog = {}
-                    for _, tp in ipairs({ 1000, 2000, 3000 }) do
-                        table.insert(oursLog, moduleTest.render(run(ours, tp)))
-                        table.insert(upstreamLog, moduleTest.render(run(upstream, tp)))
-                    end
-
-                    assert(table.concat(oursLog) ~= table.concat(upstreamLog), string.format('%s acts the same as upstream', name))
+                local oursLog     = {}
+                local upstreamLog = {}
+                for _, tp in ipairs({ 1000, 2000, 3000 }) do
+                    table.insert(oursLog, moduleTest.render(run(ours, tp)))
+                    table.insert(upstreamLog, moduleTest.render(run(upstream, tp)))
                 end
+
+                assert(table.concat(oursLog) ~= table.concat(upstreamLog), string.format('%s acts the same as upstream', name))
             end
         end)
     end)
