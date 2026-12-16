@@ -27,6 +27,7 @@
 #include "ai/ai_container.h"
 #include "battleutils.h"
 #include "data/enums/mob_mod.h"
+#include "data/enums/mob_skill_list.h"
 #include "grades.h"
 #include "instance.h"
 #include "items/item_weapon.h"
@@ -1018,12 +1019,12 @@ void CalculateMobStats(CMobEntity* PMob, bool recover)
         CMobEntity* PPet = static_cast<CMobEntity*>(PMob->PPet);
 
         // give pet spell list
-        PPet->m_SpellListContainer = mobSpellList::GetMobSpellList(PMob->getMobMod(xi::MobMod::PetSpellList));
+        PPet->m_SpellListContainer = mobSpellList::GetMobSpellList(static_cast<xi::MobSpellList>(PMob->getMobMod(xi::MobMod::PetSpellList)));
     }
 
     if (PMob->getMobMod(xi::MobMod::SpellList))
     {
-        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(PMob->getMobMod(xi::MobMod::SpellList));
+        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(static_cast<xi::MobSpellList>(PMob->getMobMod(xi::MobMod::SpellList)));
     }
 
     // cap all stats for mLvl / job
@@ -1356,37 +1357,34 @@ void SetupRoaming(CMobEntity* PMob)
 
 void SetupPetSkills(CMobEntity* PMob)
 {
-    int16 skillListId = 0;
     // same mob can spawn as different species
     // can't set this from the database
-    switch (PMob->m_Species)
+    const auto skillList = [&]
     {
-        case 248: // ifrit
-            skillListId = 715;
-            break;
-        case 255: // titan
-            skillListId = 716;
-            break;
-        case 249: // levi
-            skillListId = 717;
-            break;
-        case 247: // garuda
-            skillListId = 718;
-            break;
-        case 253: // shiva
-            skillListId = 719;
-            break;
-        case 252: // ramuh
-            skillListId = 720;
-            break;
-        case 243: // carbuncle
-            skillListId = 721;
-            break;
-    }
+        switch (PMob->m_Species)
+        {
+            case 248: // ifrit
+                return xi::MobSkillList::MobAvatarIfrit;
+            case 255: // titan
+                return xi::MobSkillList::MobAvatarTitan;
+            case 249: // levi
+                return xi::MobSkillList::MobAvatarLevi;
+            case 247: // garuda
+                return xi::MobSkillList::MobAvatarGaruda;
+            case 253: // shiva
+                return xi::MobSkillList::MobAvatarShiva;
+            case 252: // ramuh
+                return xi::MobSkillList::MobAvatarRamuh;
+            case 243: // carbuncle
+                return xi::MobSkillList::MobAvatarCarbuncle;
+        }
 
-    if (skillListId != 0)
+        return xi::MobSkillList::None;
+    }();
+
+    if (skillList != xi::MobSkillList::None)
     {
-        PMob->setMobMod(xi::MobMod::SkillList, skillListId);
+        PMob->setMobMod(xi::MobMod::SkillList, std::to_underlying(skillList));
     }
 }
 
@@ -1535,7 +1533,7 @@ void GetAvailableSpells(CMobEntity* PMob)
     }
 }
 
-void SetSpellList(CMobEntity* PMob, uint16 spellList)
+void SetSpellList(CMobEntity* PMob, const xi::MobSpellList spellList)
 {
     if (auto* PSpellList = mobSpellList::GetMobSpellList(spellList))
     {
@@ -1839,7 +1837,7 @@ auto InstantiateAlly(const uint32 groupid, const xi::ZoneId zoneID, CInstance* i
         // phuabo 1: Underwater, 2: Out of the water, 3: Goes back underwater
         PMob->animationsub = rset->get<uint32>("animationsub");
 
-        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(rset->get<uint16>("spellList"));
+        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(rset->get<xi::MobSpellList>("spellList"));
 
         PMob->m_Pool = rset->get<uint32>("poolid");
 
@@ -1976,7 +1974,7 @@ auto InstantiateDynamicMob(const uint32 groupid, const xi::ZoneId groupZoneId, c
 
         PMob->animationsub = rset->get<uint32>("animationsub");
 
-        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(rset->get<uint16>("spellList"));
+        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(rset->get<xi::MobSpellList>("spellList"));
 
         PMob->m_Pool = rset->get<uint32>("poolid");
 
@@ -2017,7 +2015,7 @@ void WeaknessTrigger(CBaseEntity* PTarget, WeaknessType level)
     // TODO: Weakness Triggers are actually MAGIC_SCHEDULOR + Terror flag...
     action_t action{
         .actorId    = PTarget->id,
-        .actiontype = ActionCategory::MobSkillFinish,
+        .actiontype = xi::ActionCategory::MobSkillFinish,
         .targets    = {
             {
                 .actorId = PTarget->id,

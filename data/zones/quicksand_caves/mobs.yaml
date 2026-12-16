@@ -3,11 +3,11 @@
 templates:
 
   Ancient_Vessel:
-    id:            128
-    species:       magic_pot
-    type:          [notorious]
-    spell_list_id: 1
-    skill_list_id: 175
+    id:         128
+    species:    magic_pot
+    type:       [notorious]
+    spell_list: default_buff
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -31,9 +31,9 @@ templates:
         hp: 12000
 
   Antican_Aedilis:
-    id:            165
-    species:       antica
-    skill_list_id: 25
+    id:         165
+    species:    antica
+    skill_list: antica
     attributes:
       combat:
         skill: dagger
@@ -67,10 +67,10 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Antesignanus:
-    id:            166
-    species:       antica
-    spell_list_id: 4
-    skill_list_id: 25
+    id:         166
+    species:    antica
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -103,10 +103,10 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Consul:
-    id:            169
-    species:       antica
-    type:          [notorious]
-    skill_list_id: 25
+    id:         169
+    species:    antica
+    type:       [notorious]
+    skill_list: antica
     attributes:
       combat:
         skill: axe
@@ -141,9 +141,9 @@ templates:
       steal: platinum_beastcoin
 
   Antican_Hastatus:
-    id:            175
-    species:       antica
-    skill_list_id: 25
+    id:         175
+    species:    antica
+    skill_list: antica
     attributes:
       combat:
         skill: axe
@@ -177,11 +177,11 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Legatus:
-    id:            178
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list_id: 25
+    id:         178
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -216,10 +216,10 @@ templates:
       steal: gold_beastcoin
 
   Antican_Magister:
-    id:            179
-    species:       antica
-    type:          [notorious]
-    skill_list_id: 25
+    id:         179
+    species:    antica
+    type:       [notorious]
+    skill_list: antica
     attributes:
       combat:
         skill: axe
@@ -249,11 +249,11 @@ templates:
       steal: gold_beastcoin
 
   Antican_Praefectus:
-    id:            180
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list_id: 25
+    id:         180
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -285,11 +285,11 @@ templates:
       steal: gold_beastcoin
 
   Antican_Praetor:
-    id:            181
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 25
+    id:         181
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -324,10 +324,10 @@ templates:
       steal: gold_beastcoin
 
   Antican_Princeps:
-    id:            182
-    species:       antica
-    spell_list_id: 4
-    skill_list_id: 25
+    id:         182
+    species:    antica
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -362,11 +362,11 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Proconsul:
-    id:            183
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 25
+    id:         183
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -397,10 +397,10 @@ templates:
           item:   scroll_of_stonega_iii
 
   Antican_Quaestor:
-    id:            184
-    species:       antica
-    spell_list_id: 21
-    skill_list_id: 25
+    id:         184
+    species:    antica
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -437,10 +437,10 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Signifer:
-    id:            188
-    species:       antica
-    spell_list_id: 21
-    skill_list_id: 25
+    id:         188
+    species:    antica
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -477,9 +477,9 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Triarius:
-    id:            190
-    species:       antica
-    skill_list_id: 25
+    id:         190
+    species:    antica
+    skill_list: antica
     attributes:
       combat:
         skill: axe
@@ -511,10 +511,10 @@ templates:
         chunk_of_iron_ore: 0
 
   Antican_Tribunus:
-    id:            191
-    species:       antica
-    type:          [notorious]
-    skill_list_id: 25
+    id:         191
+    species:    antica
+    type:       [notorious]
+    skill_list: antica
     attributes:
       combat:
         skill: dagger
@@ -544,10 +544,10 @@ templates:
           item:   pharaohs_bow
 
   Centurio_IV-VII:
-    id:            672
-    species:       antica
-    type:          [notorious]
-    skill_list_id: 25
+    id:         672
+    species:    antica
+    type:       [notorious]
+    skill_list: antica
     attributes:
       combat:
         skill: axe
@@ -566,11 +566,11 @@ templates:
         type: [scripted]
 
   Centurio_X-I:
-    id:            674
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 25
+    id:         674
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -617,11 +617,11 @@ templates:
           item:   chunk_of_adaman_ore
 
   Centurio_XX-I:
-    id:            6902
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 25
+    id:         6902
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -641,11 +641,11 @@ templates:
         type: [scripted]
 
   Diamond_Daig:
-    id:            1033
-    species:       beetle
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list_id: 49
+    id:         1033
+    species:    beetle
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: beetle
     attributes:
       combat:
         skill: great_sword
@@ -678,9 +678,9 @@ templates:
           item:   insect_wing
 
   Girtab:
-    id:            1606
-    species:       scorpion
-    skill_list_id: 217
+    id:         1606
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -709,10 +709,10 @@ templates:
         scorpion_claw:  0
 
   Girtablulu:
-    id:            1607
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 217
+    id:         1607
+    species:    scorpion
+    type:       [notorious]
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -732,10 +732,10 @@ templates:
         hp: 10000
 
   Hastatus_XI-XII:
-    id:            1894
-    species:       antica
-    type:          [notorious]
-    skill_list_id: 25
+    id:         1894
+    species:    antica
+    type:       [notorious]
+    skill_list: antica
     attributes:
       combat:
         skill: axe
@@ -761,9 +761,9 @@ templates:
           item:   xhifhut_head
 
   Helm_Beetle:
-    id:            1928
-    species:       beetle
-    skill_list_id: 49
+    id:         1928
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -795,11 +795,11 @@ templates:
         beetle_jaw:   0
 
   Honor:
-    id:            1987
-    species:       sea_monk
-    type:          [notorious]
-    spell_list_id: 2
-    skill_list_id: 218
+    id:         1987
+    species:    sea_monk
+    type:       [notorious]
+    spell_list: default_no_buff
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -819,10 +819,10 @@ templates:
         hp: 5400
 
   Malleator_Maurok:
-    id:            6900
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 217
+    id:         6900
+    species:    scorpion
+    type:       [notorious]
+    skill_list: scorpion
     attributes:
       combat:
         skill: axe
@@ -841,10 +841,10 @@ templates:
         type: [scripted]
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -873,10 +873,10 @@ templates:
           item:   quicksand_coffer_key
 
   Nussknacker:
-    id:            2923
-    species:       ash_lizard
-    type:          [notorious]
-    skill_list_id: 174
+    id:         2923
+    species:    ash_lizard
+    type:       [notorious]
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -933,10 +933,10 @@ templates:
     allegiance: player
 
   Peon_Pounder:
-    id:            6901
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 217
+    id:         6901
+    species:    scorpion
+    type:       [notorious]
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -954,11 +954,11 @@ templates:
         type: [scripted]
 
   Princeps_IV-XLV:
-    id:            3193
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list_id: 25
+    id:         3193
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -978,11 +978,11 @@ templates:
         type: [scripted]
 
   Proconsul_XII:
-    id:            3201
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list_id: 25
+    id:         3201
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -1025,9 +1025,9 @@ templates:
           item:   dainslaif
 
   Sabotender_Bailaor:
-    id:            6898
-    species:       sabotender
-    skill_list_id: 212
+    id:         6898
+    species:    sabotender
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -1061,10 +1061,10 @@ templates:
         cactuar_needle: 0
 
   Sabotender_Bailarin:
-    id:            3428
-    species:       sabotender
-    type:          [notorious]
-    skill_list_id: 212
+    id:         3428
+    species:    sabotender
+    type:       [notorious]
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -1095,10 +1095,10 @@ templates:
           item:   bailathorn
 
   Sabotender_Bailarina:
-    id:            6899
-    species:       sabotender
-    type:          [notorious]
-    skill_list_id: 212
+    id:         6899
+    species:    sabotender
+    type:       [notorious]
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -1130,10 +1130,10 @@ templates:
           item:   cactuar_needle
 
   Sagittarius_X-XIII:
-    id:            3438
-    species:       antica
-    type:          [notorious]
-    skill_list_id: 25
+    id:         3438
+    species:    antica
+    type:       [notorious]
+    skill_list: antica
     attributes:
       combat:
         skill: dagger
@@ -1177,11 +1177,11 @@ templates:
           item:   chunk_of_adaman_ore
 
   Sand_Digger:
-    id:            3453
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list_id: 258
+    id:         3453
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -1210,11 +1210,11 @@ templates:
         chunk_of_zinc_ore:   0
 
   Sand_Eater:
-    id:            3454
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list_id: 258
+    id:         3454
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe
@@ -1249,9 +1249,9 @@ templates:
         chunk_of_zinc_ore:   0
 
   Sand_Lizard:
-    id:            3456
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         3456
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -1285,11 +1285,11 @@ templates:
         lizard_egg:  0
 
   Sand_Lizard_TVR:
-    id:            7069
-    display_name:  Sand_Lizard
-    species:       hill_lizard
-    type:          [notorious]
-    skill_list_id: 174
+    id:           7069
+    display_name: Sand_Lizard
+    species:      hill_lizard
+    type:         [notorious]
+    skill_list:   lizard
     attributes:
       combat:
         skill: scythe
@@ -1306,9 +1306,9 @@ templates:
         type: [scripted]
 
   Sand_Spider:
-    id:            3459
-    species:       spider
-    skill_list_id: 236
+    id:         3459
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -1336,9 +1336,9 @@ templates:
         spider_web:              0
 
   Sand_Tarantula:
-    id:            3461
-    species:       spider
-    skill_list_id: 236
+    id:         3461
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         skill: scythe
@@ -1365,11 +1365,11 @@ templates:
         spider_web:              0
 
   Sand_Tarantula_TVR:
-    id:            7055
-    display_name:  Sand_Tarantula
-    species:       spider
-    type:          [notorious]
-    skill_list_id: 236
+    id:           7055
+    display_name: Sand_Tarantula
+    species:      spider
+    type:         [notorious]
+    skill_list:   spider
     attributes:
       combat:
         skill: scythe
@@ -1388,9 +1388,9 @@ templates:
         type: [scripted]
 
   Spelunking_Sabotender:
-    id:            3727
-    species:       sabotender
-    skill_list_id: 212
+    id:         3727
+    species:    sabotender
+    skill_list: sabotender
     attributes:
       combat:
         skill: scythe
@@ -1421,11 +1421,11 @@ templates:
         cactuar_needle: 0
 
   Spelunking_Sabotender_TVR:
-    id:            6695
-    display_name:  Spelunking_Sabotender
-    species:       sabotender
-    type:          [notorious]
-    skill_list_id: 212
+    id:           6695
+    display_name: Spelunking_Sabotender
+    species:      sabotender
+    type:         [notorious]
+    skill_list:   sabotender
     attributes:
       combat:
         skill: scythe
@@ -1444,11 +1444,11 @@ templates:
         type: [scripted]
 
   Triarius_IV-XIV:
-    id:            3999
-    species:       antica
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 25
+    id:         3999
+    species:    antica
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -1468,10 +1468,10 @@ templates:
         type: [scripted]
 
   Triarius_X-XV:
-    id:            4001
-    species:       antica
-    type:          [notorious]
-    skill_list_id: 25
+    id:         4001
+    species:    antica
+    type:       [notorious]
+    skill_list: antica
     attributes:
       combat:
         skill: axe
@@ -1514,10 +1514,10 @@ templates:
           item:   chunk_of_adaman_ore
 
   Tribunus_VII-I:
-    id:            4003
-    species:       antica
-    type:          [notorious]
-    skill_list_id: 25
+    id:         4003
+    species:    antica
+    type:       [notorious]
+    skill_list: antica
     attributes:
       combat:
         skill: axe
@@ -1586,10 +1586,10 @@ templates:
         type: [scripted]
 
   Valor:
-    id:            4126
-    species:       sea_monk
-    type:          [notorious]
-    skill_list_id: 218
+    id:         4126
+    species:    sea_monk
+    type:       [notorious]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe

@@ -3,12 +3,28 @@
 templates:
 
   Ark_Angel_EV_CP:
-    id:            7585
-    display_name:  Ark_Angel_EV
-    species:       elvaan
-    type:          [battlefield]
-    spell_list_id: 37
-    skill_list_id: 352
+    id:           7585
+    display_name: Ark_Angel_EV
+    species:      elvaan
+    type:         [battlefield]
+    spells:
+      - cure_iv
+      - poisona
+      - paralyna
+      - blindna
+      - silena
+      - stona
+      - holy
+      - dia_iii
+      - banish_iv
+      - diaga_ii
+      - protect_iv
+      - shell_iv
+      - blink
+      - stoneskin
+      - regen
+      - flash
+    skill_list: ark_angel_ev
     attributes:
       combat:
         skill:    sword
@@ -31,11 +47,11 @@ templates:
         type: [scripted]
 
   Ark_Angel_GK_CP:
-    id:            7587
-    display_name:  Ark_Angel_GK
-    species:       galks
-    type:          [battlefield]
-    skill_list_id: 353
+    id:           7587
+    display_name: Ark_Angel_GK
+    species:      galks
+    type:         [battlefield]
+    skill_list:   ark_angel_gk
     attributes:
       combat:
         skill:    great_katana
@@ -58,12 +74,12 @@ templates:
         type: [scripted]
 
   Ark_Angel_HM_CP:
-    id:            7581
-    display_name:  Ark_Angel_HM
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 38
-    skill_list_id: 354
+    id:           7581
+    display_name: Ark_Angel_HM
+    species:      humes
+    type:         [battlefield]
+    spells:       [utsusemi_ichi, utsusemi_ni, jubaku_ni, hojo_ni, kurayami_ni, dokumori_ni]
+    skill_list:   ark_angel_hm
     attributes:
       combat:
         skill:    sword
@@ -86,11 +102,11 @@ templates:
         type: [scripted]
 
   Ark_Angel_MR_CP:
-    id:            7582
-    display_name:  Ark_Angel_MR
-    species:       mithra
-    type:          [battlefield]
-    skill_list_id: 355
+    id:           7582
+    display_name: Ark_Angel_MR
+    species:      mithra
+    type:         [battlefield]
+    skill_list:   ark_angel_mr
     attributes:
       combat:
         skill:    dagger
@@ -113,12 +129,53 @@ templates:
         type: [scripted]
 
   Ark_Angel_TT_CP:
-    id:            7586
-    display_name:  Ark_Angel_TT
-    species:       tarutaru
-    type:          [battlefield]
-    spell_list_id: 39
-    skill_list_id: 356
+    id:           7586
+    display_name: Ark_Angel_TT
+    species:      tarutaru
+    type:         [battlefield]
+    spells:
+      - fire_ii
+      - fire_iv
+      - blizzard_ii
+      - blizzard_iv
+      - aero_ii
+      - aero_iv
+      - stone_ii
+      - stone_iv
+      - thunder_ii
+      - thunder_iv
+      - water_ii
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - flare
+      - freeze
+      - tornado
+      - quake
+      - burst
+      - flood
+      - poison
+      - poisonga
+      - bio_ii
+      - drain
+      - aspir
+      - blaze_spikes
+      - stun
+      - sleep_ii
+      - absorb_str
+      - absorb_dex
+      - absorb_vit
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - sleepga_ii
+      - absorb_tp
+    skill_list: ark_angel_tt
     attributes:
       combat:
         skill:    scythe
@@ -141,11 +198,11 @@ templates:
         type: [scripted]
 
   Ark_Angels_Adamant_CP:
-    id:            7584
-    display_name:  Ark_Angels_Adamantoise
-    species:       adamantoise
-    type:          [battlefield]
-    skill_list_id: 2
+    id:           7584
+    display_name: Ark_Angels_Adamantoise
+    species:      adamantoise
+    type:         [battlefield]
+    skill_list:   adamantoise
     attributes:
       combat:
         skill: scythe
@@ -164,11 +221,11 @@ templates:
         type: [scripted]
 
   Ark_Angels_Behemoth_CP:
-    id:            7583
-    display_name:  Ark_Angels_Behemoth
-    species:       behemoth
-    type:          [battlefield]
-    skill_list_id: 51
+    id:           7583
+    display_name: Ark_Angels_Behemoth
+    species:      behemoth
+    type:         [battlefield]
+    skill_list:   behemoth
     attributes:
       combat:
         skill: great_axe
@@ -188,11 +245,11 @@ templates:
         type: [scripted]
 
   Ark_Angels_Wyvern_CP:
-    id:            7588
-    display_name:  Ark_Angels_Wyvern
-    species:       shadow_wyvern
-    type:          [battlefield]
-    skill_list_id: 714
+    id:           7588
+    display_name: Ark_Angels_Wyvern
+    species:      shadow_wyvern
+    type:         [battlefield]
+    skill_list:   mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -212,11 +269,18 @@ templates:
         type: [scripted]
 
   Ealdnarche:
-    id:            1158
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 22
-    skill_list_id: 150
+    id:      1158
+    species: humes
+    type:    [battlefield]
+    spells:
+      flare:      {min_level: 75}
+      freeze:     {min_level: 75}
+      tornado:    {min_level: 75}
+      quake:      {min_level: 75}
+      burst:      {min_level: 75}
+      flood:      {min_level: 75}
+      sleepga_ii: {min_level: 75}
+    skill_list: gears3
     attributes:
       combat:
         skill:    katana
@@ -237,12 +301,19 @@ templates:
         mp: 5000
 
   Ealdnarche_2_1158:
-    id:            1158
-    display_name:  Ealdnarche
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 22
-    skill_list_id: 150
+    id:           1158
+    display_name: Ealdnarche
+    species:      humes
+    type:         [battlefield]
+    spells:
+      flare:      {min_level: 75}
+      freeze:     {min_level: 75}
+      tornado:    {min_level: 75}
+      quake:      {min_level: 75}
+      burst:      {min_level: 75}
+      flood:      {min_level: 75}
+      sleepga_ii: {min_level: 75}
+    skill_list: gears3
     attributes:
       combat:
         skill:    katana
@@ -260,12 +331,20 @@ templates:
         type: [scripted]
 
   Ealdnarche_2_2:
-    id:            4676
-    display_name:  Ealdnarche_2
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 112
-    skill_list_id: 394
+    id:           4676
+    display_name: Ealdnarche_2
+    species:      humes
+    type:         [battlefield]
+    spells:
+      flare:      {min_level: 75}
+      freeze:     {min_level: 75}
+      tornado:    {min_level: 75}
+      quake:      {min_level: 75}
+      burst:      {min_level: 75}
+      flood:      {min_level: 75}
+      sleepga_ii: {min_level: 75}
+      bindga:     {min_level: 75}
+    skill_list: ealdnarche_celestial_nexus_phase_2
     attributes:
       speed: 80
       combat:
@@ -285,12 +364,20 @@ templates:
         type: [scripted]
 
   Ealdnarche_2_4676:
-    id:            4676
-    display_name:  Ealdnarche_2
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 112
-    skill_list_id: 394
+    id:           4676
+    display_name: Ealdnarche_2
+    species:      humes
+    type:         [battlefield]
+    spells:
+      flare:      {min_level: 75}
+      freeze:     {min_level: 75}
+      tornado:    {min_level: 75}
+      quake:      {min_level: 75}
+      burst:      {min_level: 75}
+      flood:      {min_level: 75}
+      sleepga_ii: {min_level: 75}
+      bindga:     {min_level: 75}
+    skill_list: ealdnarche_celestial_nexus_phase_2
     attributes:
       speed: 80
       combat:
@@ -313,12 +400,20 @@ templates:
         mp: 5000
 
   Ealdnarche_CP:
-    id:            7589
-    display_name:  Ealdnarche
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 112
-    skill_list_id: 394
+    id:           7589
+    display_name: Ealdnarche
+    species:      humes
+    type:         [battlefield]
+    spells:
+      flare:      {min_level: 75}
+      freeze:     {min_level: 75}
+      tornado:    {min_level: 75}
+      quake:      {min_level: 75}
+      burst:      {min_level: 75}
+      flood:      {min_level: 75}
+      sleepga_ii: {min_level: 75}
+      bindga:     {min_level: 75}
+    skill_list: ealdnarche_celestial_nexus_phase_2
     attributes:
       speed: 80
       combat:
@@ -340,10 +435,9 @@ templates:
         type: [scripted]
 
   Exoplates:
-    id:            1270
-    species:       belfrys
-    type:          [notorious, battlefield]
-    skill_list_id: 237
+    id:      1270
+    species: belfrys
+    type:    [notorious, battlefield]
     attributes:
       combat:
         skill: scythe
@@ -365,11 +459,10 @@ templates:
         hp: 10000
 
   Exoplates_2:
-    id:            1270
-    display_name:  Exoplates
-    species:       belfrys
-    type:          [notorious, battlefield]
-    skill_list_id: 237
+    id:           1270
+    display_name: Exoplates
+    species:      belfrys
+    type:         [notorious, battlefield]
     attributes:
       combat:
         skill: scythe
@@ -389,12 +482,12 @@ templates:
         type: [scripted]
 
   Kamlanaut_CP:
-    id:            7580
-    display_name:  Kamlanaut
-    species:       humes
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list_id: 351
+    id:           7580
+    display_name: Kamlanaut
+    species:      humes
+    type:         [battlefield]
+    spell_list:   beastmen_blm
+    skill_list:   kamlanaut_return_to_delkfutt_tower
     attributes:
       combat:
         skill: sword
@@ -417,10 +510,10 @@ templates:
         type: [scripted]
 
   Orbital:
-    id:            2993
-    species:       spheroid
-    type:          [notorious, battlefield]
-    skill_list_id: 235
+    id:         2993
+    species:    spheroid
+    type:       [notorious, battlefield]
+    skill_list: spheroid
     attributes:
       combat:
         skill: scythe
@@ -439,11 +532,11 @@ templates:
         hp: 145
 
   Orbital_2:
-    id:            2993
-    display_name:  Orbital
-    species:       spheroid
-    type:          [notorious, battlefield]
-    skill_list_id: 235
+    id:           2993
+    display_name: Orbital
+    species:      spheroid
+    type:         [notorious, battlefield]
+    skill_list:   spheroid
     attributes:
       combat:
         skill: scythe
@@ -460,11 +553,11 @@ templates:
         type: [scripted]
 
   Orbital_CP:
-    id:            7590
-    display_name:  Orbital
-    species:       spheroid
-    type:          [battlefield]
-    skill_list_id: 235
+    id:           7590
+    display_name: Orbital
+    species:      spheroid
+    type:         [battlefield]
+    skill_list:   spheroid
     attributes:
       combat:
         skill: scythe

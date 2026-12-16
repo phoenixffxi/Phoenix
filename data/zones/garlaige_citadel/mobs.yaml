@@ -3,9 +3,9 @@
 templates:
 
   Acid_Grease:
-    id:            38
-    species:       slime
-    skill_list_id: 229
+    id:         38
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -34,10 +34,10 @@ templates:
         vial_of_slime_oil: 0
 
   Bhuta:
-    id:            407
-    species:       ghost
-    spell_list_id: 28
-    skill_list_id: 121
+    id:         407
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -66,9 +66,9 @@ templates:
         square_of_cotton_cloth: 0
 
   Borer_Beetle:
-    id:            512
-    species:       beetle
-    skill_list_id: 49
+    id:         512
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -100,9 +100,9 @@ templates:
         beetle_jaw:   0
 
   Chamber_Beetle:
-    id:            689
-    species:       beetle
-    skill_list_id: 49
+    id:         689
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -135,10 +135,10 @@ templates:
         beetle_jaw:   0
 
   Chandelier:
-    id:            692
-    species:       bomb
-    type:          [notorious]
-    skill_list_id: 56
+    id:         692
+    species:    bomb
+    type:       [notorious]
+    skill_list: bomb
     attributes:
       combat:
         skill: great_axe
@@ -162,9 +162,9 @@ templates:
           item:   lump_of_chandelier_coal
 
   Citadel_Bats:
-    id:            731
-    species:       flock_bat
-    skill_list_id: 47
+    id:         731
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -194,10 +194,10 @@ templates:
         bat_wing: 0
 
   Clockwork_Pod_GC:
-    id:            6596
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list_id: 175
+    id:         6596
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -226,9 +226,9 @@ templates:
         magic_pot_shard: 0
 
   Demonic_Weapon:
-    id:            980
-    species:       evil_weapon
-    skill_list_id: 110
+    id:         980
+    species:    evil_weapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -246,9 +246,9 @@ templates:
         respawn: 300
 
   Donjon_Bat:
-    id:            6463
-    species:       bat
-    skill_list_id: 46
+    id:         6463
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -273,10 +273,10 @@ templates:
     content: abyssea
 
   Droma_GC:
-    id:            6597
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list_id: 175
+    id:         6597
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -306,10 +306,9 @@ templates:
         magic_pot_shard: 0
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
-    skill_list_id: 101
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -339,9 +338,9 @@ templates:
           item:   earth_cluster
 
   Explosure:
-    id:            1275
-    species:       bomb
-    skill_list_id: 56
+    id:         1275
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -367,10 +366,10 @@ templates:
         pinch_of_bomb_ash: 0
 
   Fallen_Evacuee_blm:
-    id:            1283
-    species:       skeleton
-    spell_list_id: 28
-    skill_list_id: 227
+    id:         1283
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -402,9 +401,9 @@ templates:
         bone_chip: 0
 
   Fallen_Evacuee_war:
-    id:            6544
-    species:       skeleton
-    skill_list_id: 227
+    id:         6544
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -435,10 +434,10 @@ templates:
         bone_chip: 0
 
   Fallen_Mage:
-    id:            1288
-    species:       skeleton
-    spell_list_id: 28
-    skill_list_id: 227
+    id:         1288
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -467,9 +466,9 @@ templates:
         bone_chip: 0
 
   Fallen_Major:
-    id:            1289
-    species:       skeleton
-    skill_list_id: 227
+    id:         1289
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -493,10 +492,10 @@ templates:
         bone_chip: 0
 
   Fallen_Officer_blm:
-    id:            1290
-    species:       skeleton
-    spell_list_id: 28
-    skill_list_id: 227
+    id:         1290
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -529,9 +528,9 @@ templates:
         bone_chip: 0
 
   Fallen_Officer_war:
-    id:            6547
-    species:       skeleton
-    skill_list_id: 227
+    id:         6547
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -563,10 +562,10 @@ templates:
         bone_chip: 0
 
   Fallen_Soldier_blm:
-    id:            1291
-    species:       skeleton
-    spell_list_id: 28
-    skill_list_id: 227
+    id:         1291
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -599,9 +598,9 @@ templates:
         bone_chip: 0
 
   Fallen_Soldier_war:
-    id:            6548
-    species:       skeleton
-    skill_list_id: 227
+    id:         6548
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -633,9 +632,9 @@ templates:
         bone_chip: 0
 
   Fetid_Flesh:
-    id:            1328
-    species:       doomed
-    skill_list_id: 86
+    id:         1328
+    species:    doomed
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -664,9 +663,9 @@ templates:
         undead_skin: 0
 
   Fortalice_Bats:
-    id:            6425
-    species:       flock_bat
-    skill_list_id: 47
+    id:         6425
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -690,10 +689,10 @@ templates:
     content: abyssea
 
   Frogamander:
-    id:            5888
-    species:       doomed
-    type:          [notorious]
-    skill_list_id: 86
+    id:         5888
+    species:    doomed
+    type:       [notorious]
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -724,9 +723,9 @@ templates:
     content: wotg
 
   Funnel_Bats_GC:
-    id:            6424
-    species:       flock_bat
-    skill_list_id: 47
+    id:         6424
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -758,10 +757,10 @@ templates:
         bat_wing: 0
 
   Guardian_Statue:
-    id:            1831
-    species:       doll
-    type:          [notorious]
-    skill_list_id: 85
+    id:         1831
+    species:    doll
+    type:       [notorious]
+    skill_list: doll_3
     attributes:
       combat:
         skill: staff
@@ -785,10 +784,17 @@ templates:
           item:   nail_puller
 
   Hazmat:
-    id:            5767
-    species:       bomb
-    type:          [notorious]
-    spell_list_id: 295
+    id:      5767
+    species: bomb
+    type:    [notorious]
+    # Bomb_Queen / Big Bomb / Friars Lantern
+    spells:
+      enfire:       {min_level: 24}
+      fire_iv:      {min_level: 73, max_level: 85}
+      firaga_iii:   {min_level: 69}
+      flare:        {min_level: 60}
+      burn:         {min_level: 24}
+      blaze_spikes: {min_level: 10}
     attributes:
       combat:
         skill: club
@@ -814,9 +820,9 @@ templates:
     content: wotg
 
   Hellmine:
-    id:            1922
-    species:       bomb
-    skill_list_id: 56
+    id:         1922
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -838,11 +844,11 @@ templates:
           item:   garlaige_coffer_key
 
   Hovering_Hotpot:
-    id:            5841
-    species:       magic_pot
-    type:          [notorious]
-    spell_list_id: 36
-    skill_list_id: 998
+    id:         5841
+    species:    magic_pot
+    type:       [notorious]
+    spell_list: magicpot
+    skill_list: hovering_hotpot
     attributes:
       combat:
         skill: scythe
@@ -871,9 +877,9 @@ templates:
     content: wotg
 
   Kaboom:
-    id:            6588
-    species:       bomb
-    skill_list_id: 56
+    id:         6588
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -899,12 +905,11 @@ templates:
     content: abyssea
 
   Light_Elemental_SA:
-    id:            5531
-    display_name:  Light_Elemental
-    species:       light_elemental
-    type:          [notorious]
-    spell_list_id: 19
-    skill_list_id: 104
+    id:           5531
+    display_name: Light_Elemental
+    species:      light_elemental
+    type:         [notorious]
+    spell_list:   elemental_light
     attributes:
       combat:
         skill: club
@@ -930,10 +935,10 @@ templates:
           item:   light_cluster
 
   Magic_Jug:
-    id:            2478
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list_id: 175
+    id:         2478
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -961,10 +966,10 @@ templates:
         magic_pot_shard: 0
 
   Mephitas:
-    id:            6891
-    species:       scorpion
-    type:          [notorious]
-    skill_list_id: 217
+    id:         6891
+    species:    scorpion
+    type:       [notorious]
+    skill_list: scorpion
     attributes:
       combat:
         skill: scythe
@@ -986,10 +991,10 @@ templates:
         type: [scripted]
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -1018,9 +1023,9 @@ templates:
           item:   garlaige_coffer_key
 
   Oil_Spill:
-    id:            2958
-    species:       slime
-    skill_list_id: 229
+    id:         2958
+    species:    slime
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -1045,10 +1050,10 @@ templates:
         vial_of_slime_oil: 0
 
   Old_Two-Wings:
-    id:            2968
-    species:       bat
-    type:          [notorious]
-    skill_list_id: 46
+    id:         2968
+    species:    bat
+    type:       [notorious]
+    skill_list: bat
     attributes:
       combat:
         skill: axe
@@ -1076,9 +1081,9 @@ templates:
           item:   bat_cape
 
   Over_Weapon:
-    id:            3078
-    species:       evil_weapon
-    skill_list_id: 110
+    id:         3078
+    species:    evil_weapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -1100,9 +1105,9 @@ templates:
           item:   garlaige_coffer_key
 
   Puroboros_EN_GC:
-    id:            6589
-    species:       bomb
-    skill_list_id: 56
+    id:         6589
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
@@ -1126,10 +1131,10 @@ templates:
         pinch_of_bomb_ash: 0
 
   Revenant_NGS_EN_GC:
-    id:            6511
-    species:       ghost
-    spell_list_id: 28
-    skill_list_id: 121
+    id:         6511
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1157,11 +1162,11 @@ templates:
         square_of_silk_cloth: 0
 
   Roly-Poly:
-    id:            5147
-    species:       flan
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list_id: 112
+    id:         5147
+    species:    flan
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: flan
     attributes:
       combat:
         skill: staff
@@ -1187,12 +1192,12 @@ templates:
         mp: 9999
 
   Serket:
-    id:            3549
-    species:       great_scorpion
-    type:          [notorious]
-    spell_list_id: 46
-    skill_list_id: 273
-    title:         serket_breaker
+    id:         3549
+    species:    great_scorpion
+    type:       [notorious]
+    spell_list: serket
+    skill_list: serket
+    title:      serket_breaker
     attributes:
       combat:
         skill:    scythe
@@ -1233,9 +1238,9 @@ templates:
           item:   triple_dagger
 
   Siege_Bat:
-    id:            3619
-    species:       bat
-    skill_list_id: 46
+    id:         3619
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -1265,11 +1270,11 @@ templates:
         bat_wing: 0
 
   Skewer_Sam:
-    id:            3648
-    species:       cockatrice
-    type:          [notorious]
-    skill_list_id: 70
-    title:         beakbender
+    id:         3648
+    species:    cockatrice
+    type:       [notorious]
+    skill_list: cockatrice
+    title:      beakbender
     attributes:
       combat:
         skill: axe
@@ -1300,9 +1305,9 @@ templates:
       steal: giant_bird_feather
 
   Tainted_Flesh_GC:
-    id:            6484
-    species:       doomed
-    skill_list_id: 86
+    id:         6484
+    species:    doomed
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -1330,10 +1335,9 @@ templates:
         undead_skin: 0
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
-    skill_list_id: 105
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -1365,10 +1369,10 @@ templates:
           item:   garlaige_chest_key
 
   Vault_Weapon:
-    id:            4207
-    species:       evil_weapon
-    spell_list_id: 42
-    skill_list_id: 110
+    id:         4207
+    species:    evil_weapon
+    spell_list: evilweapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -1391,9 +1395,9 @@ templates:
           item:   garlaige_coffer_key
 
   Warden_Beetle:
-    id:            6072
-    species:       beetle
-    skill_list_id: 49
+    id:         6072
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -1424,9 +1428,9 @@ templates:
     content: abyssea
 
   Wingrats_GC:
-    id:            6439
-    species:       flock_bat
-    skill_list_id: 47
+    id:         6439
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -1454,10 +1458,10 @@ templates:
         bat_wing: 0
 
   Wraith:
-    id:            4379
-    species:       ghost
-    spell_list_id: 28
-    skill_list_id: 121
+    id:         4379
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff

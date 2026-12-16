@@ -21,6 +21,8 @@
 
 #pragma once
 
+#include "data/datasets/abilities/dataset.h"
+#include "data/datasets/abilities/yaml.h"
 #include "data/datasets/animation_locks/dataset.h"
 #include "data/datasets/animation_locks/yaml.h"
 #include "data/datasets/ecosystems/dataset.h"
@@ -33,8 +35,12 @@
 #include "data/datasets/job_points/yaml.h"
 #include "data/datasets/merits/dataset.h"
 #include "data/datasets/merits/yaml.h"
+#include "data/datasets/mob_skill_lists/dataset.h"
+#include "data/datasets/mob_skill_lists/yaml.h"
 #include "data/datasets/mob_skills/dataset.h"
 #include "data/datasets/mob_skills/yaml.h"
+#include "data/datasets/mob_spell_lists/dataset.h"
+#include "data/datasets/mob_spell_lists/yaml.h"
 #include "data/datasets/monstrosity/dataset.h"
 #include "data/datasets/monstrosity/yaml.h"
 #include "data/datasets/skills/dataset.h"
@@ -85,7 +91,7 @@ struct DatasetCatalog
     }
 };
 
-using Catalog     = DatasetCatalog<animation_locks::Dataset, status_effects::Dataset, ecosystems::Dataset, merits::Dataset, grades::Dataset, stats::Dataset, skills::Dataset, experience::Dataset, monstrosity::Dataset, weapon_skills::Dataset, traits::Dataset, job_points::Dataset, spells::Dataset, mob_skills::Dataset>;
+using Catalog     = DatasetCatalog<animation_locks::Dataset, status_effects::Dataset, ecosystems::Dataset, merits::Dataset, grades::Dataset, stats::Dataset, skills::Dataset, experience::Dataset, monstrosity::Dataset, weapon_skills::Dataset, traits::Dataset, job_points::Dataset, spells::Dataset, mob_skills::Dataset, mob_skill_lists::Dataset, mob_spell_lists::Dataset, abilities::Dataset>;
 using ZoneCatalog = DatasetCatalog<zones::settings::Dataset, zones::npcs::Dataset, zones::mobs::Dataset, zones::regions::Dataset>;
 
 } // namespace xi::data::datasets

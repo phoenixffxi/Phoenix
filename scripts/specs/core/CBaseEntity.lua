@@ -2113,7 +2113,7 @@ function CBaseEntity:setGil(amount)
 end
 
 ---@param gil integer
----@return nil
+---@return boolean
 function CBaseEntity:delGil(gil)
 end
 
@@ -4010,7 +4010,7 @@ function CBaseEntity:setDamage(damage, slot)
 end
 
 ---@nodiscard
----@return integer
+---@return xi.mobSpellList
 function CBaseEntity:getSpellListId()
 end
 
@@ -4019,7 +4019,7 @@ end
 function CBaseEntity:hasSpellList()
 end
 
----@param spellListId integer
+---@param spellListId xi.mobSpellList
 ---@return nil
 function CBaseEntity:setSpellList(spellListId)
 end
@@ -4049,7 +4049,7 @@ end
 function CBaseEntity:setMobAbilityEnabled(state)
 end
 
----@param listId integer
+---@param listId xi.mobSkillList
 ---@return nil
 function CBaseEntity:setMobSkillAttack(listId)
 end

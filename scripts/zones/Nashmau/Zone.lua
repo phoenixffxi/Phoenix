@@ -28,6 +28,13 @@ zoneObject.onZoneIn = function(player, prevZone)
         end
     end
 
+    -- Logged out on the docked boat. Move them to the dock.
+    -- Capture needed. Assumed the same as the Mhaura capture.
+    local zone = player:getZone()
+    if zone and zone:isPointInTriggerArea(571, player:getPos()) then
+        player:setPos(11.999, 1.999, -101.645, 194)
+    end
+
     return cs
 end
 
@@ -59,7 +66,7 @@ end
 
 zoneObject.onEventFinish = function(player, csid, option, npc)
     if csid == 200 then
-        player:setPos(0, -2, 0, 0, xi.zone.SILVER_SEA_ROUTE_TO_AL_ZAHBI)
+        player:setPos(0, 0, 0, 0, xi.zone.SILVER_SEA_ROUTE_TO_AL_ZAHBI)
     end
 end
 

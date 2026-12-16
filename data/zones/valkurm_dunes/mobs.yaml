@@ -3,10 +3,10 @@
 templates:
 
   Beach_Monk:
-    id:            379
-    species:       sea_monk
-    type:          [notorious, event]
-    skill_list_id: 218
+    id:         379
+    species:    sea_monk
+    type:       [notorious, event]
+    skill_list: sea_monk
     attributes:
       combat:
         skill: scythe
@@ -26,9 +26,9 @@ templates:
         hp: 469
 
   Beach_Pugil:
-    id:            380
-    species:       pugil
-    skill_list_id: 197
+    id:         380
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -53,11 +53,11 @@ templates:
         handful_of_fish_scales:  0
 
   Beach_Pugil_fished:
-    id:            6775
-    display_name:  Beach_Pugil
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:           6775
+    display_name: Beach_Pugil
+    species:      pugil
+    type:         [fished]
+    skill_list:   pugil
     attributes:
       combat:
         skill: scythe
@@ -85,11 +85,16 @@ templates:
         handful_of_fish_scales:  0
 
   Blue_Bascinet:
-    id:            479
-    species:       crab
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list_id: 75
+    id:         479
+    species:    crab
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skills:
+      - bubble_shower_1
+      - bubble_curtain_1
+      - big_scissors_1
+      - scissor_guard_1
+      - metallic_body_1
     attributes:
       combat:
         skill: great_sword
@@ -108,10 +113,10 @@ templates:
         type: [scripted]
 
   Bogy:
-    id:            485
-    species:       ghost
-    spell_list_id: 28
-    skill_list_id: 121
+    id:         485
+    species:    ghost
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -141,9 +146,9 @@ templates:
         square_of_cotton_cloth: 0
 
   Brutal_Sheep:
-    id:            548
-    species:       sheep
-    skill_list_id: 226
+    id:         548
+    species:    sheep
+    skill_list: sheep
     attributes:
       combat:
         skill: scythe
@@ -172,11 +177,11 @@ templates:
         sheep_tooth: 50
 
   Cutter_fished:
-    id:            5864
-    display_name:  Cutter
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           5864
+    display_name: Cutter
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -206,9 +211,9 @@ templates:
         crab_shell:              0
 
   Damselfly:
-    id:            899
-    species:       fly
-    skill_list_id: 113
+    id:         899
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -234,11 +239,11 @@ templates:
         insect_wing: 0
 
   Doman:
-    id:            1077
-    species:       shadow
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 221
+    id:         1077
+    species:    shadow
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: shadow_1
     attributes:
       combat:
         skill: axe
@@ -273,10 +278,9 @@ templates:
         mp: 4000
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
-    skill_list_id: 101
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -306,10 +310,9 @@ templates:
           item:   earth_cluster
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
-    skill_list_id: 102
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -339,10 +342,10 @@ templates:
           item:   fire_cluster
 
   Ghoul_blm:
-    id:            1518
-    species:       skeleton
-    spell_list_id: 28
-    skill_list_id: 227
+    id:         1518
+    species:    skeleton
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -370,9 +373,9 @@ templates:
         bone_chip: 0
 
   Ghoul_war:
-    id:            1517
-    species:       skeleton
-    skill_list_id: 227
+    id:         1517
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe
@@ -399,9 +402,9 @@ templates:
         bone_chip: 0
 
   Giant_Bat:
-    id:            1522
-    species:       bat
-    skill_list_id: 46
+    id:         1522
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -427,9 +430,9 @@ templates:
         bat_wing: 0
 
   Goblin_Ambusher:
-    id:            1635
-    species:       goblin
-    skill_list_id: 133
+    id:         1635
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -464,10 +467,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Bounty_Hunter:
-    id:            1642
-    species:       armored_goblin
-    roam:          [scripted]
-    skill_list_id: 133
+    id:         1642
+    species:    armored_goblin
+    roam:       [scripted]
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -498,9 +501,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Butcher:
-    id:            1643
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1643
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -532,10 +535,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Digger_far:
-    id:            6658
-    display_name:  Goblin_Digger
-    species:       goblin
-    skill_list_id: 133
+    id:           6658
+    display_name: Goblin_Digger
+    species:      goblin
+    skill_list:   goblin
     attributes:
       combat:
         skill: dagger
@@ -566,10 +569,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Gambler:
-    id:            1666
-    species:       goblin
-    spell_list_id: 21
-    skill_list_id: 133
+    id:         1666
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -602,11 +605,11 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Gambler_2:
-    id:            1666
-    display_name:  Goblin_Gambler
-    species:       goblin
-    spell_list_id: 21
-    skill_list_id: 133
+    id:           1666
+    display_name: Goblin_Gambler
+    species:      goblin
+    spell_list:   beastmen_blm
+    skill_list:   goblin
     attributes:
       combat:
         skill: club
@@ -631,10 +634,10 @@ templates:
           item:   mannequin_feet
 
   Goblin_Gaoler:
-    id:            1667
-    species:       armored_goblin
-    spell_list_id: 5
-    skill_list_id: 133
+    id:         1667
+    species:    armored_goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -659,10 +662,10 @@ templates:
           item:   mannequin_feet
 
   Goblin_Leecher:
-    id:            1683
-    species:       goblin
-    spell_list_id: 20
-    skill_list_id: 133
+    id:         1683
+    species:    goblin
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -711,11 +714,11 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Leecher_2:
-    id:            1683
-    display_name:  Goblin_Leecher
-    species:       goblin
-    spell_list_id: 20
-    skill_list_id: 133
+    id:           1683
+    display_name: Goblin_Leecher
+    species:      goblin
+    spell_list:   beastmen_whm
+    skill_list:   goblin
     attributes:
       combat:
         skill: staff
@@ -740,9 +743,9 @@ templates:
           item:   mannequin_feet
 
   Goblin_Mugger:
-    id:            1690
-    species:       goblin
-    skill_list_id: 133
+    id:         1690
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -775,9 +778,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Swindler:
-    id:            1717
-    species:       goblin
-    skill_list_id: 133
+    id:         1717
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -802,9 +805,9 @@ templates:
           item:   mannequin_feet
 
   Goblin_Swordmaker:
-    id:            1718
-    species:       goblin
-    skill_list_id: 133
+    id:         1718
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -828,10 +831,10 @@ templates:
           item:   mannequin_feet
 
   Goblin_Tinkerer:
-    id:            1738
-    species:       armored_goblin
-    spell_list_id: 5
-    skill_list_id: 133
+    id:         1738
+    species:    armored_goblin
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -864,9 +867,9 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Dragonfly:
-    id:            1725
-    species:       fly
-    skill_list_id: 113
+    id:         1725
+    species:    fly
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -883,10 +886,10 @@ templates:
         type: [scripted]
 
   Golden_Bat:
-    id:            1751
-    species:       bat
-    type:          [notorious]
-    skill_list_id: 46
+    id:         1751
+    species:    bat
+    type:       [notorious]
+    skill_list: bat
     attributes:
       combat:
         skill: great_axe
@@ -916,11 +919,11 @@ templates:
           item:   vial_of_fiend_blood
 
   Halforc_Black_Mage:
-    id:            1878
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 189
+    id:         1878
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -938,11 +941,11 @@ templates:
         type: [scripted]
 
   Halforc_Dark_Knight:
-    id:            1879
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list_id: 189
+    id:         1879
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -960,10 +963,10 @@ templates:
         type: [scripted]
 
   Halforc_Dragoon:
-    id:            1880
-    species:       orc
-    type:          [notorious]
-    skill_list_id: 713
+    id:         1880
+    species:    orc
+    type:       [notorious]
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -982,10 +985,10 @@ templates:
         type: [scripted]
 
   Halforc_Monk:
-    id:            1881
-    species:       orc
-    type:          [notorious]
-    skill_list_id: 189
+    id:         1881
+    species:    orc
+    type:       [notorious]
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -1005,11 +1008,11 @@ templates:
         type: [scripted]
 
   Halforc_Paladin:
-    id:            1882
-    species:       orc
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list_id: 189
+    id:         1882
+    species:    orc
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -1028,10 +1031,10 @@ templates:
         type: [scripted]
 
   Halforc_Ranger:
-    id:            1883
-    species:       orc
-    type:          [notorious]
-    skill_list_id: 189
+    id:         1883
+    species:    orc
+    type:       [notorious]
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -1050,10 +1053,10 @@ templates:
         type: [scripted]
 
   Halforc_Warrior:
-    id:            1884
-    species:       orc
-    type:          [notorious]
-    skill_list_id: 189
+    id:         1884
+    species:    orc
+    type:       [notorious]
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -1071,10 +1074,10 @@ templates:
         type: [scripted]
 
   Heike_Crab:
-    id:            1915
-    species:       crab
-    type:          [notorious, event]
-    skill_list_id: 77
+    id:         1915
+    species:    crab
+    type:       [notorious, event]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1095,9 +1098,9 @@ templates:
         hp: 436
 
   Hill_Lizard:
-    id:            1956
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         1956
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -1125,10 +1128,10 @@ templates:
         lizard_egg:  0
 
   Hippomaritimus:
-    id:            5735
-    species:       pugil
-    type:          [notorious]
-    skill_list_id: 770
+    id:         5735
+    species:    pugil
+    type:       [notorious]
+    skill_list: hippomaritimus
     attributes:
       combat:
         skill: scythe
@@ -1152,10 +1155,10 @@ templates:
     content: wotg
 
   Hobgoblin_Beastmaster:
-    id:            1971
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1971
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -1174,11 +1177,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Black_Mage:
-    id:            1972
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 133
+    id:         1972
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -1197,11 +1200,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Dark_Knight:
-    id:            1974
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list_id: 133
+    id:         1974
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -1219,10 +1222,10 @@ templates:
         type: [scripted]
 
   Hobgoblin_Ranger:
-    id:            1978
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1978
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -1241,11 +1244,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_Red_Mage:
-    id:            1979
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list_id: 133
+    id:         1979
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -1263,10 +1266,10 @@ templates:
         type: [scripted]
 
   Hobgoblin_Thief:
-    id:            1980
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1980
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -1285,10 +1288,10 @@ templates:
         type: [scripted]
 
   Hobgoblin_Warrior:
-    id:            1983
-    species:       goblin
-    type:          [notorious]
-    skill_list_id: 133
+    id:         1983
+    species:    goblin
+    type:       [notorious]
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -1306,11 +1309,11 @@ templates:
         type: [scripted]
 
   Hobgoblin_White_Mage:
-    id:            1984
-    species:       goblin
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list_id: 133
+    id:         1984
+    species:    goblin
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -1329,10 +1332,10 @@ templates:
         type: [scripted]
 
   Houu_the_Shoalwader:
-    id:            1994
-    species:       blue_sahagin
-    type:          [notorious, event]
-    skill_list_id: 213
+    id:         1994
+    species:    blue_sahagin
+    type:       [notorious, event]
+    skill_list: sahagin
     attributes:
       combat:
         skill: hand_to_hand
@@ -1354,11 +1357,11 @@ templates:
         hp: 484
 
   Ig-Alima:
-    id:            4693
-    species:       gallu
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 467
+    id:         4693
+    species:    gallu
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: gallu
     attributes:
       combat:
         skill: staff
@@ -1379,10 +1382,10 @@ templates:
         mp: 9999
 
   Marchelute:
-    id:            2558
-    species:       shadow
-    type:          [notorious]
-    skill_list_id: 221
+    id:         2558
+    species:    shadow
+    type:       [notorious]
+    skill_list: shadow_1
     attributes:
       combat:
         skill: katana
@@ -1422,10 +1425,11 @@ templates:
           item:   revival_tree_root
 
   Metal_Shears:
-    id:            5738
-    species:       crab
-    type:          [notorious]
-    skill_list_id: 773
+    id:      5738
+    species: crab
+    type:    [notorious]
+    skills:
+      - metallic_body_1
     attributes:
       combat:
         skill: great_sword
@@ -1450,11 +1454,11 @@ templates:
     content: wotg
 
   Metaquadav_Black_Mage:
-    id:            2636
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 202
+    id:         2636
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_axe
@@ -1480,11 +1484,11 @@ templates:
         type: [scripted]
 
   Metaquadav_Dark_Knight:
-    id:            2637
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 5
-    skill_list_id: 202
+    id:         2637
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_drk
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -1510,11 +1514,11 @@ templates:
         type: [scripted]
 
   Metaquadav_Paladin:
-    id:            2638
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list_id: 202
+    id:         2638
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: quadav_3
     attributes:
       combat:
         skill: hand_to_hand
@@ -1540,11 +1544,11 @@ templates:
         type: [scripted]
 
   Metaquadav_Red_Mage:
-    id:            2639
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list_id: 202
+    id:         2639
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: club
@@ -1569,10 +1573,10 @@ templates:
         type: [scripted]
 
   Metaquadav_Thief:
-    id:            2640
-    species:       quadav
-    type:          [notorious]
-    skill_list_id: 202
+    id:         2640
+    species:    quadav
+    type:       [notorious]
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -1598,10 +1602,10 @@ templates:
         type: [scripted]
 
   Metaquadav_Warrior:
-    id:            2641
-    species:       quadav
-    type:          [notorious]
-    skill_list_id: 202
+    id:         2641
+    species:    quadav
+    type:       [notorious]
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -1626,11 +1630,11 @@ templates:
         type: [scripted]
 
   Metaquadav_White_Mage:
-    id:            2642
-    species:       quadav
-    type:          [notorious]
-    spell_list_id: 20
-    skill_list_id: 202
+    id:         2642
+    species:    quadav
+    type:       [notorious]
+    spell_list: beastmen_whm
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -1656,10 +1660,10 @@ templates:
         type: [scripted]
 
   Night_Bats_VD:
-    id:            2877
-    display_name:  Night_Bats
-    species:       flock_bat
-    skill_list_id: 47
+    id:           2877
+    display_name: Night_Bats
+    species:      flock_bat
+    skill_list:   bats
     attributes:
       combat:
         skill: club
@@ -1683,11 +1687,11 @@ templates:
         bat_wing: 0
 
   Onryo:
-    id:            2984
-    species:       ghost
-    type:          [notorious]
-    spell_list_id: 28
-    skill_list_id: 121
+    id:         2984
+    species:    ghost
+    type:       [notorious]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1708,11 +1712,11 @@ templates:
         mp: 4000
 
   Orcs_Wyvern:
-    id:            3048
-    species:       blue_wyvern
-    type:          [battlefield]
-    spell_list_id: 1
-    skill_list_id: 714
+    id:         3048
+    species:    blue_wyvern
+    type:       [battlefield]
+    spell_list: default_buff
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -1728,10 +1732,10 @@ templates:
         type: [scripted]
 
   Pixie:
-    id:            3148
-    species:       pixie
-    spell_list_id: 20
-    skill_list_id: 195
+    id:         3148
+    species:    pixie
+    spell_list: beastmen_whm
+    skill_list: pixie
     attributes:
       combat:
         skill: scythe
@@ -1751,10 +1755,10 @@ templates:
           item:   pinch_of_stygian_ash
 
   Puffer_Pugil:
-    id:            3220
-    species:       pugil
-    type:          [fished]
-    skill_list_id: 197
+    id:         3220
+    species:    pugil
+    type:       [fished]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1779,9 +1783,9 @@ templates:
         handful_of_fish_scales:  0
 
   Sand_Bats:
-    id:            3449
-    species:       flock_bat
-    skill_list_id: 47
+    id:         3449
+    species:    flock_bat
+    skill_list: bats
     attributes:
       combat:
         skill: club
@@ -1807,9 +1811,9 @@ templates:
         bat_wing: 0
 
   Sand_Hare:
-    id:            3455
-    species:       rabbit
-    skill_list_id: 206
+    id:         3455
+    species:    rabbit
+    skill_list: rabbit
     attributes:
       combat:
         skill: scythe
@@ -1838,9 +1842,9 @@ templates:
         slice_of_hare_meat: 0
 
   Snipper:
-    id:            5733
-    species:       crab
-    skill_list_id: 77
+    id:         5733
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1870,11 +1874,11 @@ templates:
         crab_shell:              0
 
   Snipper_fished:
-    id:            3682
-    display_name:  Snipper
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:           3682
+    display_name: Snipper
+    species:      crab
+    type:         [fished]
+    skill_list:   crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1906,10 +1910,10 @@ templates:
         crab_shell:              0
 
   Stag_Crab:
-    id:            3753
-    species:       crab
-    type:          [fished]
-    skill_list_id: 77
+    id:         3753
+    species:    crab
+    type:       [fished]
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -1939,9 +1943,9 @@ templates:
         crab_shell:              0
 
   Star_Bat:
-    id:            3756
-    species:       bat
-    skill_list_id: 46
+    id:         3756
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -1966,9 +1970,9 @@ templates:
         bat_wing: 0
 
   Thread_Leech:
-    id:            3901
-    species:       leech
-    skill_list_id: 172
+    id:         3901
+    species:    leech
+    skill_list: leech_1
     attributes:
       combat:
         skill: scythe
@@ -1995,10 +1999,10 @@ templates:
         vial_of_bird_blood:     0
 
   Valkurm_Emperor:
-    id:            4124
-    species:       fly
-    type:          [notorious]
-    skill_list_id: 113
+    id:         4124
+    species:    fly
+    type:       [notorious]
+    skill_list: fly_1
     attributes:
       combat:
         skill: polearm
@@ -2024,9 +2028,9 @@ templates:
           item:   empress_hairpin
 
   Will-o-the-Wisp:
-    id:            4345
-    species:       bomb
-    skill_list_id: 56
+    id:         4345
+    species:    bomb
+    skill_list: bomb
     attributes:
       combat:
         skill: club
