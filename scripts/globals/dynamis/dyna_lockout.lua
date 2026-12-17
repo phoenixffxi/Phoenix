@@ -25,7 +25,7 @@ xi.dynamis.isPlayerLockedOut = function(player, returnDays)
 end
 
 xi.dynamis.recordLockout = function(player)
-    local lockoutInHours = 72
+    local lockoutInHours = 71
     local expiry = GetSystemTime() + (lockoutInHours * 60 * 60)
     player:setAccountVar('[DYNA]lockout', expiry, expiry)
 end
