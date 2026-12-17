@@ -26,11 +26,11 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Floating_Eye:
-    id:            374
-    display_name:  Bat_Eye
-    species:       ahriman
-    spell_list_id: 11
-    skill_list_id: 4
+    id:           374
+    display_name: Bat_Eye
+    species:      ahriman
+    spell_list:   ahriman
+    skill_list:   ahriman
     attributes:
       combat:
         skill: club
@@ -58,9 +58,9 @@ templates:
         ahriman_wing:            0
 
   Goblin_Furrier:
-    id:            1665
-    species:       goblin
-    skill_list_id: 133
+    id:         1665
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -101,10 +101,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Shaman:
-    id:            1710
-    species:       goblin
-    spell_list_id: 21
-    skill_list_id: 133
+    id:         1710
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -137,9 +137,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Smithy:
-    id:            1715
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1715
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword

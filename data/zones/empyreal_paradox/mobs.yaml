@@ -3,12 +3,23 @@
 templates:
 
   Ealdnarche_Apoc_Nigh:
-    id:            6641
-    display_name:  Ealdnarche
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 432
-    skill_list_id: 1144
+    id:           6641
+    display_name: Ealdnarche
+    species:      humes
+    type:         [notorious, battlefield]
+    spells:
+      firaga_iii:   {min_level: 75}
+      blizzaga_iii: {min_level: 75}
+      aeroga_iii:   {min_level: 75}
+      stonega_iii:  {min_level: 75}
+      thundaga_iii: {min_level: 75}
+      waterga_iii:  {min_level: 75}
+      sleepga_ii:   {min_level: 75}
+      bindga:       {min_level: 75}
+    skills:
+      - stellar_burst
+      - stellar_burst_1
+      - omega_javelin_1
     attributes:
       speed: 80
       combat:
@@ -54,12 +65,19 @@ templates:
         mp: 5000
 
   Kamlanaut_Apoc_Nigh:
-    id:            6640
-    display_name:  Kamlanaut
-    species:       humes
-    type:          [notorious, battlefield]
-    spell_list_id: 431
-    skill_list_id: 1143
+    id:           6640
+    display_name: Kamlanaut
+    species:      humes
+    type:         [notorious, battlefield]
+    spells:
+      paralyga:  {min_level: 76}
+      slowga:    {min_level: 75}
+      silencega: {min_level: 75}
+      dispelga:  {min_level: 75}
+      graviga:   {min_level: 76}
+    skills:
+      - great_wheel_1
+      - light_blade_1
     attributes:
       combat:
         skill: sword
@@ -102,11 +120,11 @@ templates:
         mp: 10000
 
   Metus:
-    id:            4820
-    species:       promathia
-    type:          [notorious, battlefield]
-    spell_list_id: 128
-    skill_list_id: 478
+    id:         4820
+    species:    promathia
+    type:       [notorious, battlefield]
+    spells:     [meteor, comet]
+    skill_list: god_2
     attributes:
       combat:
         skill: sword
@@ -125,11 +143,11 @@ templates:
         mp: 20000
 
   Prishe:
-    id:            3199
-    species:       elvaan
-    type:          [battlefield]
-    spell_list_id: 129
-    skill_list_id: 476
+    id:         3199
+    species:    elvaan
+    type:       [battlefield]
+    spell_list: prishe
+    skill_list: prishe
     attributes:
       combat:
         skill: hand_to_hand
@@ -152,12 +170,21 @@ templates:
     allegiance: player
 
   Promathia_3205:
-    id:            3205
-    display_name:  Promathia
-    species:       promathia
-    type:          [notorious, battlefield]
-    spell_list_id: 127
-    skill_list_id: 134
+    id:           3205
+    display_name: Promathia
+    species:      promathia
+    type:         [notorious, battlefield]
+    spells:       [comet]
+    skills:
+      - chains_of_apathy
+      - chains_of_arrogance
+      - chains_of_cowardice
+      - chains_of_rage
+      - chains_of_envy
+      - malevolent_blessing_1
+      - pestilent_penance_1
+      - empty_salvation_1
+      - infernal_deliverance_1
     attributes:
       combat:
         skill: sword
@@ -184,12 +211,12 @@ templates:
         hp: 8000
 
   Promathia_5106:
-    id:            5106
-    display_name:  Promathia
-    species:       promathia
-    type:          [notorious, battlefield]
-    spell_list_id: 128
-    skill_list_id: 478
+    id:           5106
+    display_name: Promathia
+    species:      promathia
+    type:         [notorious, battlefield]
+    spells:       [meteor, comet]
+    skill_list:   god_2
     attributes:
       combat:
         skill: sword
@@ -216,11 +243,11 @@ templates:
         hp: 12000
 
   Selhteus:
-    id:            5417
-    display_name:  Selh'teus
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 477
+    id:           5417
+    display_name: Selh'teus
+    species:      humes
+    type:         [battlefield]
+    skill_list:   selhteus
     attributes:
       combat:
         skill: hand_to_hand

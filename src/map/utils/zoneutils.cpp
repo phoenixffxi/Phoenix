@@ -26,6 +26,7 @@
 #include "ai/ai_container.h"
 #include "aman.h"
 #include "battlefield.h"
+#include "battleutils.h"
 #include "campaign_system.h"
 #include "common/logging.h"
 #include "common/synchronized.h"
@@ -139,20 +140,13 @@ auto buildDropList(const xi::ZoneId zoneId, const std::string& templateName, con
                                 });
 }
 
-auto buildSpellList(const xi::ZoneId zoneId, const std::string& templateName, const std::vector<std::string>& spells) -> CMobSpellList*
+auto buildSpellList(const std::vector<xi::data::MobSpellData>& spells) -> CMobSpellList*
 {
     CMobSpellList spellList(std::nullopt);
 
-    for (const auto& name : spells)
+    for (const auto& entry : spells)
     {
-        const auto spellId = spell::lookupIdByName(name);
-        if (!spellId)
-        {
-            ShowCriticalFmt("buildSpellList: template '{}' in zone {} names unknown spell '{}'", templateName, static_cast<uint32>(zoneId), name);
-            std::exit(-1);
-        }
-
-        spellList.AddSpell(*spellId, 0, 255);
+        spellList.AddSpell(entry.Spell, entry.MinLevel, entry.MaxLevel);
     }
 
     return ownedSpellLists.write([&](auto& lists) -> CMobSpellList*
@@ -249,7 +243,7 @@ void InsertMobs(CZone* PZone, const xi::ZoneId zoneId, const xi::data::Mobs& mob
 
         if (!mobTemplate.Spells.empty())
         {
-            spellListByTemplate[name] = buildSpellList(zoneId, name, mobTemplate.Spells);
+            spellListByTemplate[name] = buildSpellList(mobTemplate.Spells);
         }
     }
 
@@ -994,6 +988,23 @@ auto LoadZones(Scheduler& scheduler, MapConfig config, const std::vector<xi::Zon
     for (const auto& [zoneId, records] : std::views::zip(zonesIdsToLoad, parsed))
     {
         luautils::PopulateIDLookupsByZone(zoneId, { records.Npcs, records.Mobs });
+    }
+
+    // A template with its own skills gets a list ID here, on the main thread, before the workers insert its mobs.
+    for (auto& records : parsed)
+    {
+        if (!records.Mobs)
+        {
+            continue;
+        }
+
+        for (auto& [name, mobTemplate] : records.Mobs->Templates)
+        {
+            if (!mobTemplate.Skills.empty())
+            {
+                mobTemplate.SkillList = battleutils::AddMobSkillList(mobTemplate.Skills);
+            }
+        }
     }
 
     // Regions come first: a spawn joins one by name, so they have to exist before mobs load.

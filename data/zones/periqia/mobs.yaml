@@ -3,9 +3,9 @@
 templates:
 
   Arrapago_Crab:
-    id:            254
-    species:       crab
-    skill_list_id: 77
+    id:         254
+    species:    crab
+    skill_list: crab_3
     attributes:
       combat:
         skill: great_sword
@@ -21,10 +21,9 @@ templates:
         type: [scripted]
 
   Augmented_Chigoe:
-    id:            285
-    species:       chigoe
-    roam:          [stealth]
-    skill_list_id: 64
+    id:      285
+    species: chigoe
+    roam:    [stealth]
     attributes:
       combat:
         skill: dagger
@@ -47,10 +46,10 @@ templates:
         hp: 500
 
   Batteilant_Bhoot:
-    id:            360
-    species:       bhoot
-    spell_list_id: 28
-    skill_list_id: 121
+    id:         360
+    species:    bhoot
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: club
@@ -71,10 +70,10 @@ templates:
         mp: 9999
 
   Black_Baron:
-    id:            431
-    species:       imp
-    spell_list_id: 21
-    skill_list_id: 165
+    id:         431
+    species:    imp
+    spell_list: beastmen_blm
+    skill_list: imp
     attributes:
       combat:
         skill: scythe
@@ -94,10 +93,10 @@ templates:
         type: [scripted]
 
   Bloody_Daggers:
-    id:            467
-    species:       animated_weapons
-    type:          [notorious]
-    skill_list_id: 11
+    id:         467
+    species:    animated_weapons
+    type:       [notorious]
+    skill_list: animated_weapon_dagger
     attributes:
       combat:
         skill: dagger
@@ -126,10 +125,10 @@ templates:
         type: [scripted]
 
   Chigoe_Breeder:
-    id:            715
-    species:       lamiae
-    spell_list_id: 21
-    skill_list_id: 171
+    id:         715
+    species:    lamiae
+    spell_list: beastmen_blm
+    skill_list: lamiae
     attributes:
       combat:
         skill: scythe
@@ -152,10 +151,10 @@ templates:
         mp: 9999
 
   Cursed_Axe:
-    id:            863
-    species:       animated_weapons
-    type:          [notorious]
-    skill_list_id: 8
+    id:         863
+    species:    animated_weapons
+    type:       [notorious]
+    skill_list: animated_weapon_axe
     attributes:
       combat:
         skill: great_axe
@@ -183,10 +182,9 @@ templates:
         type: [scripted]
 
   Cursed_Chigoe:
-    id:            865
-    species:       chigoe
-    roam:          [stealth]
-    skill_list_id: 64
+    id:      865
+    species: chigoe
+    roam:    [stealth]
     attributes:
       combat:
         skill: dagger
@@ -207,10 +205,10 @@ templates:
         type: [scripted]
 
   Darkling_Draugar:
-    id:            905
-    species:       draugar
-    spell_list_id: 5
-    skill_list_id: 227
+    id:         905
+    species:    draugar
+    spell_list: beastmen_drk
+    skill_list: skeleton
     attributes:
       combat:
         skill: sword
@@ -232,10 +230,10 @@ templates:
         mp: 9999
 
   Debaucher:
-    id:            942
-    species:       doomed
-    type:          [battlefield]
-    skill_list_id: 86
+    id:         942
+    species:    doomed
+    type:       [battlefield]
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -252,10 +250,10 @@ templates:
         type: [scripted]
 
   Demonic_Rod:
-    id:            977
-    species:       animated_weapons
-    type:          [notorious]
-    skill_list_id: 9
+    id:         977
+    species:    animated_weapons
+    type:       [notorious]
+    skill_list: animated_weapon_club
     attributes:
       combat:
         skill: club
@@ -283,9 +281,9 @@ templates:
         type: [scripted]
 
   Draconic_Draugar:
-    id:            1097
-    species:       draugar
-    skill_list_id: 227
+    id:         1097
+    species:    draugar
+    skill_list: skeleton
     attributes:
       combat:
         skill: polearm
@@ -305,9 +303,9 @@ templates:
         type: [scripted]
 
   Draugars_Wyvern:
-    id:            1112
-    species:       shadow_wyvern
-    skill_list_id: 714
+    id:         1112
+    species:    shadow_wyvern
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -352,10 +350,10 @@ templates:
     allegiance: player
 
   Experimental_Undead_blm:
-    id:            5469
-    species:       fomor
-    spell_list_id: 20
-    skill_list_id: 115
+    id:         5469
+    species:    fomor
+    spell_list: beastmen_whm
+    skill_list: fomor_1
     attributes:
       combat:
         skill: dagger
@@ -376,10 +374,10 @@ templates:
         mp: 9999
 
   Experimental_Undead_brd:
-    id:            5468
-    species:       fomor
-    spell_list_id: 6
-    skill_list_id: 115
+    id:         5468
+    species:    fomor
+    spell_list: beastmen_brd
+    skill_list: fomor_1
     attributes:
       combat:
         skill: dagger
@@ -398,9 +396,9 @@ templates:
         type: [scripted]
 
   Experimental_Undead_thf:
-    id:            1274
-    species:       fomor
-    skill_list_id: 115
+    id:         1274
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: dagger
@@ -419,10 +417,10 @@ templates:
         type: [scripted]
 
   K23H1-LAMIA:
-    id:            2175
-    species:       lamiae
-    type:          [event]
-    skill_list_id: 171
+    id:         2175
+    species:    lamiae
+    type:       [event]
+    skill_list: lamiae
     attributes:
       combat:
         skill: axe
@@ -440,10 +438,9 @@ templates:
         type: [scripted]
 
   Karazahm:
-    id:            2192
-    species:       elvaan
-    type:          [battlefield]
-    skill_list_id: 145
+    id:      2192
+    species: elvaan
+    type:    [battlefield]
     attributes:
       combat:
         skill: great_axe
@@ -462,11 +459,11 @@ templates:
         type: [scripted]
 
   King_Goldemar:
-    id:            2257
-    species:       dvergr
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 90
+    id:         2257
+    species:    dvergr
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: dvergr
     attributes:
       combat:
         skill: staff
@@ -501,10 +498,10 @@ templates:
         mp:  9999
 
   Lamia_No14:
-    id:            2341
-    species:       lamiae
-    spell_list_id: 3
-    skill_list_id: 171
+    id:         2341
+    species:    lamiae
+    spell_list: beastmen_rdm
+    skill_list: lamiae
     attributes:
       combat:
         skill: great_sword
@@ -522,10 +519,10 @@ templates:
         type: [scripted]
 
   Lamia_No17:
-    id:            2343
-    species:       lamiae
-    spell_list_id: 3
-    skill_list_id: 171
+    id:         2343
+    species:    lamiae
+    spell_list: beastmen_rdm
+    skill_list: lamiae
     attributes:
       combat:
         skill: great_sword
@@ -543,11 +540,11 @@ templates:
         type: [scripted]
 
   Living_Staves:
-    id:            2425
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 23
+    id:         2425
+    species:    animated_weapons
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: animated_weapon_staff
     attributes:
       combat:
         skill: staff
@@ -576,11 +573,11 @@ templates:
         type: [scripted]
 
   Magic_Shields:
-    id:            2481
-    species:       animated_weapons
-    type:          [notorious]
-    spell_list_id: 4
-    skill_list_id: 21
+    id:         2481
+    species:    animated_weapons
+    type:       [notorious]
+    spell_list: beastmen_pld
+    skill_list: demoiselle_desolee
     attributes:
       jobs: [pld, pld]
       resists:
@@ -604,10 +601,9 @@ templates:
         type: [scripted]
 
   Maymun_09:
-    id:            2591
-    species:       automaton
-    spell_list_id: 4
-    skill_list_id: 31
+    id:         2591
+    species:    automaton
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -622,10 +618,9 @@ templates:
     allegiance: player
 
   Maymun_21:
-    id:            2592
-    species:       automaton
-    spell_list_id: 20
-    skill_list_id: 28
+    id:         2592
+    species:    automaton
+    spell_list: beastmen_whm
     attributes:
       combat:
         skill: club
@@ -640,10 +635,9 @@ templates:
     allegiance: player
 
   Maymun_27:
-    id:            2593
-    species:       automaton
-    spell_list_id: 21
-    skill_list_id: 30
+    id:         2593
+    species:    automaton
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -658,10 +652,9 @@ templates:
     allegiance: player
 
   Maymun_33:
-    id:            2594
-    species:       automaton
-    spell_list_id: 20
-    skill_list_id: 28
+    id:         2594
+    species:    automaton
+    spell_list: beastmen_whm
     attributes:
       combat:
         skill: club
@@ -676,10 +669,9 @@ templates:
     allegiance: player
 
   Maymun_53:
-    id:            2595
-    species:       automaton
-    spell_list_id: 4
-    skill_list_id: 31
+    id:         2595
+    species:    automaton
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -694,10 +686,9 @@ templates:
     allegiance: player
 
   Maymun_74:
-    id:            2596
-    species:       automaton
-    spell_list_id: 21
-    skill_list_id: 30
+    id:         2596
+    species:    automaton
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -712,10 +703,10 @@ templates:
     allegiance: player
 
   Merrow_No16:
-    id:            2624
-    species:       merrow
-    spell_list_id: 3
-    skill_list_id: 182
+    id:         2624
+    species:    merrow
+    spell_list: beastmen_rdm
+    skill_list: merrow
     attributes:
       combat:
         skill: great_sword
@@ -733,10 +724,10 @@ templates:
         type: [scripted]
 
   Merrow_Shadowdancer:
-    id:            2627
-    species:       merrow
-    spell_list_id: 3
-    skill_list_id: 182
+    id:         2627
+    species:    merrow
+    spell_list: beastmen_rdm
+    skill_list: merrow
     attributes:
       combat:
         skill: great_sword
@@ -756,9 +747,9 @@ templates:
         type: [scripted]
 
   Periqia_Pugil:
-    id:            3119
-    species:       pugil
-    skill_list_id: 197
+    id:         3119
+    species:    pugil
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -775,9 +766,9 @@ templates:
         type: [scripted]
 
   Putrid_Immortal_Guard:
-    id:            3236
-    species:       doomed
-    skill_list_id: 86
+    id:         3236
+    species:    doomed
+    skill_list: doomed
     attributes:
       combat:
         skill: sword
@@ -795,9 +786,9 @@ templates:
         type: [scripted]
 
   Qiqirn_Miner:
-    id:            3259
-    species:       qiqirn
-    skill_list_id: 199
+    id:         3259
+    species:    qiqirn
+    skill_list: qiqirn
     attributes:
       combat:
         skill: dagger
@@ -814,11 +805,11 @@ templates:
         type: [scripted]
 
   Qutrub_drk:
-    id:            3294
-    display_name:  Qutrub
-    species:       qutrub
-    spell_list_id: 5
-    skill_list_id: 203
+    id:           3294
+    display_name: Qutrub
+    species:      qutrub
+    spell_list:   beastmen_drk
+    skill_list:   qutrub_1
     attributes:
       combat:
         skill: axe
@@ -836,10 +827,10 @@ templates:
         type: [scripted]
 
   Umarid:
-    id:            4090
-    species:       humes
-    type:          [battlefield]
-    skill_list_id: 149
+    id:         4090
+    species:    humes
+    type:       [battlefield]
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: scythe
@@ -856,9 +847,9 @@ templates:
         type: [scripted]
 
   Wight_war:
-    id:            4337
-    species:       skeleton
-    skill_list_id: 227
+    id:         4337
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: axe

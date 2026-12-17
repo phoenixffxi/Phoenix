@@ -22,7 +22,6 @@
 #include <array>
 #include <cstring>
 
-#include "common/types/hash_map.h"
 #include "data/datasets/animation_locks/dataset.h"
 #include "data/datasets/spells/dataset.h"
 
@@ -499,15 +498,15 @@ void LoadSpellList()
         PSpell->setCastTime(entry.CastTime);
         PSpell->setRecastTime(entry.RecastTime);
         PSpell->setAnimationID(entry.Animation);
-        PSpell->setAnimationTime(animationLocks.find(ActionCategory::MagicFinish, entry.Animation).value_or(std::chrono::milliseconds(2000)));
+        PSpell->setAnimationTime(animationLocks.find(xi::ActionCategory::MagicFinish, entry.Animation).value_or(std::chrono::milliseconds(2000)));
         PSpell->setMPCost(entry.MpCost);
         PSpell->setAOE(entry.Aoe);
         PSpell->setElement(entry.Element);
         PSpell->setZoneMisc(entry.ZoneMisc);
         PSpell->setMessage(entry.Message);
         PSpell->setMagicBurstMessage(entry.MagicBurstMessage);
-        PSpell->setCE(static_cast<int32>(entry.CumulativeEnmity));
-        PSpell->setVE(static_cast<int32>(entry.VolatileEnmity));
+        PSpell->setCE(entry.CumulativeEnmity);
+        PSpell->setVE(entry.VolatileEnmity);
         PSpell->setRequirements(entry.Requirements);
         PSpell->setContent(entry.Content);
         PSpell->setRange(entry.Range);
@@ -644,31 +643,6 @@ auto GetSpell(xi::Spell spellId) -> CSpell*
     // False positive: this is CSpell*, so it's OK
     // cppcheck-suppress CastIntegerToAddressAtReturn
     return PSpellList[id];
-}
-
-auto lookupIdByName(const std::string_view name) -> Maybe<xi::Spell>
-{
-    static const auto byName = []
-    {
-        HashMap<std::string, xi::Spell> names;
-        for (auto* PSpell : PSpellList)
-        {
-            if (PSpell)
-            {
-                names.try_emplace(PSpell->getName(), PSpell->getID());
-            }
-        }
-
-        return names;
-    }();
-
-    const auto entry = byName.find(std::string{ name });
-    if (entry == byName.end())
-    {
-        return std::nullopt;
-    }
-
-    return entry->second;
 }
 
 auto CanUseSpell(CBattleEntity* PCaster, xi::Spell spellId) -> bool

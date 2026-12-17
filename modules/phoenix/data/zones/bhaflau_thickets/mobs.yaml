@@ -35,9 +35,9 @@ templates:
 
   # Links, unlike the Lesser Colibri.
   Greater_Colibri:
-    id:            1802
-    species:       colibri
-    skill_list_id: 72
+    id:         1802
+    species:    colibri
+    skill_list: colibri
     attributes:
       combat:
         skill: dagger
@@ -66,10 +66,10 @@ templates:
         colibri_beak:    0
 
   Wivre:
-    id:            5648
-    display_name:  Wivre_past
-    species:       wivre
-    skill_list_id: 257
+    id:           5648
+    display_name: Wivre_past
+    species:      wivre
+    skill_list:   wivre
     attributes:
       combat:
         skill: axe

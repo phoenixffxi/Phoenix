@@ -8,11 +8,11 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Basilic:
-    id:            73
-    display_name:  Aitvaras
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2082
+    id:           73
+    display_name: Aitvaras
+    species:      dragon
+    type:         [notorious]
+    skill_list:   aitvaras
     attributes:
       combat:
         skill: great_axe
@@ -52,11 +52,11 @@ templates:
           one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1]
 
   Dragons_Avatar:
-    id:            4185
-    display_name:  Vanguards_Avatar
-    species:       carbuncle
-    type:          [notorious, called]
-    skill_list_id: 34
+    id:           4185
+    display_name: Vanguards_Avatar
+    species:      carbuncle
+    type:         [notorious, called]
+    skill_list:   avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -82,11 +82,11 @@ templates:
         chr: a
 
   Dragons_Wyvern:
-    id:            4190
-    display_name:  Vanguards_Wyvern
-    species:       shadow_wyvern
-    type:          [notorious, called]
-    skill_list_id: 714
+    id:           4190
+    display_name: Vanguards_Wyvern
+    species:      shadow_wyvern
+    type:         [notorious, called]
+    skill_list:   mob_wyvern
     attributes:
       combat:
         skill: sword
@@ -116,11 +116,11 @@ templates:
         chr: a
 
   Jurik:
-    id:            73
-    display_name:  Aitvaras
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2082
+    id:           73
+    display_name: Aitvaras
+    species:      dragon
+    type:         [notorious]
+    skill_list:   aitvaras
     attributes:
       combat:
         skill: great_axe
@@ -160,11 +160,11 @@ templates:
           one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1]
 
   Koshchei:
-    id:            73
-    display_name:  Aitvaras
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2082
+    id:           73
+    display_name: Aitvaras
+    species:      dragon
+    type:         [notorious]
+    skill_list:   aitvaras
     attributes:
       combat:
         skill: great_axe
@@ -204,11 +204,11 @@ templates:
           one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1]
 
   Nightmare_Cockatrice:
-    id:            3451
-    display_name:  Sand_Cockatrice
-    species:       cockatrice
-    type:          [notorious]
-    skill_list_id: 70
+    id:           3451
+    display_name: Sand_Cockatrice
+    species:      cockatrice
+    type:         [notorious]
+    skill_list:   cockatrice
     attributes:
       combat:
         skill: club
@@ -250,11 +250,11 @@ templates:
         giant_bird_feather: 0
 
   Stollenwurm:
-    id:            73
-    display_name:  Aitvaras
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2082
+    id:           73
+    display_name: Aitvaras
+    species:      dragon
+    type:         [notorious]
+    skill_list:   aitvaras
     attributes:
       combat:
         skill: great_axe
@@ -294,11 +294,11 @@ templates:
           one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1]
 
   Tarasca:
-    id:            73
-    display_name:  Aitvaras
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2082
+    id:           73
+    display_name: Aitvaras
+    species:      dragon
+    type:         [notorious]
+    skill_list:   aitvaras
     attributes:
       combat:
         skill: great_axe
@@ -338,11 +338,11 @@ templates:
           one_of: [mirage_bazubands_-1, commodore_gants_-1, pantin_dastanas_-1]
 
   Vishap:
-    id:            73
-    display_name:  Aitvaras
-    species:       dragon
-    type:          [notorious]
-    skill_list_id: 2082
+    id:           73
+    display_name: Aitvaras
+    species:      dragon
+    type:         [notorious]
+    skill_list:   aitvaras
     attributes:
       combat:
         skill: great_axe

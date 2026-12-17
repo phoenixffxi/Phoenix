@@ -76,12 +76,12 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Nightmare_Antlion:
-    id:            104
-    display_name:  Ambusher_Antlion
-    species:       antlion
-    type:          [notorious]
-    roam:          [ambush]
-    skill_list_id: 357
+    id:           104
+    display_name: Ambusher_Antlion
+    species:      antlion
+    type:         [notorious]
+    roam:         [ambush]
+    skill_list:   ambush_antlion
     attributes:
       combat:
         skill: great_axe
@@ -122,12 +122,11 @@ templates:
       steal: ordelle_bronzepiece
 
   Umbral_Diabolos:
-    id:            1028
-    display_name:  Diabolos_Club
-    species:       diabolos
-    type:          [notorious]
-    spell_list_id: 108
-    skill_list_id: 35
+    id:           1028
+    display_name: Diabolos_Club
+    species:      diabolos
+    type:         [notorious]
+    spells:       [bio_iii, drain, aspir, sleepga_ii, dispelga, blindga, death]
     attributes:
       combat:
         skill: staff

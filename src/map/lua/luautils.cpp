@@ -108,6 +108,7 @@
 #include "status_effect_container.h"
 #include "trade_container.h"
 #include "transports/elevator_handler.h"
+#include "transports/ship_handler.h"
 #include "weapon_skill.h"
 #include "zone.h"
 #include "zone_entities.h"
@@ -379,6 +380,7 @@ void init(IPP mapIPP, bool isRunningInCI)
     lua.set_function("SetTimeOffset", &luautils::SetTimeOffset);
     lua.set_function("RunElevator", &luautils::StartElevator);
     lua.set_function("GetElevatorState", &luautils::GetElevatorState);
+    lua.set_function("GetVoyageDeparture", &luautils::GetVoyageDeparture);
     lua.set_function("GetServerVariable", &luautils::GetServerVariable);
     lua.set_function("SetServerVariable", &luautils::SetServerVariable);
     lua.set_function("GetVolatileServerVariable", &luautils::GetVolatileServerVariable);
@@ -646,7 +648,12 @@ void TryReloadFilewatchList()
 
     for (const auto& [filename, action] : changedFiles)
     {
-        const auto pathStr = filename.generic_string();
+        const auto pathStr = filename.lexically_normal().generic_string();
+        if (pathStr.starts_with("scripts/tests/"))
+        {
+            continue;
+        }
+
         if (action == Filewatcher::Action::Add || action == Filewatcher::Action::Modified)
         {
             ShowInfo("[FileWatcher] %s", pathStr.c_str());
@@ -5474,6 +5481,13 @@ auto GetElevatorState(const xi::Elevator elevatorID) -> int16
     return -1;
 }
 
+auto GetVoyageDeparture(const xi::ZoneId zoneId) -> Maybe<uint32>
+{
+    TracyZoneScoped;
+
+    return ShipHandler::getInstance()->departureAt(zoneutils::GetZone(zoneId), earth_time::vanadiel_timestamp());
+}
+
 auto GetServerVariable(const std::string& name) -> int32
 {
     return serverutils::GetServerVar(name);
@@ -5883,7 +5897,7 @@ auto GetAbility(uint16 id) -> CAbility*
 {
     TracyZoneScoped;
 
-    return ability::GetAbility(id);
+    return ability::GetAbility(static_cast<xi::JobAbility>(id));
 }
 
 auto GetSpell(xi::Spell id) -> CSpell*
@@ -6521,8 +6535,8 @@ auto GenerateDynamicEntity(CZone* PZone, CInstance* PInstance, sol::table table)
             PMob->setMobMod(xi::MobMod::SkillList, skillList);
         }
 
-        const auto spellList = table["spellList"].get_or<uint16>(0);
-        if (spellList > 0)
+        const auto spellList = static_cast<xi::MobSpellList>(table["spellList"].get_or<uint16>(0));
+        if (spellList != xi::MobSpellList::None)
         {
             mobutils::SetSpellList(PMob, spellList);
         }

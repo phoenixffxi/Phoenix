@@ -37,11 +37,11 @@ templates:
         hp: 1
 
   Beli:
-    id:            10003
-    species:       gigas
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 126
+    id:         10003
+    species:    gigas
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: axe
@@ -69,11 +69,11 @@ templates:
           item:   ancient_beastcoin
 
   Cryptonberry_Abductor:
-    id:            10021
-    species:       tonberry
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 500
+    id:         10021
+    species:    tonberry
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: cryptonberry_cop
     attributes:
       combat:
         skill: dagger
@@ -99,12 +99,12 @@ templates:
           item:   ancient_beastcoin
 
   Cryptonberry_Charmer:
-    id:            10022
-    species:       tonberry
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 21
-    skill_list_id: 500
+    id:         10022
+    species:    tonberry
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: beastmen_blm
+    skill_list: cryptonberry_cop
     attributes:
       combat:
         skill: great_axe
@@ -131,12 +131,12 @@ templates:
           item:   ancient_beastcoin
 
   Cryptonberry_Designator:
-    id:            10023
-    species:       tonberry
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 32
-    skill_list_id: 500
+    id:         10023
+    species:    tonberry
+    type:       [battlefield]
+    roam:       [scripted]
+    spells:     [fire_spirit, water_spirit, light_spirit]
+    skill_list: cryptonberry_cop
     attributes:
       combat:
         skill: great_axe
@@ -163,12 +163,12 @@ templates:
           item:   ancient_beastcoin
 
   Cryptonberry_Skulker:
-    id:            10026
-    species:       tonberry
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 7
-    skill_list_id: 500
+    id:         10026
+    species:    tonberry
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: beastmen_nin
+    skill_list: cryptonberry_cop
     attributes:
       combat:
         skill: dagger
@@ -195,12 +195,12 @@ templates:
           item:   ancient_beastcoin
 
   Goblin_Fencer:
-    id:            10527
-    species:       goblin
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    spell_list_id: 3
-    skill_list_id: 133
+    id:         10527
+    species:    goblin
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -229,11 +229,11 @@ templates:
           item:   ancient_beastcoin
 
   Goblin_Slaughterman:
-    id:            10501
-    species:       goblin
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 133
+    id:         10501
+    species:    goblin
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -260,12 +260,12 @@ templates:
           item:   ancient_beastcoin
 
   Goblin_Theurgist:
-    id:            10528
-    species:       goblin
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    spell_list_id: 21
-    skill_list_id: 133
+    id:         10528
+    species:    goblin
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -293,12 +293,12 @@ templates:
           item:   ancient_beastcoin
 
   Goblin_Warlord:
-    id:            10529
-    species:       armored_goblin
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    spell_list_id: 5
-    skill_list_id: 133
+    id:         10529
+    species:    armored_goblin
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -327,11 +327,11 @@ templates:
           item:   ancient_beastcoin
 
   Kari:
-    id:            10502
-    species:       gigas
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 126
+    id:         10502
+    species:    gigas
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -358,13 +358,13 @@ templates:
           item:   ancient_beastcoin
 
   Kindred_Black_Mage:
-    id:            10511
-    display_name:  Kindred_Black_Mage_T
-    species:       kindred
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 21
-    skill_list_id: 358
+    id:           10511
+    display_name: Kindred_Black_Mage_T
+    species:      kindred
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   beastmen_blm
+    skill_list:   kindred_2
     attributes:
       combat:
         skill: staff
@@ -390,13 +390,13 @@ templates:
           item:   ancient_beastcoin
 
   Kindred_Dark_Knight:
-    id:            10512
-    display_name:  Kindred_Dark_Knight_T
-    species:       kindred
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 5
-    skill_list_id: 358
+    id:           10512
+    display_name: Kindred_Dark_Knight_T
+    species:      kindred
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   beastmen_drk
+    skill_list:   kindred_2
     attributes:
       combat:
         skill: sword
@@ -423,13 +423,13 @@ templates:
           item:   ancient_beastcoin
 
   Kindred_Summoner:
-    id:            10513
-    display_name:  Kindred_Summoner_T
-    species:       kindred
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 31
-    skill_list_id: 358
+    id:           10513
+    display_name: Kindred_Summoner_T
+    species:      kindred
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   kindred_smn
+    skill_list:   kindred_2
     attributes:
       combat:
         skill: scythe
@@ -456,12 +456,12 @@ templates:
           item:   ancient_beastcoin
 
   Kindred_Warrior:
-    id:            10516
-    display_name:  Kindred_Warrior_T
-    species:       kindred
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 358
+    id:           10516
+    display_name: Kindred_Warrior_T
+    species:      kindred
+    type:         [battlefield]
+    roam:         [scripted]
+    skill_list:   kindred_2
     attributes:
       combat:
         skill: axe
@@ -487,10 +487,10 @@ templates:
           item:   ancient_beastcoin
 
   Kindreds_Avatar:
-    id:            10515
-    species:       carbuncle
-    type:          [called, battlefield]
-    skill_list_id: 34
+    id:         10515
+    species:    carbuncle
+    type:       [called, battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -510,12 +510,11 @@ templates:
         mp: 5000
 
   Kindreds_Elemental:
-    id:            10514
-    species:       dark_elemental
-    type:          [called, battlefield]
-    roam:          [scripted]
-    spell_list_id: 5
-    skill_list_id: 100
+    id:         10514
+    species:    dark_elemental
+    type:       [called, battlefield]
+    roam:       [scripted]
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: club
@@ -534,12 +533,12 @@ templates:
         mp: 2000
 
   Moblin_Dustman:
-    id:            10500
-    species:       moblin
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 3
-    skill_list_id: 184
+    id:         10500
+    species:    moblin
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: beastmen_rdm
+    skill_list: moblin
     attributes:
       combat:
         skill: great_sword
@@ -565,12 +564,12 @@ templates:
           item:   ancient_beastcoin
 
   Praetorian_Guard_CCCXI:
-    id:            10517
-    species:       antica
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    spell_list_id: 4
-    skill_list_id: 25
+    id:         10517
+    species:    antica
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    spell_list: beastmen_pld
+    skill_list: antica
     attributes:
       combat:
         skill: sword
@@ -597,11 +596,11 @@ templates:
           item:   ancient_beastcoin
 
   Praetorian_Guard_CCXX:
-    id:            10518
-    species:       antica
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 25
+    id:         10518
+    species:    antica
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    skill_list: antica
     attributes:
       combat:
         skill: axe
@@ -630,10 +629,10 @@ templates:
           item:   ancient_beastcoin
 
   Praetorian_Guard_CXLVIII:
-    id:            10519
-    species:       antica
-    type:          [notorious, battlefield]
-    skill_list_id: 25
+    id:         10519
+    species:    antica
+    type:       [notorious, battlefield]
+    skill_list: antica
     attributes:
       combat:
         skill: dagger
@@ -662,12 +661,12 @@ templates:
           item:   ancient_beastcoin
 
   Praetorian_Guard_LXXIII:
-    id:            10520
-    species:       antica
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    spell_list_id: 21
-    skill_list_id: 25
+    id:         10520
+    species:    antica
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    spell_list: beastmen_blm
+    skill_list: antica
     attributes:
       combat:
         skill: staff
@@ -697,11 +696,11 @@ templates:
           item:   ancient_beastcoin
 
   Skadi:
-    id:            10505
-    species:       gigas
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 126
+    id:         10505
+    species:    gigas
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: axe
@@ -730,12 +729,12 @@ templates:
           item:   ancient_beastcoin
 
   Telchines_Bard:
-    id:            10506
-    species:       yellow_sahagin
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 6
-    skill_list_id: 213
+    id:         10506
+    species:    yellow_sahagin
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: beastmen_brd
+    skill_list: sahagin
     attributes:
       combat:
         skill: axe
@@ -761,11 +760,11 @@ templates:
           item:   ancient_beastcoin
 
   Telchines_Dragoon:
-    id:            10507
-    species:       blue_sahagin
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 213
+    id:         10507
+    species:    blue_sahagin
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: sahagin
     attributes:
       combat:
         skill: polearm
@@ -790,11 +789,11 @@ templates:
           item:   ancient_beastcoin
 
   Telchines_Monk:
-    id:            10508
-    species:       blue_sahagin
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 213
+    id:         10508
+    species:    blue_sahagin
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: sahagin
     attributes:
       combat:
         skill: hand_to_hand
@@ -820,12 +819,12 @@ templates:
           item:   ancient_beastcoin
 
   Telchines_White_Mage:
-    id:            10510
-    species:       yellow_sahagin
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 20
-    skill_list_id: 213
+    id:         10510
+    species:    yellow_sahagin
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: beastmen_whm
+    skill_list: sahagin
     attributes:
       combat:
         skill: sword
@@ -851,11 +850,11 @@ templates:
           item:   ancient_beastcoin
 
   Telchiness_Wyvern:
-    id:            10509
-    species:       blue_wyvern
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 714
+    id:         10509
+    species:    blue_wyvern
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -876,11 +875,11 @@ templates:
         hp: 1500
 
   Thrym:
-    id:            10504
-    species:       gigas
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 126
+    id:         10504
+    species:    gigas
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: great_axe
@@ -908,10 +907,10 @@ templates:
           item:   ancient_beastcoin
 
   Tonberrys_Avatar:
-    id:            10525
-    species:       carbuncle
-    type:          [called, battlefield]
-    skill_list_id: 34
+    id:         10525
+    species:    carbuncle
+    type:       [called, battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -932,12 +931,11 @@ templates:
         mp: 4000
 
   Tonberrys_Elemental:
-    id:            10524
-    species:       fire_elemental
-    type:          [called, battlefield]
-    roam:          [scripted]
-    spell_list_id: 21
-    skill_list_id: 102
+    id:         10524
+    species:    fire_elemental
+    type:       [called, battlefield]
+    roam:       [scripted]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -958,13 +956,12 @@ templates:
   # -- Temenos Eastern Tower --
 
   Air_Elemental_E:
-    id:            10534
-    display_name:  Air_Elemental
-    species:       air_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 99
+    id:           10534
+    display_name: Air_Elemental
+    species:      air_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   default_no_buff
     attributes:
       combat:
         skill: staff
@@ -1023,13 +1020,12 @@ templates:
         hp: 1
 
   Dark_Elemental_E:
-    id:            10542
-    display_name:  Dark_Elemental
-    species:       dark_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 100
+    id:           10542
+    display_name: Dark_Elemental
+    species:      dark_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   default_no_buff
     attributes:
       combat:
         skill: club
@@ -1060,13 +1056,12 @@ templates:
           item:   ancient_beastcoin
 
   Earth_Elemental_E:
-    id:            10536
-    display_name:  Earth_Elemental
-    species:       earth_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 101
+    id:           10536
+    display_name: Earth_Elemental
+    species:      earth_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   default_no_buff
     attributes:
       combat:
         skill: staff
@@ -1097,13 +1092,12 @@ templates:
           item:   ancient_beastcoin
 
   Fire_Elemental_E:
-    id:            10530
-    display_name:  Fire_Elemental
-    species:       fire_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 102
+    id:           10530
+    display_name: Fire_Elemental
+    species:      fire_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   default_no_buff
     attributes:
       combat:
         skill: staff
@@ -1134,13 +1128,12 @@ templates:
           item:   ancient_beastcoin
 
   Ice_Elemental_E:
-    id:            10532
-    display_name:  Ice_Elemental
-    species:       ice_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 103
+    id:           10532
+    display_name: Ice_Elemental
+    species:      ice_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   default_no_buff
     attributes:
       combat:
         skill: staff
@@ -1171,12 +1164,16 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Fenrir_E:
-    id:            10543
-    display_name:  Mystic_Avatar
-    species:       fenrir
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 325
+    id:           10543
+    display_name: Mystic_Avatar
+    species:      fenrir
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skills:
+      - lunar_cry
+      - lunar_roar
+      - eclipse_bite
+      - howling_moon_1
     attributes:
       combat:
         skill: great_axe
@@ -1205,12 +1202,20 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Garuda_E:
-    id:            10535
-    display_name:  Mystic_Avatar
-    species:       garuda
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 37
+    id:           10535
+    display_name: Mystic_Avatar
+    species:      garuda
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skills:
+      - claw
+      - aero_ii
+      - whispering_wind
+      - hastega
+      - aerial_armor
+      - aero_iv
+      - predator_claws
+      - wind_blade
     attributes:
       combat:
         skill: great_axe
@@ -1239,12 +1244,12 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Ifrit_E:
-    id:            10531
-    display_name:  Mystic_Avatar
-    species:       ifrit
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 38
+    id:           10531
+    display_name: Mystic_Avatar
+    species:      ifrit
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skill_list:   avatar_ifrit_misc
     attributes:
       combat:
         skill: axe
@@ -1273,12 +1278,20 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_LeviathanE:
-    id:            10541
-    display_name:  Mystic_Avatar
-    species:       leviathan
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 40
+    id:           10541
+    display_name: Mystic_Avatar
+    species:      leviathan
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skills:
+      - barracuda_dive
+      - water_ii
+      - tail_whip
+      - spring_water
+      - slowga
+      - water_iv
+      - spinning_dive
+      - grand_fall
     attributes:
       combat:
         skill: polearm
@@ -1307,12 +1320,20 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Ramuh_E:
-    id:            10539
-    display_name:  Mystic_Avatar
-    species:       ramuh
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 43
+    id:           10539
+    display_name: Mystic_Avatar
+    species:      ramuh
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skills:
+      - shock_strike
+      - thunder_ii
+      - rolling_thunder
+      - thunderspark
+      - lightning_armor
+      - thunder_iv
+      - chaotic_strike
+      - thunderstorm
     attributes:
       combat:
         skill: staff
@@ -1341,12 +1362,12 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Shiva_E:
-    id:            10533
-    display_name:  Mystic_Avatar
-    species:       shiva
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 44
+    id:           10533
+    display_name: Mystic_Avatar
+    species:      shiva
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skill_list:   avatar_shiva_misc
     attributes:
       combat:
         skill: great_axe
@@ -1375,12 +1396,20 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Titan_E:
-    id:            10537
-    display_name:  Mystic_Avatar
-    species:       titan
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 45
+    id:           10537
+    display_name: Mystic_Avatar
+    species:      titan
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skills:
+      - rock_throw
+      - stone_ii
+      - rock_buster
+      - megalith_throw
+      - earthen_ward
+      - stone_iv
+      - mountain_buster
+      - geocrush
     attributes:
       combat:
         skill: great_axe
@@ -1409,13 +1438,12 @@ templates:
           item:   ancient_beastcoin
 
   Thunder_Elemental_E:
-    id:            10538
-    display_name:  Thunder_Elemental
-    species:       thunder_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 105
+    id:           10538
+    display_name: Thunder_Elemental
+    species:      thunder_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   default_no_buff
     attributes:
       combat:
         skill: staff
@@ -1446,13 +1474,12 @@ templates:
           item:   ancient_beastcoin
 
   Water_Elemental_E:
-    id:            10540
-    display_name:  Water_Elemental
-    species:       water_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 106
+    id:           10540
+    display_name: Water_Elemental
+    species:      water_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   default_no_buff
     attributes:
       combat:
         skill: staff
@@ -1513,11 +1540,11 @@ templates:
         hp: 1
 
   Enhanced_Beetle:
-    id:            10546
-    species:       beetle
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 49
+    id:         10546
+    species:    beetle
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    skill_list: beetle
     attributes:
       combat:
         skill: scythe
@@ -1543,11 +1570,11 @@ templates:
           item:   ancient_beastcoin
 
   Enhanced_Lizard:
-    id:            10547
-    species:       hill_lizard
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 174
+    id:         10547
+    species:    hill_lizard
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -1573,11 +1600,11 @@ templates:
           item:   ancient_beastcoin
 
   Enhanced_Mandragora:
-    id:            10545
-    species:       mandragora
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 178
+    id:         10545
+    species:    mandragora
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -1605,11 +1632,11 @@ templates:
           item:   ancient_beastcoin
 
   Enhanced_Pugil:
-    id:            10549
-    species:       pugil
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 197
+    id:         10549
+    species:    pugil
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -1635,11 +1662,11 @@ templates:
           item:   ancient_beastcoin
 
   Enhanced_Slime:
-    id:            10548
-    species:       slime
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 229
+    id:         10548
+    species:    slime
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -1665,11 +1692,11 @@ templates:
           item:   ancient_beastcoin
 
   Enhanced_Tiger:
-    id:            10544
-    species:       tiger
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 242
+    id:         10544
+    species:    tiger
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -1695,11 +1722,11 @@ templates:
           item:   ancient_beastcoin
 
   Enhanced_Vulture:
-    id:            10550
-    species:       bird
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 2089
+    id:         10550
+    species:    bird
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    skill_list: bird_expansion
     attributes:
       combat:
         skill: axe
@@ -1727,12 +1754,12 @@ templates:
   # -- Temenos Central 1st Floor --
 
   Airi:
-    id:            10551
-    species:       ghost
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    spell_list_id: 28
-    skill_list_id: 121
+    id:         10551
+    species:    ghost
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    spell_list: undead
+    skill_list: ghost
     attributes:
       combat:
         skill: staff
@@ -1770,12 +1797,12 @@ templates:
           item:   ancient_beastcoin
 
   Enhanced_Ahriman:
-    id:            10553
-    species:       ahriman
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    spell_list_id: 11
-    skill_list_id: 4
+    id:         10553
+    species:    ahriman
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: staff
@@ -1811,11 +1838,11 @@ templates:
           item:   ancient_beastcoin
 
   Enhanced_Dragon:
-    id:            10554
-    species:       dragon
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 87
+    id:         10554
+    species:    dragon
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    skill_list: dragon
     attributes:
       combat:
         skill: staff
@@ -1849,12 +1876,12 @@ templates:
           item:   ancient_beastcoin
 
   Iruci:
-    id:            10552
-    species:       skeleton
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    spell_list_id: 28
-    skill_list_id: 227
+    id:         10552
+    species:    skeleton
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    spell_list: undead
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_katana
@@ -1892,12 +1919,12 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Cleaner:
-    id:            10556
-    species:       magic_pot
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 36
-    skill_list_id: 175
+    id:         10556
+    species:    magic_pot
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -1935,12 +1962,12 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Weapon:
-    id:            10555
-    species:       evil_weapon
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    spell_list_id: 42
-    skill_list_id: 110
+    id:         10555
+    species:    evil_weapon
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    spell_list: evilweapon
+    skill_list: evil_weapon
     attributes:
       combat:
         skill: sword
@@ -1978,12 +2005,11 @@ templates:
   # -- Temenos Central 2nd Floor --
 
   Air_Elemental:
-    id:            10534
-    species:       air_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 99
+    id:         10534
+    species:    air_elemental
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_no_buff
     attributes:
       combat:
         skill: staff
@@ -2018,12 +2044,11 @@ templates:
           item:   ancient_beastcoin
 
   Earth_Elemental:
-    id:            10536
-    species:       earth_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 101
+    id:         10536
+    species:    earth_elemental
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_no_buff
     attributes:
       combat:
         skill: staff
@@ -2058,12 +2083,11 @@ templates:
           item:   ancient_beastcoin
 
   Fire_Elemental:
-    id:            10530
-    species:       fire_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 102
+    id:         10530
+    species:    fire_elemental
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_no_buff
     attributes:
       combat:
         skill: staff
@@ -2098,12 +2122,11 @@ templates:
           item:   ancient_beastcoin
 
   Ice_Elemental:
-    id:            10532
-    species:       ice_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 103
+    id:         10532
+    species:    ice_elemental
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_no_buff
     attributes:
       combat:
         skill: staff
@@ -2138,12 +2161,11 @@ templates:
           item:   ancient_beastcoin
 
   Light_Elemental:
-    id:            10557
-    species:       light_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 19
-    skill_list_id: 104
+    id:         10557
+    species:    light_elemental
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: elemental_light
     attributes:
       combat:
         skill: club
@@ -2186,12 +2208,12 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Carbuncle:
-    id:            10593
-    display_name:  Mystic_Avatar
-    species:       carbuncle
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 34
+    id:           10593
+    display_name: Mystic_Avatar
+    species:      carbuncle
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skill_list:   avatar_carbuncle
     attributes:
       combat:
         skill: axe
@@ -2233,12 +2255,20 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Garuda:
-    id:            10535
-    display_name:  Mystic_Avatar
-    species:       garuda
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 37
+    id:           10535
+    display_name: Mystic_Avatar
+    species:      garuda
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skills:
+      - claw
+      - aero_ii
+      - whispering_wind
+      - hastega
+      - aerial_armor
+      - aero_iv
+      - predator_claws
+      - wind_blade
     attributes:
       combat:
         skill: great_axe
@@ -2271,12 +2301,12 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Ifrit:
-    id:            10531
-    display_name:  Mystic_Avatar
-    species:       ifrit
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 38
+    id:           10531
+    display_name: Mystic_Avatar
+    species:      ifrit
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skill_list:   avatar_ifrit_misc
     attributes:
       combat:
         skill: axe
@@ -2309,12 +2339,20 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Leviathan:
-    id:            10541
-    display_name:  Mystic_Avatar
-    species:       leviathan
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 40
+    id:           10541
+    display_name: Mystic_Avatar
+    species:      leviathan
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skills:
+      - barracuda_dive
+      - water_ii
+      - tail_whip
+      - spring_water
+      - slowga
+      - water_iv
+      - spinning_dive
+      - grand_fall
     attributes:
       combat:
         skill: polearm
@@ -2347,12 +2385,20 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Ramuh:
-    id:            10539
-    display_name:  Mystic_Avatar
-    species:       ramuh
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 43
+    id:           10539
+    display_name: Mystic_Avatar
+    species:      ramuh
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skills:
+      - shock_strike
+      - thunder_ii
+      - rolling_thunder
+      - thunderspark
+      - lightning_armor
+      - thunder_iv
+      - chaotic_strike
+      - thunderstorm
     attributes:
       combat:
         skill: staff
@@ -2385,12 +2431,12 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Shiva:
-    id:            10533
-    display_name:  Mystic_Avatar
-    species:       shiva
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 44
+    id:           10533
+    display_name: Mystic_Avatar
+    species:      shiva
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skill_list:   avatar_shiva_misc
     attributes:
       combat:
         skill: great_axe
@@ -2423,12 +2469,20 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Titan:
-    id:            10537
-    display_name:  Mystic_Avatar
-    species:       titan
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 45
+    id:           10537
+    display_name: Mystic_Avatar
+    species:      titan
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skills:
+      - rock_throw
+      - stone_ii
+      - rock_buster
+      - megalith_throw
+      - earthen_ward
+      - stone_iv
+      - mountain_buster
+      - geocrush
     attributes:
       combat:
         skill: great_axe
@@ -2461,12 +2515,11 @@ templates:
           item:   ancient_beastcoin
 
   Thunder_Elemental:
-    id:            10538
-    species:       thunder_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 105
+    id:         10538
+    species:    thunder_elemental
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_no_buff
     attributes:
       combat:
         skill: staff
@@ -2501,12 +2554,11 @@ templates:
           item:   ancient_beastcoin
 
   Water_Elemental:
-    id:            10540
-    species:       water_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 106
+    id:         10540
+    species:    water_elemental
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_no_buff
     attributes:
       combat:
         skill: staff
@@ -2543,12 +2595,16 @@ templates:
   # -- Temenos Central 3rd Floor --
 
   Abyssdweller_Jhabdebb:
-    id:            10578
-    species:       orc
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 334
+    id:         10578
+    species:    orc
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    spell_list: default_buff
+    skills:
+      - somersault_1
+      - cursed_sphere_1
+      - venom_1
+      - debilitating_drone
     attributes:
       combat:
         skill: sword
@@ -2590,11 +2646,11 @@ templates:
           item:   ancient_beastcoin
 
   Fossil_Quadav:
-    id:            10575
-    species:       quadav
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 202
+    id:         10575
+    species:    quadav
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -2614,11 +2670,15 @@ templates:
         type: [scripted]
 
   Grognard_Footsoldier:
-    id:            10559
-    species:       orc
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 334
+    id:      10559
+    species: orc
+    type:    [battlefield]
+    roam:    [scripted]
+    skills:
+      - somersault_1
+      - cursed_sphere_1
+      - venom_1
+      - debilitating_drone
     attributes:
       combat:
         skill: dagger
@@ -2646,11 +2706,15 @@ templates:
           item:   ancient_beastcoin
 
   Grognard_Grappler:
-    id:            10568
-    species:       orc
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 334
+    id:      10568
+    species: orc
+    type:    [battlefield]
+    roam:    [scripted]
+    skills:
+      - somersault_1
+      - cursed_sphere_1
+      - venom_1
+      - debilitating_drone
     attributes:
       combat:
         skill: hand_to_hand
@@ -2678,11 +2742,15 @@ templates:
           item:   ancient_beastcoin
 
   Grognard_Impaler:
-    id:            10569
-    species:       orc
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 334
+    id:      10569
+    species: orc
+    type:    [battlefield]
+    roam:    [scripted]
+    skills:
+      - somersault_1
+      - cursed_sphere_1
+      - venom_1
+      - debilitating_drone
     attributes:
       combat:
         skill: polearm
@@ -2710,12 +2778,16 @@ templates:
           item:   ancient_beastcoin
 
   Grognard_Mesmerizer:
-    id:            10560
-    species:       orc
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 334
+    id:         10560
+    species:    orc
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_buff
+    skills:
+      - somersault_1
+      - cursed_sphere_1
+      - venom_1
+      - debilitating_drone
     attributes:
       combat:
         skill: axe
@@ -2743,12 +2815,16 @@ templates:
           item:   ancient_beastcoin
 
   Grognard_Neckchopper:
-    id:            10571
-    species:       orc
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 334
+    id:         10571
+    species:    orc
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_no_buff
+    skills:
+      - somersault_1
+      - cursed_sphere_1
+      - venom_1
+      - debilitating_drone
     attributes:
       combat:
         skill: axe
@@ -2776,11 +2852,15 @@ templates:
           item:   ancient_beastcoin
 
   Grognard_Predator:
-    id:            10561
-    species:       orc
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 334
+    id:      10561
+    species: orc
+    type:    [battlefield]
+    roam:    [scripted]
+    skills:
+      - somersault_1
+      - cursed_sphere_1
+      - venom_1
+      - debilitating_drone
     attributes:
       combat:
         skill: axe
@@ -2808,12 +2888,12 @@ templates:
           item:   ancient_beastcoin
 
   Lightsteel_Quadav:
-    id:            10572
-    species:       quadav
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 202
+    id:         10572
+    species:    quadav
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_buff
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -2841,10 +2921,10 @@ templates:
           item:   ancient_beastcoin
 
   Orcs_Wyvern:
-    id:            10570
-    species:       blue_wyvern
-    type:          [battlefield]
-    skill_list_id: 714
+    id:         10570
+    species:    blue_wyvern
+    type:       [battlefield]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -2860,12 +2940,12 @@ templates:
         type: [scripted]
 
   Orichalcum_Quadav:
-    id:            10579
-    species:       quadav
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 202
+    id:         10579
+    species:    quadav
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_buff
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -2906,11 +2986,11 @@ templates:
           item:   ancient_beastcoin
 
   Pee_Qoho_the_Python:
-    id:            10580
-    species:       yagudo
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 360
+    id:         10580
+    species:    yagudo
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: great_axe
@@ -2952,12 +3032,12 @@ templates:
           item:   ancient_beastcoin
 
   Star_Ruby_Quadav:
-    id:            10576
-    species:       quadav
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 202
+    id:         10576
+    species:    quadav
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_buff
+    skill_list: quadav_3
     attributes:
       combat:
         skill: great_sword
@@ -2985,12 +3065,12 @@ templates:
           item:   ancient_beastcoin
 
   Star_Sapphire_Quadav:
-    id:            10573
-    species:       quadav
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 202
+    id:         10573
+    species:    quadav
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_buff
+    skill_list: quadav_3
     attributes:
       combat:
         skill: axe
@@ -3018,11 +3098,11 @@ templates:
           item:   ancient_beastcoin
 
   Whitegold_Quadav:
-    id:            10577
-    species:       quadav
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 202
+    id:         10577
+    species:    quadav
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -3050,12 +3130,12 @@ templates:
           item:   ancient_beastcoin
 
   Wootz_Quadav:
-    id:            10574
-    species:       quadav
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 202
+    id:         10574
+    species:    quadav
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_no_buff
+    skill_list: quadav_3
     attributes:
       combat:
         skill: dagger
@@ -3083,12 +3163,12 @@ templates:
           item:   ancient_beastcoin
 
   Yagudo_Archpriest:
-    id:            10562
-    species:       yagudo
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 270
+    id:         10562
+    species:    yagudo
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_buff
+    skill_list: yagudo
     attributes:
       combat:
         skill: sword
@@ -3116,11 +3196,11 @@ templates:
           item:   ancient_beastcoin
 
   Yagudo_Disciplinant:
-    id:            10563
-    species:       yagudo
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 270
+    id:         10563
+    species:    yagudo
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -3148,13 +3228,13 @@ templates:
           item:   ancient_beastcoin
 
   Yagudo_Eradicator:
-    id:            10564
-    display_name:  Yagudo_Eradicator_T
-    species:       yagudo
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 270
+    id:           10564
+    display_name: Yagudo_Eradicator_T
+    species:      yagudo
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   default_buff
+    skill_list:   yagudo
     attributes:
       combat:
         skill: dagger
@@ -3182,12 +3262,12 @@ templates:
           item:   ancient_beastcoin
 
   Yagudo_Kapellmeister:
-    id:            10565
-    species:       yagudo
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 270
+    id:         10565
+    species:    yagudo
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_buff
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -3215,12 +3295,12 @@ templates:
           item:   ancient_beastcoin
 
   Yagudo_Knight_Templar:
-    id:            10566
-    display_name:  Yagudo_Knight_Templar_L
-    species:       yagudo
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 270
+    id:           10566
+    display_name: Yagudo_Knight_Templar_L
+    species:      yagudo
+    type:         [battlefield]
+    roam:         [scripted]
+    skill_list:   yagudo
     attributes:
       combat:
         skill: great_katana
@@ -3248,12 +3328,12 @@ templates:
           item:   ancient_beastcoin
 
   Yagudo_Prelatess:
-    id:            10567
-    species:       yagudo
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 270
+    id:         10567
+    species:    yagudo
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_buff
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -3282,10 +3362,10 @@ templates:
           item:   ancient_beastcoin
 
   Yagudos_Avatar:
-    id:            10582
-    species:       carbuncle
-    type:          [battlefield]
-    skill_list_id: 34
+    id:         10582
+    species:    carbuncle
+    type:       [battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -3301,13 +3381,12 @@ templates:
         type: [scripted]
 
   Yagudos_Elemental_Legacy:
-    id:            10581
-    display_name:  Yagudos_Elemental
-    species:       air_elemental
-    type:          [called, battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 99
+    id:           10581
+    display_name: Yagudos_Elemental
+    species:      air_elemental
+    type:         [called, battlefield]
+    roam:         [scripted]
+    spell_list:   default_no_buff
     attributes:
       combat:
         skill: staff
@@ -3357,11 +3436,11 @@ templates:
         hp: 1
 
   Enhanced_Akbaba:
-    id:            10583
-    species:       bird
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 2089
+    id:         10583
+    species:    bird
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    skill_list: bird_expansion
     attributes:
       combat:
         skill: axe
@@ -3393,11 +3472,11 @@ templates:
           item:   ancient_beastcoin
 
   Enhanced_Jelly:
-    id:            10584
-    species:       slime
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 229
+    id:         10584
+    species:    slime
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: slime_2
     attributes:
       combat:
         skill: scythe
@@ -3429,11 +3508,11 @@ templates:
           item:   ancient_beastcoin
 
   Enhanced_Kettenkaefer:
-    id:            10585
-    species:       beetle
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 49
+    id:         10585
+    species:    beetle
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    skill_list: beetle
     attributes:
       combat:
         skill: scythe
@@ -3465,11 +3544,11 @@ templates:
           item:   ancient_beastcoin
 
   Enhanced_Koenigstiger:
-    id:            10586
-    species:       tiger
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 242
+    id:         10586
+    species:    tiger
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: tiger
     attributes:
       combat:
         skill: scythe
@@ -3501,11 +3580,11 @@ templates:
           item:   ancient_beastcoin
 
   Enhanced_Makara:
-    id:            10587
-    species:       pugil
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 197
+    id:         10587
+    species:    pugil
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: pugil
     attributes:
       combat:
         skill: scythe
@@ -3537,11 +3616,11 @@ templates:
           item:   ancient_beastcoin
 
   Enhanced_Pygmaioi:
-    id:            10588
-    species:       mandragora
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 178
+    id:         10588
+    species:    mandragora
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -3575,11 +3654,11 @@ templates:
           item:   ancient_beastcoin
 
   Enhanced_Salamander:
-    id:            10589
-    species:       hill_lizard
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 174
+    id:         10589
+    species:    hill_lizard
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -3611,12 +3690,12 @@ templates:
           item:   ancient_beastcoin
 
   JiGho_Ageless:
-    id:            10591
-    species:       quadav
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 202
+    id:         10591
+    species:    quadav
+    type:       [battlefield]
+    roam:       [scripted]
+    spell_list: default_buff
+    skill_list: quadav_3
     attributes:
       combat:
         skill: sword
@@ -3651,11 +3730,15 @@ templates:
           item:   ancient_beastcoin
 
   Kingslayer_Doggvdegg:
-    id:            10590
-    species:       orc
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 334
+    id:      10590
+    species: orc
+    type:    [notorious, battlefield]
+    roam:    [scripted]
+    skills:
+      - somersault_1
+      - cursed_sphere_1
+      - venom_1
+      - debilitating_drone
     attributes:
       combat:
         skill: great_sword
@@ -3689,11 +3772,11 @@ templates:
           item:   ancient_beastcoin
 
   Koo_Buzu_the_Theomanic:
-    id:            10592
-    species:       yagudo
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 360
+    id:         10592
+    species:    yagudo
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: great_axe
@@ -3727,12 +3810,20 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Garuda_Fourth:
-    id:            10535
-    display_name:  Mystic_Avatar
-    species:       garuda
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 37
+    id:           10535
+    display_name: Mystic_Avatar
+    species:      garuda
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skills:
+      - claw
+      - aero_ii
+      - whispering_wind
+      - hastega
+      - aerial_armor
+      - aero_iv
+      - predator_claws
+      - wind_blade
     attributes:
       combat:
         skill: great_axe
@@ -3774,12 +3865,12 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Ifrit_Fourth:
-    id:            10531
-    display_name:  Mystic_Avatar
-    species:       ifrit
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 38
+    id:           10531
+    display_name: Mystic_Avatar
+    species:      ifrit
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skill_list:   avatar_ifrit_misc
     attributes:
       combat:
         skill: axe
@@ -3821,12 +3912,20 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Leviathan_Fourth:
-    id:            10541
-    display_name:  Mystic_Avatar
-    species:       leviathan
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 40
+    id:           10541
+    display_name: Mystic_Avatar
+    species:      leviathan
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skills:
+      - barracuda_dive
+      - water_ii
+      - tail_whip
+      - spring_water
+      - slowga
+      - water_iv
+      - spinning_dive
+      - grand_fall
     attributes:
       combat:
         skill: polearm
@@ -3868,12 +3967,20 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Ramuh_Fourth:
-    id:            10539
-    display_name:  Mystic_Avatar
-    species:       ramuh
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 43
+    id:           10539
+    display_name: Mystic_Avatar
+    species:      ramuh
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skills:
+      - shock_strike
+      - thunder_ii
+      - rolling_thunder
+      - thunderspark
+      - lightning_armor
+      - thunder_iv
+      - chaotic_strike
+      - thunderstorm
     attributes:
       combat:
         skill: staff
@@ -3915,12 +4022,12 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Shiva_Fourth:
-    id:            10533
-    display_name:  Mystic_Avatar
-    species:       shiva
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 44
+    id:           10533
+    display_name: Mystic_Avatar
+    species:      shiva
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skill_list:   avatar_shiva_misc
     attributes:
       combat:
         skill: great_axe
@@ -3962,12 +4069,20 @@ templates:
           item:   ancient_beastcoin
 
   Mystic_Avatar_Titan_Fourth:
-    id:            10537
-    display_name:  Mystic_Avatar
-    species:       titan
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    skill_list_id: 45
+    id:           10537
+    display_name: Mystic_Avatar
+    species:      titan
+    type:         [notorious, battlefield]
+    roam:         [scripted]
+    skills:
+      - rock_throw
+      - stone_ii
+      - rock_buster
+      - megalith_throw
+      - earthen_ward
+      - stone_iv
+      - mountain_buster
+      - geocrush
     attributes:
       combat:
         skill: great_axe
@@ -4009,12 +4124,16 @@ templates:
           item:   ancient_beastcoin
 
   Proto-Ultima:
-    id:            10594
-    species:       ultima
-    type:          [notorious, battlefield]
-    roam:          [scripted]
-    spell_list_id: 103
-    skill_list_id: 729
+    id:      10594
+    species: ultima
+    type:    [notorious, battlefield]
+    roam:    [scripted]
+    spells:
+      holy_ii: {min_level: 75}
+    skills:
+      - wire_cutter
+      - antimatter
+      - chemical_bomb
     attributes:
       combat:
         skill: great_axe
@@ -4043,10 +4162,10 @@ templates:
   # -- Temenos Central Basement --
 
   Aerns_Avatar:
-    id:            10612
-    species:       carbuncle
-    type:          [battlefield]
-    skill_list_id: 34
+    id:         10612
+    species:    carbuncle
+    type:       [battlefield]
+    skill_list: avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -4064,12 +4183,11 @@ templates:
         type: [scripted]
 
   Aerns_Elemental:
-    id:            10611
-    species:       dark_elemental
-    type:          [called, battlefield]
-    roam:          [scripted]
-    spell_list_id: 5
-    skill_list_id: 100
+    id:         10611
+    species:    dark_elemental
+    type:       [called, battlefield]
+    roam:       [scripted]
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: scythe
@@ -4086,11 +4204,11 @@ templates:
         type: [scripted]
 
   Aerns_Euvhi:
-    id:            10607
-    species:       euvhi
-    type:          [called, battlefield]
-    roam:          [scripted]
-    skill_list_id: 109
+    id:         10607
+    species:    euvhi
+    type:       [called, battlefield]
+    roam:       [scripted]
+    skill_list: euvhi
     attributes:
       combat:
         skill: club
@@ -4109,11 +4227,11 @@ templates:
         hp: 3500
 
   Aerns_Wynav:
-    id:            10598
-    species:       blue_wyvern
-    type:          [called, battlefield]
-    roam:          [scripted]
-    skill_list_id: 714
+    id:         10598
+    species:    blue_wyvern
+    type:       [called, battlefield]
+    roam:       [scripted]
+    skill_list: mob_wyvern
     attributes:
       combat:
         skill: scythe
@@ -4134,13 +4252,13 @@ templates:
         hp: 2700
 
   Temenos_Aern_BLM:
-    id:            10600
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 442
+    id:           10600
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   default_buff
+    skill_list:   aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -4168,13 +4286,13 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Aern_BRD:
-    id:            10601
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 442
+    id:           10601
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   default_buff
+    skill_list:   aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -4202,12 +4320,12 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Aern_BST:
-    id:            10606
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 443
+    id:           10606
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [scripted]
+    skill_list:   aern_axe
     attributes:
       combat:
         skill: axe
@@ -4235,12 +4353,12 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Aern_DRG:
-    id:            10597
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 440
+    id:           10597
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [scripted]
+    skill_list:   aern_polearm
     attributes:
       combat:
         skill: polearm
@@ -4268,13 +4386,13 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Aern_DRK:
-    id:            10613
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 2
-    skill_list_id: 441
+    id:           10613
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   default_no_buff
+    skill_list:   aern_sword
     attributes:
       combat:
         skill: sword
@@ -4303,12 +4421,12 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Aern_MNK:
-    id:            10602
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 3
+    id:           10602
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [scripted]
+    skill_list:   aern
     attributes:
       combat:
         skill: hand_to_hand
@@ -4336,13 +4454,13 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Aern_NIN:
-    id:            10596
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 3
+    id:           10596
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   default_buff
+    skill_list:   aern
     attributes:
       combat:
         skill: hand_to_hand
@@ -4370,13 +4488,13 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Aern_PLD:
-    id:            10595
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [none0, scripted]
-    spell_list_id: 1
-    skill_list_id: 3
+    id:           10595
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [none0, scripted]
+    spell_list:   default_buff
+    skill_list:   aern
     attributes:
       combat:
         skill: great_sword
@@ -4404,13 +4522,13 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Aern_RDM:
-    id:            10609
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 441
+    id:           10609
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   default_buff
+    skill_list:   aern_sword
     attributes:
       combat:
         skill: sword
@@ -4439,12 +4557,12 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Aern_RNG:
-    id:            10605
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 443
+    id:           10605
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [scripted]
+    skill_list:   aern_axe
     attributes:
       combat:
         skill: axe
@@ -4472,12 +4590,12 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Aern_SAM:
-    id:            10603
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 440
+    id:           10603
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [scripted]
+    skill_list:   aern_polearm
     attributes:
       combat:
         skill: polearm
@@ -4505,12 +4623,12 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Aern_SMN:
-    id:            10610
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 439
+    id:           10610
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [scripted]
+    skill_list:   aern_staff
     attributes:
       combat:
         skill: staff
@@ -4539,12 +4657,12 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Aern_THF:
-    id:            10604
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 442
+    id:           10604
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [scripted]
+    skill_list:   aern_dagger
     attributes:
       combat:
         skill: dagger
@@ -4571,12 +4689,12 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Aern_WAR:
-    id:            10599
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [scripted]
-    skill_list_id: 443
+    id:           10599
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [scripted]
+    skill_list:   aern_axe
     attributes:
       combat:
         skill: axe
@@ -4604,13 +4722,13 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Aern_WHM:
-    id:            10608
-    display_name:  Temenos_Aern
-    species:       aern
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 1
-    skill_list_id: 439
+    id:           10608
+    display_name: Temenos_Aern
+    species:      aern
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   default_buff
+    skill_list:   aern_staff
     attributes:
       combat:
         skill: staff
@@ -4639,11 +4757,15 @@ templates:
           item:   ancient_beastcoin
 
   Temenos_Ghrah_Legacy:
-    id:            10614
-    display_name:  Temenos_Ghrah
-    species:       bird_ghrah
-    type:          [battlefield]
-    skill_list_id: 123
+    id:           10614
+    display_name: Temenos_Ghrah
+    species:      bird_ghrah
+    type:         [battlefield]
+    skills:
+      - actinic_burst
+      - hexidiscs
+      - damnation_dive_ghrah
+      - sickle_slash
     attributes:
       combat:
         skill: scythe

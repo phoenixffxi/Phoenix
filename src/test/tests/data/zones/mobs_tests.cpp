@@ -21,6 +21,10 @@
 
 // Invariants LoadMOBList relies on, checked against West Ronfaure.
 
+#include "data/enums/mob_skill.h"
+#include "data/enums/mob_skill_list.h"
+#include "data/enums/mob_spell_list.h"
+#include "data/enums/spell.h"
 #include "map/data/datasets/zones/mobs/dataset.h"
 #include "map/data/loader.h"
 
@@ -31,6 +35,7 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace
@@ -223,8 +228,53 @@ spawns:
     const auto  records = MobsDataset::decode(named);
     const auto& hare    = records.Templates.at("Forest_Hare");
 
-    REQUIRE(hare.Spells == std::vector<std::string>{ "stone", "stone_ii", "dia" });
-    REQUIRE(hare.SpellList == 0);
+    REQUIRE(hare.Spells == std::vector<xi::data::MobSpellData>{
+                               { .Spell = xi::Spell::Dia, .MinLevel = 0, .MaxLevel = 255 },
+                               { .Spell = xi::Spell::Stone, .MinLevel = 0, .MaxLevel = 255 },
+                               { .Spell = xi::Spell::StoneIi, .MinLevel = 0, .MaxLevel = 255 },
+                           });
+    REQUIRE(hare.SpellList == xi::MobSpellList::None);
+}
+
+TEST_CASE("mobs: a template's own spells can have level ranges", "[data][mob]")
+{
+    constexpr auto ranged = R"(
+templates:
+  Forest_Hare:
+    id:      1
+    species: rabbit
+    spells:
+      cure:  {min_level: 3, max_level: 13}
+      dia:   {max_level: 30}
+      stone: {}
+spawns:
+  17186822: { template: Forest_Hare }
+)";
+
+    const auto records = MobsDataset::decode(ranged);
+
+    REQUIRE(records.Templates.at("Forest_Hare").Spells == std::vector<xi::data::MobSpellData>{
+                                                              { .Spell = xi::Spell::Dia, .MinLevel = 0, .MaxLevel = 30 },
+                                                              { .Spell = xi::Spell::Stone, .MinLevel = 0, .MaxLevel = 255 },
+                                                              { .Spell = xi::Spell::Cure, .MinLevel = 3, .MaxLevel = 13 },
+                                                          });
+}
+
+TEST_CASE("mobs: a template names a spell list", "[data][mob]")
+{
+    constexpr auto listed = R"(
+templates:
+  Forest_Hare:
+    id:         1
+    species:    rabbit
+    spell_list: beastmen_rdm
+spawns:
+  17186822: { template: Forest_Hare }
+)";
+
+    const auto records = MobsDataset::decode(listed);
+
+    REQUIRE(records.Templates.at("Forest_Hare").SpellList == xi::MobSpellList::BeastmenRdm);
 }
 
 TEST_CASE("mobs: a template names spells or a spell list, never both", "[data][mob]")
@@ -232,10 +282,10 @@ TEST_CASE("mobs: a template names spells or a spell list, never both", "[data][m
     constexpr auto both = R"(
 templates:
   Forest_Hare:
-    id:            1
-    species:       rabbit
-    spells:        [stone]
-    spell_list_id: 21
+    id:         1
+    species:    rabbit
+    spells:     [stone]
+    spell_list: beastmen_rdm
 spawns:
   17186822: { template: Forest_Hare }
 )";
@@ -256,6 +306,93 @@ spawns:
 )";
 
     REQUIRE_THROWS_AS(MobsDataset::decode(empty), std::runtime_error);
+}
+
+TEST_CASE("mobs: a template names its own skills in order", "[data][mob]")
+{
+    constexpr auto named = R"(
+templates:
+  Forest_Hare:
+    id:      1
+    species: rabbit
+    skills:  [whirl_claws_1, foot_kick_1, dust_cloud_1]
+spawns:
+  17186822: { template: Forest_Hare }
+)";
+
+    const auto  records = MobsDataset::decode(named);
+    const auto& hare    = records.Templates.at("Forest_Hare");
+
+    REQUIRE(hare.Skills == std::vector{ xi::MobSkill::WhirlClaws1, xi::MobSkill::FootKick1, xi::MobSkill::DustCloud1 });
+    REQUIRE(hare.SkillList == 0);
+}
+
+TEST_CASE("mobs: a template names skills or a skill list, never both", "[data][mob]")
+{
+    constexpr auto both = R"(
+templates:
+  Forest_Hare:
+    id:         1
+    species:    rabbit
+    skills:     [foot_kick_1]
+    skill_list: rabbit
+spawns:
+  17186822: { template: Forest_Hare }
+)";
+
+    REQUIRE_THROWS_AS(MobsDataset::decode(both), std::runtime_error);
+}
+
+TEST_CASE("mobs: a template names its skill list", "[data][mob]")
+{
+    constexpr auto named = R"(
+templates:
+  Forest_Hare:
+    id:         1
+    species:    rabbit
+    skill_list: rabbit
+spawns:
+  17186822: { template: Forest_Hare }
+)";
+
+    constexpr auto unknown = R"(
+templates:
+  Forest_Hare:
+    id:         1
+    species:    rabbit
+    skill_list: not_a_skill_list
+spawns:
+  17186822: { template: Forest_Hare }
+)";
+
+    REQUIRE(MobsDataset::decode(named).Templates.at("Forest_Hare").SkillList == std::to_underlying(xi::MobSkillList::Rabbit));
+    REQUIRE_THROWS(MobsDataset::decode(unknown));
+}
+
+TEST_CASE("mobs: a skills list naming nothing or a skill twice is rejected", "[data][mob]")
+{
+    constexpr auto empty = R"(
+templates:
+  Forest_Hare:
+    id:      1
+    species: rabbit
+    skills:  []
+spawns:
+  17186822: { template: Forest_Hare }
+)";
+
+    constexpr auto twice = R"(
+templates:
+  Forest_Hare:
+    id:      1
+    species: rabbit
+    skills:  [foot_kick_1, foot_kick_1]
+spawns:
+  17186822: { template: Forest_Hare }
+)";
+
+    REQUIRE_THROWS_AS(MobsDataset::decode(empty), std::runtime_error);
+    REQUIRE_THROWS_AS(MobsDataset::decode(twice), std::runtime_error);
 }
 
 TEST_CASE("mobs: a template names the title its kill grants", "[data][mob]")

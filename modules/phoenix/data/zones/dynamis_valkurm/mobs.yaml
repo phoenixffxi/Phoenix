@@ -8,11 +8,11 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Dragontrap:
-    id:            1375
-    display_name:  Flytrap
-    species:       flytrap
-    type:          [notorious]
-    skill_list_id: 114
+    id:           1375
+    display_name: Flytrap
+    species:      flytrap
+    type:         [notorious]
+    skill_list:   flytrap
     attributes:
       combat:
         skill: polearm
@@ -45,10 +45,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
 
   Nightmare_Morbol:
-    id:            2861
-    species:       morbol
-    type:          [notorious, called]
-    skill_list_id: 186
+    id:         2861
+    species:    morbol
+    type:       [notorious, called]
+    skill_list: morbol
     attributes:
       combat:
         skill: scythe

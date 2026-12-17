@@ -54,14 +54,17 @@ xi_add_executable(xi_test testserver.rc
     ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/bitset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/char_points_queries_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/abilities_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/data_binding_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/database_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/ecosystems_tree_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/experience_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/job_points_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/merits_dataset_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/mob_spell_lists_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/msg_basic_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/skills_dataset_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/mob_skill_lists_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/mob_skills_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/spells_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/weapon_skills_dataset_tests.cpp

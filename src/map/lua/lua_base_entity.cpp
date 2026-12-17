@@ -1020,7 +1020,7 @@ void CLuaBaseEntity::injectActionPacket(const uint32 inTargetID, uint16 inCatego
 {
     auto info       = static_cast<ActionInfo>(inInfo);
     auto reaction   = static_cast<ActionResolution>(inReaction);
-    auto actiontype = static_cast<ActionCategory>(inCategory);
+    auto actiontype = static_cast<xi::ActionCategory>(inCategory);
 
     action_t Action{
         .actorId    = m_PBaseEntity->id,
@@ -9960,7 +9960,7 @@ void CLuaBaseEntity::setGil(int32 amount)
  *  Function: delGil()
  *  Purpose : Takes a specified amount of gil from the player
  *  Example : player:delGil(100)
- *  Notes   : Returns bool on success/fail
+ *  Notes   : Returns false and takes nothing if the player cannot afford it
  ************************************************************************/
 
 auto CLuaBaseEntity::delGil(int32 gil) -> bool
@@ -9977,23 +9977,23 @@ auto CLuaBaseEntity::delGil(int32 gil) -> bool
         return false;
     }
 
-    bool result = false;
+    auto*  PChar = static_cast<CCharEntity*>(m_PBaseEntity);
+    CItem* PItem = PChar->getStorage(xi::Container::Inventory)->GetItem(0);
 
-    CItem* PItem = static_cast<CCharEntity*>(m_PBaseEntity)->getStorage(xi::Container::Inventory)->GetItem(0);
-
-    if (PItem != nullptr && PItem->isType(ITEM_CURRENCY) && (int32)PItem->getQuantity() >= gil)
+    if (PItem == nullptr || !PItem->isType(ITEM_CURRENCY))
     {
-        auto* PChar = static_cast<CCharEntity*>(m_PBaseEntity);
-
-        auto transaction = ItemClaimTransaction::start(PChar);
-        result           = transaction && transaction->pay(gil) && transaction->commit();
-    }
-    else
-    {
-        ShowCritical("lua::delGil : Not enough Gil in currency slot");
+        ShowCritical("lua::delGil : No Gil in currency slot");
+        return false;
     }
 
-    return result;
+    if (static_cast<int32>(PItem->getQuantity()) < gil)
+    {
+        return false;
+    }
+
+    auto transaction = ItemClaimTransaction::start(PChar);
+
+    return transaction && transaction->pay(gil) && transaction->commit();
 }
 
 /************************************************************************
@@ -16350,7 +16350,7 @@ void CLuaBaseEntity::trustPartyMessage(uint32 message_id) const
  *            }, { ai.r.MA, ai.s.HIGHEST, xi.magic.spellFamily.REFRESH })
  *            trust:addGambit(ai.t.SELF, { ai.c.NOT_STATUS, xi.effect.HASTE }, { ai.r.MA, ai.s.HIGHEST, xi.magic.spellFamily.HASTE })
  *            trust:addGambit(ai.t.TARGET, { ai.c.NOT_STATUS, xi.effect.FLASH }, {
- *                  { ai.r.JA, ai.s.SPECIFIC, xi.ja.DIVINE_EMBLEM },
+ *                  { ai.r.JA, ai.s.SPECIFIC, xi.jobAbility.DIVINE_EMBLEM },
  *                  { ai.r.MA, ai.s.SPECIFIC, xi.magic.spellFamily.FLASH } })
  *  Notes   : Adds a behavior to the gambit system
  ************************************************************************/
@@ -18758,7 +18758,7 @@ auto CLuaBaseEntity::setDamage(uint16 damage, uint8 slot) -> void
  *  Example : local spellListId = mob:getSpellListId()
  ************************************************************************/
 
-auto CLuaBaseEntity::getSpellListId() const -> uint16
+auto CLuaBaseEntity::getSpellListId() const -> xi::MobSpellList
 {
     if (const auto* PMob = dynamic_cast<CMobEntity*>(m_PBaseEntity))
     {
@@ -18768,7 +18768,7 @@ auto CLuaBaseEntity::getSpellListId() const -> uint16
             if (!listId)
             {
                 ShowErrorFmt("CLuaBaseEntity::getSpellListId: {} names its own spells and has no list id", PMob->getName());
-                return 0;
+                return xi::MobSpellList::None;
             }
 
             return *listId;
@@ -18776,7 +18776,7 @@ auto CLuaBaseEntity::getSpellListId() const -> uint16
     }
 
     ShowError("function call on invalid entity! (name: %s type: %d)", m_PBaseEntity->name, m_PBaseEntity->objtype);
-    return 0;
+    return xi::MobSpellList::None;
 }
 
 /************************************************************************
@@ -18803,7 +18803,7 @@ auto CLuaBaseEntity::hasSpellList() const -> bool
  *  Notes   :
  ************************************************************************/
 
-void CLuaBaseEntity::setSpellList(const uint16 spellListId) const
+void CLuaBaseEntity::setSpellList(const xi::MobSpellList spellListId) const
 {
     if (auto* PMob = dynamic_cast<CMobEntity*>(m_PBaseEntity))
     {
@@ -18906,11 +18906,11 @@ void CLuaBaseEntity::setMobAbilityEnabled(bool state)
 /************************************************************************
  *  Function: setMobSkillAttack()
  *  Purpose : Used mainly so Mobs don't respawn in flight?
- *  Example : mob:setMobSkillAttack(0)
+ *  Example : mob:setMobSkillAttack(xi.mobSkillList.NONE)
  *  Notes   : Used in Ouryu, Jormungand, Tiamat, etc
  ************************************************************************/
 
-void CLuaBaseEntity::setMobSkillAttack(int16 listId)
+void CLuaBaseEntity::setMobSkillAttack(const xi::MobSkillList listId)
 {
     if (m_PBaseEntity->objtype & TYPE_NPC || m_PBaseEntity->objtype & TYPE_PC)
     {
@@ -18918,7 +18918,7 @@ void CLuaBaseEntity::setMobSkillAttack(int16 listId)
         return;
     }
 
-    static_cast<CMobEntity*>(m_PBaseEntity)->setMobMod(xi::MobMod::AttackSkillList, listId);
+    static_cast<CMobEntity*>(m_PBaseEntity)->setMobMod(xi::MobMod::AttackSkillList, std::to_underlying(listId));
 }
 
 /************************************************************************
@@ -19763,7 +19763,7 @@ void CLuaBaseEntity::restoreFromChest(CLuaBaseEntity* PLuaBaseEntity, uint32 res
 
             auto Action = action_t{
                 .actorId    = PTarget->id,
-                .actiontype = ActionCategory::MobSkillFinish,
+                .actiontype = xi::ActionCategory::MobSkillFinish,
                 .targets    = {
                     {
                         .actorId = PChar->id,

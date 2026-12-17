@@ -3,11 +3,11 @@
 templates:
 
   Asb:
-    id:            4664
-    species:       knight
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list_id: 450
+    id:         4664
+    species:    knight
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: axe
@@ -62,12 +62,12 @@ templates:
         mp: 9999
 
   Pil_provenance:
-    id:            5315
-    display_name:  Pil
-    species:       bishop
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list_id: 450
+    id:           5315
+    display_name: Pil
+    species:      bishop
+    type:         [notorious, battlefield]
+    spell_list:   beastmen_blm
+    skill_list:   caturae
     attributes:
       combat:
         skill: staff
@@ -88,11 +88,27 @@ templates:
         mp:   9999
 
   Provenance_Watcher:
-    id:            4654
-    species:       provenance_watcher
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list_id: 462
+    id:         4654
+    species:    provenance_watcher
+    type:       [battlefield]
+    spell_list: beastmen_blm
+    skills:
+      - phason_beam
+      - prismatic_breath
+      - acicular_brand
+      - orogenesis
+      - phason_beam_2842
+      - diffractive_break
+      - euhedral_swat
+      - prismatic_breath_2852
+      - acicular_brand_2853
+      - orogenesis_2854
+      - diffractive_break_2856
+      - euhedral_swat_2857
+      - crystallite_shower
+      - graviton_crux
+      - crystal_bolide
+      - fragor_maximus
     attributes:
       combat:
         skill: axe
@@ -113,11 +129,11 @@ templates:
         mp:   9999
 
   Rukh:
-    id:            4663
-    species:       rook
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list_id: 450
+    id:         4663
+    species:    rook
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: axe
@@ -155,11 +171,11 @@ templates:
         mp:   9999
 
   Sarbaz:
-    id:            4665
-    species:       pawn
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list_id: 450
+    id:         4665
+    species:    pawn
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: axe
@@ -197,11 +213,11 @@ templates:
         mp:   9999
 
   Shah:
-    id:            4667
-    species:       king
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list_id: 450
+    id:         4667
+    species:    king
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: axe
@@ -222,11 +238,11 @@ templates:
         mp:   9999
 
   Wazir:
-    id:            4666
-    species:       queen
-    type:          [notorious, battlefield]
-    spell_list_id: 21
-    skill_list_id: 450
+    id:         4666
+    species:    queen
+    type:       [notorious, battlefield]
+    spell_list: beastmen_blm
+    skill_list: caturae
     attributes:
       combat:
         skill: axe

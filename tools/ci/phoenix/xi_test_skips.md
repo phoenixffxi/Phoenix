@@ -147,6 +147,14 @@ Replaced by `systems/spawn_handler.lua`.
 
 - `^systems::Spawn Handler::scripted spawns::respawns Simurgh after kill within respawn window`
 
+### Fame ranks
+
+`era/lua/data/fame_rank_points.lua` keeps the fame ranks from before February 2014, when rank 3 needed 500 fame.
+The test gives 125 fame, so Nanaa Mihgo never offers the quest and every later case fails with it.
+There's nothing to replace this with yet.
+
+- `^quests::Quest: Rock Racketeer::`
+
 ### Nightingale and Troubadour
 
 `era/lua/globals/job_utils/bard.lua` drops the instant cast chance and song accuracy that the merits gave from March 2012, and puts their recast reduction back.
