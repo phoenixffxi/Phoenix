@@ -100,6 +100,43 @@ templates:
         bowl_of_goblin_stew:       0
         goblin_mushpot:            0
 
+  Goblin_Pathfinder:
+    id:         1694
+    species:    goblin
+    skill_list: goblin
+    attributes:
+      combat:
+        skill: axe
+      jobs: [bst, bst]
+      render:
+        look:
+          type:  standard
+          model: 487
+        entity_flags: 131
+        model_size:     1
+        hitbox:        12
+      behaviors:
+        aggressive: true
+        links:      true
+      spawn:
+        respawn: 720
+    loot:
+      drops:
+        - chance: very_rare
+          item:   brass_cuisses
+        - chance: very_rare
+          item:   brass_mask
+        - chance: very_rare
+          item:   brass_finger_gauntlets
+        - chance: very_rare
+          item:   brass_greaves
+      steal: silver_beastcoin
+      despoil:
+        loaf_of_goblin_bread:      0
+        chunk_of_goblin_chocolate: 0
+        bowl_of_goblin_stew:       0
+        goblin_mushpot:            0
+
   Goblin_Shaman:
     id:         1710
     species:    goblin
@@ -208,6 +245,9 @@ templates:
     attributes:
       spawn:
         respawn: 480 # Era dungeon timers
+
+  Goblins_Bats:
+    content: null # Era Goblin Pathfinder pet
 
   Hecteyes_RP:
     attributes:
@@ -339,15 +379,30 @@ spawns:
     level:    [30, 33]
 
   17457258:
-    template: Goblin_Smithy
+    template: Goblin_Pathfinder
     at:       null
     region:   nw_110
     level:    [32, 36]
+    script:   Goblin_Chaser
+
+  17457259:
+    template: Goblins_Bats
+    at:       [1.000, 1.000, 1.000]
+    region:   null
+    level:    [25, 27]
 
   17457260:
-    template: Goblin_Smithy
+    template: Goblin_Pathfinder
+    at:       null
     region:   nw_110
     level:    [32, 36]
+    script:   Goblin_Chaser
+
+  17457261:
+    template: Goblins_Bats
+    at:       [1.000, 1.000, 1.000]
+    region:   null
+    level:    [25, 27]
 
   17457262:
     template: Goblin_Smithy
