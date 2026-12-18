@@ -1,7 +1,7 @@
 -----------------------------------
 -- Guide Beret and Sprout Beret enchantments as they stood before the berets granted bonuses
 -- Phoenix lets a Guide match only a Sprout they invited, and keeps the Guide earning experience points
--- See: modules/phoenix/lua/items/recruitment_berets.lua
+-- Covers: modules/phoenix/lua/items/recruitment_berets.lua
 -----------------------------------
 describe('Module: phoenix_recruitment_berets', function()
     ---@type CClientEntityPair
