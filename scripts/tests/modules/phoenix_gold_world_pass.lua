@@ -1,7 +1,7 @@
 -----------------------------------
 -- Gold World Pass benefits as they stood at the end of 2007
 -- Phoenix opens the 40th, 100th and 365th day items once a job of the invited character reaches level 10, 50 and 65
--- See: modules/phoenix/lua/globals/world_pass.lua
+-- Covers: modules/phoenix/lua/globals/world_pass.lua
 -----------------------------------
 local packetReader = require('scripts.tests.helpers.packet_reader')
 
