@@ -1,7 +1,7 @@
 -----------------------------------
 -- Guide Beret and Sprout Beret before they granted capacity and experience point bonuses
 -- The Guide matches the level of a Sprout they invited for 30 minutes, and that Sprout can lift it
--- Phoenix: the Guide earns experience points at the matched level, with no Level Sync penalty,
+-- Phoenix: the Guide earns experience points at the matched level,
 --          the match ends when that Sprout leaves the party or the area,
 --          and the Guide cannot match in the area of an Eco-Warrior quest they are on
 -- Date  : 2017-08-03 (JST), bonuses added
