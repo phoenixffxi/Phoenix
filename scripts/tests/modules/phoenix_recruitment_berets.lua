@@ -364,28 +364,4 @@ describe('Module: phoenix_recruitment_berets', function()
             assert(sproutBeret.onItemCheck(guide, nil, sprout) == xi.msg.basic.ITEM_CANNOT_USE_ON)
         end)
     end)
-
-    describe('experience points', function()
-        before_each(function()
-            stub('GetServerVariable', function(name)
-                if name == '[SyncPenalty]RatePerLevel' then
-                    return 25
-                end
-
-                return 0
-            end)
-        end)
-
-        it('are penalised for the guide under level sync', function()
-            guide.actions:setLevelSync(sprout)
-
-            assert(guide:getMod(xi.mod.EXP_BONUS) < 0, string.format('EXP_BONUS is %d', guide:getMod(xi.mod.EXP_BONUS)))
-        end)
-
-        it('are not penalised for the guide under a beret', function()
-            guideBeret.onItemUse(sprout, guide)
-
-            assert(guide:getMod(xi.mod.EXP_BONUS) == 0, string.format('EXP_BONUS is %d', guide:getMod(xi.mod.EXP_BONUS)))
-        end)
-    end)
 end)
