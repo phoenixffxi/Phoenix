@@ -31,12 +31,6 @@ end
 function GetFishingRecords(charName)
 end
 
--- Added by modules/phoenix/cpp/player_count.cpp.
----@nodiscard
----@return integer
-function GetOnlinePlayerCount()
-end
-
 -- Added by modules/phoenix/cpp/gil_audit.cpp.
 ---@param charId integer
 ---@param source integer

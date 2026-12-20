@@ -2600,11 +2600,7 @@ templates:
     type:       [notorious, battlefield]
     roam:       [scripted]
     spell_list: default_buff
-    skills:
-      - somersault_1
-      - cursed_sphere_1
-      - venom_1
-      - debilitating_drone
+    skill_list: orc
     attributes:
       combat:
         skill: sword
@@ -2670,15 +2666,11 @@ templates:
         type: [scripted]
 
   Grognard_Footsoldier:
-    id:      10559
-    species: orc
-    type:    [battlefield]
-    roam:    [scripted]
-    skills:
-      - somersault_1
-      - cursed_sphere_1
-      - venom_1
-      - debilitating_drone
+    id:         10559
+    species:    orc
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: orc
     attributes:
       combat:
         skill: dagger
@@ -2706,15 +2698,11 @@ templates:
           item:   ancient_beastcoin
 
   Grognard_Grappler:
-    id:      10568
-    species: orc
-    type:    [battlefield]
-    roam:    [scripted]
-    skills:
-      - somersault_1
-      - cursed_sphere_1
-      - venom_1
-      - debilitating_drone
+    id:         10568
+    species:    orc
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: orc
     attributes:
       combat:
         skill: hand_to_hand
@@ -2742,15 +2730,11 @@ templates:
           item:   ancient_beastcoin
 
   Grognard_Impaler:
-    id:      10569
-    species: orc
-    type:    [battlefield]
-    roam:    [scripted]
-    skills:
-      - somersault_1
-      - cursed_sphere_1
-      - venom_1
-      - debilitating_drone
+    id:         10569
+    species:    orc
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: orc_drg
     attributes:
       combat:
         skill: polearm
@@ -2783,11 +2767,7 @@ templates:
     type:       [battlefield]
     roam:       [scripted]
     spell_list: default_buff
-    skills:
-      - somersault_1
-      - cursed_sphere_1
-      - venom_1
-      - debilitating_drone
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -2820,11 +2800,7 @@ templates:
     type:       [battlefield]
     roam:       [scripted]
     spell_list: default_no_buff
-    skills:
-      - somersault_1
-      - cursed_sphere_1
-      - venom_1
-      - debilitating_drone
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -2852,15 +2828,11 @@ templates:
           item:   ancient_beastcoin
 
   Grognard_Predator:
-    id:      10561
-    species: orc
-    type:    [battlefield]
-    roam:    [scripted]
-    skills:
-      - somersault_1
-      - cursed_sphere_1
-      - venom_1
-      - debilitating_drone
+    id:         10561
+    species:    orc
+    type:       [battlefield]
+    roam:       [scripted]
+    skill_list: orc
     attributes:
       combat:
         skill: axe
@@ -3730,15 +3702,11 @@ templates:
           item:   ancient_beastcoin
 
   Kingslayer_Doggvdegg:
-    id:      10590
-    species: orc
-    type:    [notorious, battlefield]
-    roam:    [scripted]
-    skills:
-      - somersault_1
-      - cursed_sphere_1
-      - venom_1
-      - debilitating_drone
+    id:         10590
+    species:    orc
+    type:       [notorious, battlefield]
+    roam:       [scripted]
+    skill_list: orc
     attributes:
       combat:
         skill: great_sword
