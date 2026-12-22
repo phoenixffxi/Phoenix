@@ -1,6 +1,10 @@
 # Enables the Linkshell Concierge; core tags it soa.
+# Puts Jeanparmand on the ground for the New Year event. Retail sends him 8 yalms above it, out of talking range here.
 
 npcs:
+
+  17723672:
+    at: [-217.698, 8.000, 44.619, 190]
 
   17723853:
     content: null

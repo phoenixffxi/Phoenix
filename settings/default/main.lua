@@ -327,6 +327,8 @@ xi.settings.main =
     GUILD_SHOP_HOLIDAYS          = false, -- true/false. Close each guild shop on its weekly holiday.
     ENABLE_COSMETIC_WARDROBE     = false, -- true/false. Mog Wardrobe 8 opens at 80 slots and only accepts the cosmetic item list. Requires the cosmetic_wardrobe modules.
     GUILD_SHOP_PERSISTENCE       = false, -- true/false. Guild shop stock and prices survive server restarts. Requires the guild_shop_persistence module.
+    NEW_YEAR_YEAR                = 0,     -- Set to 2007 to run the 2007 New Year event from Jan. 1 00:00 JST to Jan. 15 17:00 JST. Requires the new_year_2007 module.
+    NEW_YEAR_YEAR_ROUND          = 0,     -- Set to 1 with NEW_YEAR_YEAR = 2007 to run the New Year event outside its dates.
 
     -- SYSTEM
     DISABLE_INACTIVITY_WATCHDOG = false, -- true/false. If this is enabled, the watchdog which detects if the main loop isn't being ticked will no longer be able to kill the process.
