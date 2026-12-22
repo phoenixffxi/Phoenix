@@ -1,0 +1,64 @@
+# Adds the New Year herd, hidden until the New Year event runs. Core leaves these client NPCs out.
+# Capture needed. The model is the plain sheep.
+
+npcs:
+
+  17285608:
+    script:       Mirthful_Ovis
+    display_name: Mirthful Ovis
+    at:           [194.933, 0.000, -83.997]
+    render:
+      look:
+        type:  standard
+        model: 340
+      entity_flags: 135
+      name_prefix:   32
+    widescan: true
+
+  17285609:
+    script:       Elated_Ovis
+    display_name: Elated Ovis
+    at:           [194.933, 0.000, -83.997]
+    render:
+      look:
+        type:  standard
+        model: 340
+      entity_flags: 131
+      name_prefix:   32
+    widescan: true
+
+  17285610:
+    script:       Smiling_Ovis
+    display_name: Smiling Ovis
+    at:           [194.933, 0.000, -83.997]
+    render:
+      look:
+        type:  standard
+        model: 340
+      entity_flags: 131
+      name_prefix:   32
+    widescan: true
+
+  17285611:
+    script:       Estatic_Ovis
+    display_name: Estatic Ovis
+    at:           [194.933, 0.000, -83.997]
+    render:
+      look:
+        type:  standard
+        model: 340
+      entity_flags: 131
+      name_prefix:   32
+    widescan: true
+
+  17285612:
+    script:       Playful_Ovis
+    display_name: Playful Ovis
+    at:           [194.933, 0.000, -83.997]
+    render:
+      look:
+        type:  standard
+        model: 340
+      entity_flags: 131
+      name_prefix:   32
+    widescan: true
