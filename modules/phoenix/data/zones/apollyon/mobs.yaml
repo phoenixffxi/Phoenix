@@ -873,6 +873,8 @@ templates:
         aggressive:     true
         links:          true
         true_detection: true
+      mob_mods:
+        magic_cool: 25
       spawn:
         type: [scripted]
       stats:
