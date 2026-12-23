@@ -31,12 +31,14 @@
 #include "common/logging.h"
 #include "common/synchronized.h"
 #include "conquest_system.h"
+#include "data/datasets/weather/dataset.h"
 #include "data/datasets/zones/mobs/dataset.h"
 #include "data/datasets/zones/npcs/dataset.h"
 #include "data/datasets/zones/regions/dataset.h"
 #include "data/datasets/zones/settings/dataset.h"
 #include "data/enums/mob_mod.h"
 #include "data/enums/weather.h"
+#include "data/enums/weather_pool.h"
 #include "data/loader.h"
 #include "entities/mob_entity.h"
 #include "entities/npc_entity.h"
@@ -52,6 +54,9 @@
 #include "spawn_slot.h"
 #include "spell.h"
 #include "transports/elevator_handler.h"
+#include "utils/dataset_loader.h"
+#include "weather/schedule.h"
+#include "weather/stream.h"
 #include "zone_instance.h"
 
 #include <algorithm>
@@ -66,15 +71,11 @@ std::map<xi::ZoneId, CZone*> g_PZoneList; // Global array of pointers for zones
 namespace
 {
 
-constexpr uint16 kDefaultMobDelay            = 240;
-constexpr uint16 kDefaultMobDamageMultiplier = 100;
-
+using WeatherDataset      = xi::data::datasets::weather::Dataset;
 using ZoneSettingsDataset = xi::data::datasets::zones::settings::Dataset;
 using NpcsDataset         = xi::data::datasets::zones::npcs::Dataset;
 using MobsDataset         = xi::data::datasets::zones::mobs::Dataset;
 using RegionsDataset      = xi::data::datasets::zones::regions::Dataset;
-
-Synchronized<std::deque<CMobSpellList>> ownedSpellLists;
 
 // Each zone's entity files, parsed once: the id lookups and the entity inserts both read these.
 struct ZoneEntityFiles
@@ -138,21 +139,6 @@ auto buildDropList(const xi::ZoneId zoneId, const std::string& templateName, con
                                 {
                                     return &lists.emplace_back(std::move(dropList));
                                 });
-}
-
-auto buildSpellList(const std::vector<xi::data::MobSpellData>& spells) -> CMobSpellList*
-{
-    CMobSpellList spellList(std::nullopt);
-
-    for (const auto& entry : spells)
-    {
-        spellList.AddSpell(entry.Spell, entry.MinLevel, entry.MaxLevel);
-    }
-
-    return ownedSpellLists.write([&](auto& lists) -> CMobSpellList*
-                                 {
-                                     return &lists.emplace_back(std::move(spellList));
-                                 });
 }
 
 void InsertNPCs(CZone* PZone, const xi::ZoneId zoneId, const xi::data::Npcs& npcs)
@@ -243,7 +229,7 @@ void InsertMobs(CZone* PZone, const xi::ZoneId zoneId, const xi::data::Mobs& mob
 
         if (!mobTemplate.Spells.empty())
         {
-            spellListByTemplate[name] = buildSpellList(mobTemplate.Spells);
+            spellListByTemplate[name] = mobSpellList::AddMobSpellList(mobTemplate.Spells);
         }
     }
 
@@ -287,10 +273,9 @@ void InsertMobs(CZone* PZone, const xi::ZoneId zoneId, const xi::data::Mobs& mob
         {
             auto* PMob = new CMobEntity;
 
-            PMob->name       = spawn.Script;
-            PMob->packetName = mobTemplate.DisplayName;
-            PMob->id         = spawn.Id;
-            PMob->targid     = spawn.ActIndex;
+            PMob->name   = spawn.Script;
+            PMob->id     = spawn.Id;
+            PMob->targid = spawn.ActIndex;
 
             PMob->m_SpawnPoint = spawn.Position;
             PMob->loc.p        = PMob->m_SpawnPoint;
@@ -303,46 +288,7 @@ void InsertMobs(CZone* PZone, const xi::ZoneId zoneId, const xi::data::Mobs& mob
             PMob->m_minLevel = spawn.MinLevel;
             PMob->m_maxLevel = spawn.MaxLevel;
 
-            PMob->m_Type = mobTemplate.Type;
-
-            PMob->m_Species = static_cast<uint16>(mobTemplate.Species);
-
-            // Merge the whole chain of attributes:
-            // Ecosystem -> Family -> Species -> Templates -> Spawn
-            auto attributes = mobutils::GetSpeciesData(PMob->m_Species).MobAttributes;
-            xi::data::applyOverrides(attributes, mobTemplate.Attributes);
-            xi::data::applyOverrides(attributes, spawn.Attributes);
-
-            // And apply it!
-            mobutils::ApplySpecies(PMob, attributes);
-
-            // The weapon's own defaults are not a mob's, so these are always applied.
-            auto* mainWeapon = static_cast<CItemWeapon*>(PMob->m_Weapons[SLOT_MAIN]);
-            mainWeapon->setMaxHit(1);
-            mainWeapon->setSkillType(attributes.CombatSkill.value_or(xi::SkillType::None));
-            mainWeapon->setDelay(attributes.Delay.value_or(kDefaultMobDelay));
-            mainWeapon->setBaseDelay(attributes.Delay.value_or(kDefaultMobDelay));
-
-            PMob->m_dmgMult = attributes.DamageMultiplier.value_or(kDefaultMobDamageMultiplier);
-
-            if (attributes.Look)
-            {
-                PMob->look = look_t(attributes.Look->data());
-            }
-
-            PMob->HPmodifier = attributes.Stats.HP;
-            PMob->MPmodifier = attributes.Stats.MP;
-
-            PMob->m_RespawnTime = std::chrono::seconds(attributes.Respawn.value_or(0));
-            PMob->m_SpawnType   = attributes.SpawnType.value_or(xi::SpawnType::Normal);
-
-            if (attributes.SpawnWindow)
-            {
-                PMob->setSpawnWindow(attributes.SpawnWindow->first, attributes.SpawnWindow->second);
-            }
-
-            PMob->m_name_prefix = attributes.NamePrefix.value_or(0);
-            PMob->loc.p.moving  = attributes.Moving.value_or(0);
+            const auto attributes = mobutils::ApplyTemplate(PMob, mobTemplate, spawn.Attributes);
 
             // main.NORMAL_MOB_MAX_LEVEL_RANGE_MIN/MAX let a server flatten normal mob levels; notorious mobs keep theirs.
             const bool isNotorious = (PMob->m_Type & xi::MobType::Notorious) != xi::MobType::Normal;
@@ -356,33 +302,10 @@ void InsertMobs(CZone* PZone, const xi::ZoneId zoneId, const xi::data::Mobs& mob
                 PMob->m_maxLevel = normalLevelRangeMax;
             }
 
-            PMob->m_flags      = static_cast<xi::EntityFlags>(attributes.EntityFlags.value_or(0));
-            PMob->animation    = attributes.Animation.value_or(xi::Animation::None);
-            PMob->animationsub = attributes.AnimationSub.value_or(0);
-            if (PMob->animationsub != 0)
-            {
-                PMob->setMobMod(xi::MobMod::SpawnAnimationsub, PMob->animationsub);
-            }
-
             if (const auto spellList = spellListByTemplate.find(spawn.TemplateName); spellList != spellListByTemplate.end())
             {
                 PMob->m_SpellListContainer = spellList->second;
             }
-            else
-            {
-                PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(mobTemplate.SpellList);
-            }
-
-            PMob->m_Pool  = mobTemplate.Id;
-            PMob->m_Title = mobTemplate.Title;
-
-            PMob->allegiance      = mobTemplate.Allegiance;
-            PMob->namevis         = static_cast<xi::NameVis>(attributes.NameVis.value_or(0));
-            PMob->modelHitboxSize = std::max<float>(0.0f, attributes.Hitbox.value_or(0) / 10.f);
-            PMob->modelSize       = attributes.ModelSize.value_or(0);
-
-            PMob->m_roamFlags    = mobTemplate.RoamFlags;
-            PMob->m_MobSkillList = mobTemplate.SkillList;
 
             if (!spawn.Regions.empty())
             {
@@ -454,6 +377,8 @@ namespace
 
 detail::LazyLoadState lazyLoad;
 
+std::map<xi::WeatherPool, xi::weather::WeatherSchedule> weatherSchedules;
+
 } // namespace
 
 /************************************************************************
@@ -472,8 +397,7 @@ void TOTDChange(const vanadiel_time::TOTD TOTD)
 
 /************************************************************************
  *                                                                       *
- *  Initialize weather for each zone and launch task if not weather      *
- *  static                                                               *
+ *  Roll the weather of every pool and start it in each zone             *
  *                                                                       *
  ************************************************************************/
 
@@ -481,17 +405,20 @@ void InitializeWeather()
 {
     TracyZoneScoped;
 
+    xi::weather::WeatherStream stream;
+    for (const auto& pool : xi::data::loadDataset<WeatherDataset>())
+    {
+        weatherSchedules.try_emplace(pool.Id, xi::weather::rollCycle(pool, stream));
+    }
+
     for (const auto PZone : g_PZoneList | std::views::values)
     {
-        if (!PZone->weather().isStatic())
+        if (const auto schedule = weatherSchedules.find(PZone->weatherPool()); schedule != weatherSchedules.end())
         {
-            PZone->UpdateWeather();
-        }
-        else
-        {
-            PZone->SetWeather(PZone->weather().entryForDay(0).common);
+            PZone->StartWeather(schedule->second);
         }
     }
+
     ShowDebug("InitializeWeather Finished");
 }
 
@@ -1004,6 +931,14 @@ auto LoadZones(Scheduler& scheduler, MapConfig config, const std::vector<xi::Zon
             {
                 mobTemplate.SkillList = battleutils::AddMobSkillList(mobTemplate.Skills);
             }
+        }
+    }
+
+    for (const auto& [zoneId, records] : std::views::zip(zonesIdsToLoad, parsed))
+    {
+        if (records.Mobs)
+        {
+            mobutils::LoadAllyTemplates(zoneId, *records.Mobs);
         }
     }
 

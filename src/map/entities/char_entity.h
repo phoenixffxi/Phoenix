@@ -59,6 +59,8 @@
 
 #include "ai/states/death_state.h"
 #include "battle_entity.h"
+#include "data/enums/pet_id.h"
+#include "data/enums/pet_type.h"
 #include "linkshell.h"
 #include "maze.h"
 #include "packets/c2s/rate_limiter.h"
@@ -76,7 +78,6 @@ class CTrustEntity;
 class PlayerTradeTransaction;
 struct fishresponse_t;
 class CTreasurePool;
-enum class PET_TYPE : uint8;
 
 struct jobs_t
 {
@@ -178,9 +179,9 @@ struct PetInfo_t
     bool              respawnPet{};  // Used for spawning pet on zone
     timer::time_point jugSpawnTime;  // Keeps track of original spawn time
     timer::duration   jugDuration{}; // Duration a jug pet should last after its original spawn time
-    uint8             petID{};       // ID as in wyvern(48) , carbuncle(8) ect..
-    PET_TYPE          petType{};     // Type of pet being transferred
-    uint8             petLevel{};    // Level the pet was spawned with
+    xi::PetId         petID{};
+    xi::PetType       petType{};  // Type of pet being transferred
+    uint8             petLevel{}; // Level the pet was spawned with
     int16             petHP{};
     int16             petMP{};
     float             petTP{};
@@ -404,6 +405,7 @@ public:
     auto hasAutoTargetEnabled() const -> bool; // has autotarget enabled
     auto isCrafting() const -> bool;           // is currently synthesizing
     auto isFishing() const -> bool;            // is currently fishing
+    auto isJailed() const -> bool;             // non-GM in Mordion Gaol
 
     profile_t       profile{};
     capacityChain_t capacityChain{};
