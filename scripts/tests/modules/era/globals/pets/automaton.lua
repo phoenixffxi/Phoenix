@@ -67,7 +67,7 @@ describe('Era automaton pets', function()
             local player = xi.test.world:spawnPlayer({ zone = xi.zone.WEST_RONFAURE, job = xi.job.PUP, level = 75 })
             player:unlockAttachment(xi.item.HARLEQUIN_FRAME)
             player:unlockAttachment(xi.item.HARLEQUIN_HEAD)
-            player:spawnPet(xi.petId.AUTOMATON)
+            player:spawnPet(xi.petId.HARLEQUIN_FRAME)
 
             local automaton = player:getPet()
             assert(automaton, 'the automaton did not spawn')
