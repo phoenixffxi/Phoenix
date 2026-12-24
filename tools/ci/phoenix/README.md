@@ -55,7 +55,7 @@ Lua globals that Phoenix's C++ modules add are declared in `scripts/specs/phoeni
 
 ## Edits to upstream files
 
-- `pr_checks.yml`: Build is switched off with `if: false`, which also skips Test.
+- `pr_checks.yml`: the Build, Build_macOS, Test and Test_macOS jobs are commented out, so they don't show as skipped checks. On a merge conflict there, comment out upstream's version again.
 - `runner_build.yml`: clang-tidy also checks `modules/era` and `modules/phoenix` (with the overrides in `modules/.clang-tidy`).
 - `runner_test.yml`: runs `setup_tests.py`, and runs xi_test through `run_xi_test.py` so it skips the tests in `xi_test_skips.md`.
 - `build.yml`: also runs on pushes to `beta`, so PRs into beta can reuse its caches.

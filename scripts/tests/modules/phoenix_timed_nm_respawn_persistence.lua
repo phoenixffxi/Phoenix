@@ -123,6 +123,10 @@ describe('Module: timed NM persistence', function()
             return self.vars[key] or 0
         end
 
+        function methods:getHP()
+            return self.dead and 0 or 100
+        end
+
         function methods:setLocalVar(key, value)
             self.vars[key] = value
         end
@@ -508,7 +512,6 @@ describe('Module: timed NM persistence', function()
 
             -- Weather, twin and group windows.
             'xi.zones.Western_Altepa_Desert.Zone.onInitialize',
-            'xi.zones.Misareaux_Coast.mobs.Odqan.onMobDespawn',
             'xi.zones.Misareaux_Coast.mobs.Odqan.onMobInitialize',
             'xi.zones.Riverne-Site_A01.mobs.Carmine_Dobsonfly.onMobDespawn',
             'xi.zones.Riverne-Site_A01.mobs.Carmine_Dobsonfly.onMobInitialize',
@@ -542,7 +545,7 @@ describe('Module: timed NM persistence', function()
             equal(actual[name], true, 'missing registered target ' .. name)
         end
 
-        equal(#expected, 103, 'supported target manifest')
+        equal(#expected, 102, 'supported target manifest')
         equal(#w.overrides, #expected, 'registered target count')
     end)
 
@@ -1116,8 +1119,6 @@ describe('Module: timed NM persistence', function()
 
     describe('Odqan twins', function()
         local deadlineVar = '[PXI][TNM]Odqan'
-        local pickVar     = '[PXI][TNM]Odqan_Next'
-        local holdVar     = '[PXI][TNM]twinHold'
         local ids         = { 16879737, 16879758 }
 
         local function odqanWorld(stored, now)
@@ -1133,97 +1134,42 @@ describe('Module: timed NM persistence', function()
             return w
         end
 
-        it('keeps both normal boot spawns when no selection was saved', function()
+        it('leaves both twins to the slot when no deadline was saved', function()
             local w = odqanWorld()
-            w.boot()
-            for _, mob in ipairs(w.twins) do
-                assert(mob:isSpawned())
-                equal(mob.base, 7200)
-            end
-
-            equal(w.vars[deadlineVar] or 0, 0)
-        end)
-
-        it('ignores a saved selection that is not either twin', function()
-            local w = odqanWorld({ [deadlineVar] = 2003600, [pickVar] = 99 })
-            w.boot()
-            for _, mob in ipairs(w.twins) do
-                assert(mob:isSpawned())
-                equal(mob.base, 7200)
-                equal(mob:getLocalVar(holdVar), 0)
+            w.initialize()
+            for _, twin in ipairs(w.twins) do
+                assert(not twin.pending, 'twin registered without a saved deadline')
             end
         end)
 
         for selected = 1, 2 do
-            it('restores twin ' .. selected .. ' across repeated restarts and clears only its spawn', function()
-                local w = odqanWorld({ [deadlineVar] = 2003600, [pickVar] = ids[selected] })
-                w.boot()
-                w = odqanWorld(w.vars, w.now + 600)
-                w.boot()
-                w = odqanWorld(w.vars, w.now + 900)
-                w.boot()
-                local winner = w.twins[selected]
-                local loser  = w.twins[3 - selected]
-                equal(winner.pending, 2003600)
-                equal(winner:getLocalVar('canSpawn'), 1)
-                equal(loser:getRespawnTime(), 604800)
-                equal(loser:getLocalVar(holdVar), 1)
-                assert(not winner:isSpawned() and not loser:isSpawned())
-                w.spawn(loser)
-                equal(w.vars[deadlineVar], 2003600, 'losing twin cleared the selected deadline')
-                equal(loser.base, 7200)
-                w.now = 2003600
-                w.tick()
-                assert(winner:isSpawned())
-                equal(winner.base, 7200, 'restored remainder replaced the normal interval')
-                equal(w.vars[deadlineVar], 0)
-                equal(w.vars[pickVar], ids[selected])
-            end)
-
-            it('boot spawns expired twin ' .. selected .. ' while retaining the other hold', function()
-                local w = odqanWorld({ [deadlineVar] = 1999900, [pickVar] = ids[selected] })
-                w.boot()
-                assert(w.twins[selected]:isSpawned())
-                assert(not w.twins[3 - selected]:isSpawned())
-                equal(w.twins[selected].base, 7200)
-                equal(w.twins[3 - selected]:getRespawnTime(), 604800)
-                equal(w.vars[deadlineVar], 0)
-            end)
-
-            it('replaces or cancels the week hold when the next roll selects twin ' .. selected, function()
-                local w = odqanWorld({ [deadlineVar] = 2003600, [pickVar] = ids[1] })
-                w.boot()
-                w.now = 2003600
-                w.tick()
+            it('restores the saved deadline on twin ' .. selected .. ' only', function()
+                local w = odqanWorld({ [deadlineVar] = 2003600 })
                 w.roll = function(low, high)
-                    if low == 1 and high == 2 then
-                        return selected == 1 and 2 or 1
-                    end
-
-                    return low == 7200 and 12000 or low
+                    return low == 1 and high == 2 and selected or low
                 end
 
-                w.despawn(w.twins[1])
-                equal(w.vars[pickVar], ids[selected])
-                equal(w.vars[deadlineVar], w.now + 12000)
-                equal(w.twins[selected]:getRespawnTime(), 12000)
-                equal(w.twins[2]:getLocalVar(holdVar), 0)
-                if selected == 1 then
-                    equal(w.twins[2].base, 0)
-                    assert(not w.twins[2].pending and not w.twins[2].allowed)
-                else
-                    equal(w.twins[2].base, 12000, 'winner kept the week hold')
-                end
+                w.initialize()
+                equal(w.twins[selected]:getRespawnTime(), 3600)
+                assert(not w.twins[3 - selected].pending, 'both twins were restored')
             end)
         end
 
-        it('does not save a fresh selection that is already alive', function()
+        it('floors an expired deadline at 60 seconds', function()
+            local w = odqanWorld({ [deadlineVar] = 1999900 })
+            w.initialize()
+            equal(w.twins[1]:getRespawnTime(), 60)
+        end)
+
+        it('saves the rolled window on despawn and clears it when either twin spawns', function()
             local w = odqanWorld()
-            w.boot()
+            w.initialize()
+            w.spawn(w.twins[1])
+            equal(w.twins[1].base, 7200, 'base spawn roll did not run')
             w.despawn(w.twins[1])
-            equal(w.twins[2]:getLocalVar('canSpawn'), 1)
-            assert(w.twins[2]:isSpawned())
-            equal(w.vars[deadlineVar] or 0, 0)
+            equal(w.vars[deadlineVar], w.twins[1].pending)
+            w.spawn(w.twins[2])
+            equal(w.vars[deadlineVar], 0)
         end)
     end)
 
@@ -1513,6 +1459,15 @@ describe('Module: timed NM persistence', function()
                 return low
             end
 
+            w.crabKills = function()
+                local count = 0
+                for offset = 1, 10 do
+                    count = count + w.king:getLocalVar(string.format('[POP]Knight_Crab_%d', offset))
+                end
+
+                return count
+            end
+
             w.applyModule()
             return w
         end
@@ -1647,11 +1602,11 @@ describe('Module: timed NM persistence', function()
             local diedAt = state.now
             crab:despawn()
             equal(crab.pending, diedAt + 81300)
-            equal(state.king:getLocalVar('[POP]King_Arthro'), 1)
+            equal(state.crabKills(), 1)
             assert(not state.king.spawned)
             state.now = crab.pending
             state.tick()
-            equal(state.king:getLocalVar('[POP]King_Arthro'), 0, 'returning crab must undo its earlier count')
+            equal(state.crabKills(), 0, 'returning crab must undo its earlier count')
         end)
 
         it('leaves a different roll intact after the restored cohort clears', function()
@@ -1721,11 +1676,11 @@ describe('Module: timed NM persistence', function()
             state.spawnCrabs()
             state.crabs[1]:despawn()
             state.crabs[2]:despawn()
-            equal(state.king:getLocalVar('[POP]King_Arthro'), 2)
+            equal(state.crabKills(), 2)
             state = newKingWorld(state.vars, state.now + 100)
             state.rollValue = 3
             state.boot()
-            equal(state.king:getLocalVar('[POP]King_Arthro'), 0)
+            equal(state.crabKills(), 0)
             assert(not state.king.spawned)
             for _, crab in ipairs(state.crabs) do
                 equal(crab:getRespawnTime(), 6300)

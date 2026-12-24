@@ -3,6 +3,7 @@
 -- TODO: Convert to new spell organization once upstream is reworked
 -----------------------------------
 require('modules/module_utils')
+require('scripts/globals/spells/enhancing_ninjutsu')
 -----------------------------------
 
 -- Detection Spells: Revert durations.

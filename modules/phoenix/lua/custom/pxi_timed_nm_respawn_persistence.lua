@@ -408,86 +408,33 @@ end)
 
 -----------------------------------
 -- Odqan (Misareaux Coast)
--- Save the selected twin's ID and 2 to 5 hour deadline across restarts.
--- Fog selects the allowed twin without gating timed spawns. He despawns on the next non-fog change.
+-- The twins share a fog spawn slot with one pending timer, so one deadline covers both.
+-- His onMobSpawn rolls the next 2 to 5 hour window, so spawn needs no window reset.
 -----------------------------------
-local odqanIds         = zones[xi.zone.MISAREAUX_COAST].mob.ODQAN
-local odqanVar         = varPrefix .. 'Odqan'
-local odqanPickVar     = odqanVar .. '_Next'
-local odqanTwinHoldVar = varPrefix .. 'twinHold'
-
-m:addOverride('xi.zones.Misareaux_Coast.mobs.Odqan.onMobDespawn', function(mob)
-    super(mob)
-
-    -- Save the canSpawn selection. A spawned twin gets no pending timer and has nothing to save.
-    for _, id in ipairs(odqanIds) do
-        local odqan = GetMobByID(id)
-        if odqan then
-            local isPick    = odqan:getLocalVar('canSpawn') == 1
-            local remaining = odqan:getRespawnTime()
-
-            if isPick and remaining > 0 then
-                SetServerVariable(odqanVar, GetSystemTime() + remaining)
-                SetServerVariable(odqanPickVar, id)
-            end
-
-            -- A real roll replaces the winner's week hold. Cancel it for the loser.
-            if odqan:getLocalVar(odqanTwinHoldVar) == 1 then
-                odqan:setLocalVar(odqanTwinHoldVar, 0)
-
-                if not isPick then
-                    odqan:setRespawnTime(0)
-                end
-            end
-        end
-    end
-end)
+local odqanIds = zones[xi.zone.MISAREAUX_COAST].mob.ODQAN
+local odqanVar = varPrefix .. 'Odqan'
 
 m:addOverride('xi.zones.Misareaux_Coast.mobs.Odqan.onMobInitialize', function(mob)
     super(mob)
 
-    local mobId = mob:getID()
-
-    -- Capture the normal window before the hold replaces it. Restore it on spawn.
-    local baseWindow = GetMobRespawnTime(mobId)
-
-    mob:addListener('SPAWN', 'PXI_TNM_SPAWN', function(mobArg)
-        -- Only the selected spawn clears the deadline. The other twin can still
-        -- spawn from an old timer that the base roll left pending.
-        if mobArg:getID() == GetServerVariable(odqanPickVar) then
-            SetServerVariable(odqanVar, 0)
-        end
-
-        if baseWindow > 0 then
-            mobArg:setRespawnTime(baseWindow)
+    mob:addListener('DESPAWN', 'PXI_TNM_DESPAWN', function(mobArg)
+        local remaining = mobArg:getRespawnTime()
+        if remaining > 0 then
+            SetServerVariable(odqanVar, GetSystemTime() + remaining)
         end
     end)
 
+    mob:addListener('SPAWN', 'PXI_TNM_SPAWN', function()
+        SetServerVariable(odqanVar, 0)
+    end)
+
+    -- A timer on one member pins the slot's next spawn to it, so restore once on a random twin.
     local deadline = GetServerVariable(odqanVar)
-    local nextId   = GetServerVariable(odqanPickVar)
-
-    -- Missing or invalid saves retain base behavior: both twins boot spawn.
     if
-        deadline == 0 or
-        (nextId ~= odqanIds[1] and nextId ~= odqanIds[2])
+        deadline > 0 and
+        mob:getID() == odqanIds[#odqanIds]
     then
-        return
-    end
-
-    local remaining = deadline - GetSystemTime()
-
-    -- Boot resets respawn flags, so the other twin needs a pending timer to stay down.
-    -- Hold it for one week. The next real despawn roll removes that hold.
-    if mobId == nextId then
-        mob:setLocalVar('canSpawn', 1)
-
-        if remaining > 0 then
-            mob:setRespawnTime(remaining)
-        end
-    else
-        mob:setLocalVar('canSpawn', 0)
-        mob:setLocalVar(odqanTwinHoldVar, 1)
-        mob:setRespawnTime(604800)
+        GetMobByID(odqanIds[math.randomInt(1, #odqanIds)]):setRespawnTime(math.max(deadline - GetSystemTime(), 60))
     end
 end)
 
