@@ -12705,7 +12705,6 @@ mob_skills:
     animation:  1404
     ready_time: 1
     range:      15
-    param:      150
     skillchain: [compression, reverberation]
 
   daze_automaton:
@@ -12714,7 +12713,6 @@ mob_skills:
     animation:  1405
     ready_time: 1
     range:      15
-    param:      150
     skillchain: [impaction, transfixion]
 
   knockout_automaton:
@@ -12722,7 +12720,6 @@ mob_skills:
     name:       knockout
     animation:  1406
     ready_time: 1
-    param:      145
     skillchain: [scission, detonation]
 
   economizer_automaton:
@@ -13561,7 +13558,6 @@ mob_skills:
     name:       bone_crusher
     animation:  1486
     ready_time: 1
-    param:      245
     skillchain: [fragmentation]
 
   armor_piercer_automaton:
@@ -13570,7 +13566,6 @@ mob_skills:
     animation:  1487
     ready_time: 1
     range:      15
-    param:      245
     skillchain: [gravitation]
 
   magic_mortar_automaton:
@@ -13579,7 +13574,6 @@ mob_skills:
     animation:  1488
     ready_time: 1
     range:      10
-    param:      225
     skillchain: [fusion, liquefaction]
 
   di_horn_attack:
@@ -14094,6 +14088,117 @@ mob_skills:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
+
+  inferno_3:
+    id:         2480
+    name:       inferno
+    animation:  534
+    ready_time: 8000
+    range:      30
+    flags:      [bloodpact_rage]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 30}
+
+  tidal_wave_3:
+    id:         2481
+    name:       tidal_wave
+    animation:  560
+    ready_time: 8000
+    range:      30
+    flags:      [bloodpact_rage]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 30}
+
+  earthen_fury_3:
+    id:         2482
+    name:       earthen_fury
+    animation:  547
+    ready_time: 8000
+    range:      30
+    flags:      [bloodpact_rage]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 30}
+
+  diamond_dust_3:
+    id:         2483
+    name:       diamond_dust
+    animation:  586
+    ready_time: 8000
+    range:      30
+    flags:      [bloodpact_rage]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 30}
+
+  judgment_bolt_3:
+    id:         2484
+    name:       judgment_bolt
+    animation:  599
+    ready_time: 8000
+    range:      30
+    flags:      [bloodpact_rage]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 30}
+
+  aerial_blast_3:
+    id:         2485
+    name:       aerial_blast
+    animation:  573
+    ready_time: 8000
+    range:      30
+    flags:      [bloodpact_rage]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 30}
+
+  # TODO: Retail closes Light when Scythe follows Malison, which no property pair gives along with Darkness the other way.
+  salvation_scythe_1:
+    id:         2486
+    name:       salvation_scythe
+    animation:  259
+    ready_time: 1500
+    range:      7
+    skillchain: [gravitation]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 15}
+
+  salvation_scythe_2:
+    id:         2487
+    name:       salvation_scythe
+    animation:  259
+    ready_time: 1500
+    range:      7
+    skillchain: [gravitation]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 15}
+
+  divine_malison_1:
+    id:         2488
+    name:       divine_malison
+    animation:  258
+    ready_time: 1500
+    range:      7
+    skillchain: [distortion]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 15}
+
+  divine_malison_2:
+    id:         2489
+    name:       divine_malison
+    animation:  258
+    ready_time: 1500
+    range:      7
+    skillchain: [distortion]
+    aoe:
+      affects: [hostile]
+      sphere:  {origin: caster, radius: 15}
 
   ice_overload:
     id:        2491
@@ -15163,7 +15268,6 @@ mob_skills:
     name:       string_shredder
     animation:  1509
     ready_time: 1
-    param:      324
     skillchain: [distortion, scission]
 
   armor_shatterer_automaton:
@@ -15171,7 +15275,6 @@ mob_skills:
     name:       armor_shatterer
     animation:  1510
     ready_time: 1
-    param:      324
     skillchain: [fusion, impaction]
 
   heat_capacitor_automaton:
@@ -16451,6 +16554,18 @@ mob_skills:
   benumbing_blaze:
     id:        3044 # Capture needed
     animation: 2788
+
+  concentric_pulse:
+    id:        3045
+    animation: 2213
+
+  mending_halation:
+    id:        3051
+    animation: 2211
+
+  radial_arcana:
+    id:        3052
+    animation: 2212
 
   root_of_the_problem:
     id:         3057

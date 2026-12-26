@@ -34,6 +34,8 @@
 #include "data/enums/mob_spell_list.h"
 #include "data/enums/mob_type.h"
 #include "data/enums/music_slot.h"
+#include "data/enums/pet_id.h"
+#include "data/enums/pet_type.h"
 #include "data/enums/quest_log.h"
 #include "data/enums/roam_flag.h"
 #include "data/enums/terrain_type.h"
@@ -819,6 +821,7 @@ public:
     auto spawnTrust(uint16 trustId) -> CBaseEntity*;
     void clearTrusts();
     auto getTrustID() -> uint32;
+    auto getTrustMessagePage() -> std::optional<uint8>;
     void trustPartyMessage(uint32 message_id) const;
     auto addGambit(uint16 targ, const sol::table& predicates, const sol::table& reactions, const sol::object& retry) -> std::string;
     void removeGambit(const std::string& id);
@@ -835,11 +838,11 @@ public:
     auto getMaster() -> CBaseEntity*;
     auto getPetElement() -> uint8;
     void setPet(const sol::object& petObj);
-    void setPetStats(uint8 petId);
+    void setPetStats(xi::PetId petId);
     auto getMinimumPetLevel() -> uint8; // Returns the minimum level of the pet, such as level 23 for Courier Carrie or 0 if non applicable.
 
     auto getPetName() -> std::string;
-    void setPetName(uint8 pType, uint16 value, const sol::object& arg2);
+    void setPetName(xi::PetType petType, uint16 nameId);
     void registerChocobo(const sol::table& chocobo) const;
     auto getFieldChocobo() const -> sol::object;
     auto getChocoboUserData() const -> sol::object;
@@ -908,8 +911,6 @@ public:
     auto getRespawnTime() const -> uint32;
     void setRespawnTime(uint32 seconds) const;
     auto getSpawnSlotMobs() -> sol::table;
-
-    void instantiateMob(uint32 groupID);
 
     auto hasTrait(xi::Trait trait) -> bool;
     auto hasImmunity(xi::Immunity immunityID) -> bool; // Check if the mob has immunity for a type of spell (immunity list in mobentity.h)

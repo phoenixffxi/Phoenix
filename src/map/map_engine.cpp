@@ -183,16 +183,16 @@ auto MapEngine::init() -> Task<void>
     ShowInfo("do_init: loading plants");
     gardenutils::Initialize();
 
+    traits::LoadTraitsList();
+
     ShowInfo("do_init: loading spells");
     spell::LoadSpellList();
     mobSpellList::LoadMobSpellList();
-    automaton::LoadAutomatonSpellList();
-    automaton::LoadAutomatonAbilities();
+    automaton::LoadAutomatonData();
 
     guildutils::Initialize();
     charutils::LoadExpTable();
     charutils::CheckCharPointsQueries();
-    traits::LoadTraitsList();
     effects::LoadEffectsParameters();
     grade::LoadGrades();
     mobutils::LoadSpeciesData();

@@ -58,7 +58,7 @@ describe('Era weapon skills', function()
 
         player:unlockAttachment(xi.item.HARLEQUIN_FRAME)
         player:unlockAttachment(xi.item.HARLEQUIN_HEAD)
-        player:spawnPet(xi.petId.AUTOMATON)
+        player:spawnPet(xi.petId.HARLEQUIN_FRAME)
         automaton = player:getPet()
         assert(automaton, 'the automaton did not spawn')
     end)

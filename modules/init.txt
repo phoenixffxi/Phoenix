@@ -41,19 +41,16 @@
 # YAML - ORDER MATTERS, keep above every other line since any phoenix/* or era/* line also enables that module's data folder
 era/data
 phoenix/data
-
-# Reverts WotG-era changes while ENABLE_WOTG = 0. Remove this line when ENABLE_WOTG = 1.
-era/data/wotg
 era/data/rov
 era/data/soa
 era/data/abyssea
+era/data/wotg
 
 # Sql
 phoenix/sql
 era/sql/rov
 era/sql/abyssea
 era/sql/soa
-era/sql/wotg
 
 # CPP
 custom/cpp/ah_pagination.cpp
