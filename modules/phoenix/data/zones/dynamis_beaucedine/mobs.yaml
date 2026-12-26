@@ -1,7 +1,8 @@
 # Old-school Dynamis spawn layout for dynamis_beaucedine.
-# Regular mobs roll relic armor at very_rare.
+# Regular mobs roll relic armor at rare, then again at ultra_rare, with every job in both slots.
 # The Sep 9 2008 update raised relic armor drop rates.
 # Source: http://www.playonline.com/pcd/verup/ff11us/detail/3668/detail.html
+# Source: http://pekoe1001.blog.shinobi.jp/Category/6/ (kill log, Nov 2008 to Dec 2009)
 
 templates:
 
@@ -191,9 +192,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Avatar_Icon:
     type: [notorious]
@@ -231,9 +232,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Bhuu_Wjato_the_Firepool:
     attributes:
@@ -254,9 +255,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Bordox_Kittyback:
     attributes:
@@ -275,9 +276,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Brewnix_Bittypupils:
     attributes:
@@ -296,9 +297,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Caa_Xaza_the_Madpiercer:
     attributes:
@@ -319,9 +320,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Cobraclaw_Buchzvotch:
     attributes:
@@ -342,9 +343,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Dagourmarche:
     loot:
@@ -397,9 +398,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Deathcaller_Bidfbid:
     attributes:
@@ -420,9 +421,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Drakefeast_Wubmfub:
     attributes:
@@ -443,9 +444,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Draklix_Scalecrust:
     attributes:
@@ -464,9 +465,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Droprix_Granitepalms:
     attributes:
@@ -485,9 +486,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Elvaanlopper_Grokdok:
     attributes:
@@ -508,9 +509,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Fire_Pukis:
     loot:
@@ -541,9 +542,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   GaFho_Venomtouch:
     attributes:
@@ -564,9 +565,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Galkarider_Retzpratz:
     attributes:
@@ -587,9 +588,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Gibberox_Pimplebeak:
     attributes:
@@ -608,9 +609,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   GoTyo_Magenapper:
     attributes:
@@ -631,9 +632,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Goblin_Replica:
     type: [notorious]
@@ -679,9 +680,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   GuNha_Wallstormer:
     attributes:
@@ -702,9 +703,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Guu_Waji_the_Preacher:
     attributes:
@@ -725,9 +726,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Heavymail_Djidzbad:
     attributes:
@@ -748,9 +749,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hee_Mida_the_Meticulous:
     spell_list: null
@@ -772,9 +773,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Humegutter_Adzjbadj:
     attributes:
@@ -795,9 +796,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_Bard:
     type: [notorious]
@@ -813,10 +814,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_Beastmaster:
     type: [notorious]
@@ -832,10 +833,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_Black_Mage:
     type: [notorious]
@@ -851,10 +852,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_Dark_Knight:
     type: [notorious]
@@ -870,10 +871,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_Dragoon:
     type: [notorious]
@@ -889,10 +890,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_Monk:
     type: [notorious]
@@ -908,10 +909,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_Ninja:
     type: [notorious]
@@ -927,10 +928,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_Paladin:
     type: [notorious]
@@ -946,10 +947,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_Ranger:
     type: [notorious]
@@ -965,10 +966,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_Red_Mage:
     type: [notorious]
@@ -984,10 +985,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_Samurai:
     type: [notorious]
@@ -1003,10 +1004,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_Summoner:
     type: [notorious]
@@ -1022,10 +1023,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_Thief:
     type: [notorious]
@@ -1041,10 +1042,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_Warrior:
     type: [notorious]
@@ -1060,10 +1061,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydra_White_Mage:
     type: [notorious]
@@ -1079,10 +1080,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Hydras_Avatar:
     type: [called, notorious]
@@ -1130,9 +1131,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   JiFhu_Infiltrator:
     attributes:
@@ -1153,9 +1154,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   JiKhu_Towercleaver:
     attributes:
@@ -1176,9 +1177,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Knii_Hoqo_the_Bisector:
     attributes:
@@ -1199,9 +1200,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Koo_Saxu_the_Everfast:
     attributes:
@@ -1222,9 +1223,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Kuu_Xuka_the_Nimble:
     attributes:
@@ -1245,9 +1246,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Lockbuster_Zapdjipp:
     attributes:
@@ -1268,9 +1269,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Maa_Zaua_the_Wyrmkeeper:
     attributes:
@@ -1291,9 +1292,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   MiRhe_Whisperblade:
     attributes:
@@ -1314,9 +1315,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Mildaunegeux:
     loot:
@@ -1345,9 +1346,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Moltenox_Stubthumbs:
     attributes:
@@ -1366,9 +1367,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Morblox_Chubbychin:
     attributes:
@@ -1387,9 +1388,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   MuGha_Legionkiller:
     attributes:
@@ -1410,9 +1411,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   NaHya_Floodmaker:
     attributes:
@@ -1433,9 +1434,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Nee_Huxa_the_Judgmental:
     attributes:
@@ -1456,9 +1457,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   NuBhi_Spiraleye:
     attributes:
@@ -1479,9 +1480,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Petro_Pukis:
     loot:
@@ -1522,9 +1523,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Quiebitiel:
     loot:
@@ -1551,9 +1552,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Ruffbix_Jumbolobes:
     attributes:
@@ -1572,9 +1573,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Ryy_Qihi_the_Idolrobber:
     attributes:
@@ -1595,9 +1596,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Serjeant_Tombstone:
     type: [notorious]
@@ -1633,9 +1634,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Skinmask_Ugghfogg:
     attributes:
@@ -1656,9 +1657,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Slinkix_Trufflesniff:
     attributes:
@@ -1677,9 +1678,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   SoGho_Adderhandler:
     attributes:
@@ -1700,9 +1701,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   SoZho_Metalbender:
     attributes:
@@ -1723,9 +1724,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Soo_Jopo_the_Fiendking:
     attributes:
@@ -1746,9 +1747,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Spinalsucker_Galflmall:
     attributes:
@@ -1769,9 +1770,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Swypestix_Tigershins:
     attributes:
@@ -1790,9 +1791,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   TaHyu_Gallanthunter:
     attributes:
@@ -1813,9 +1814,9 @@ templates:
         - chance: very_rare
           item:   vial_of_slime_juice
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Taruroaster_Biggsjig:
     attributes:
@@ -1836,9 +1837,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Tocktix_Thinlids:
     attributes:
@@ -1857,9 +1858,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Ultrasonic_Zeknajak:
     attributes:
@@ -1880,9 +1881,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Alchemist:
     type: [notorious]
@@ -1902,10 +1903,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Ambusher:
     type: [notorious]
@@ -1925,10 +1926,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Amputator:
     type: [notorious]
@@ -1952,10 +1953,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Armorer:
     type: [notorious]
@@ -1975,10 +1976,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Assassin:
     type: [notorious]
@@ -2000,10 +2001,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Backstabber:
     type: [notorious]
@@ -2027,10 +2028,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Beasttender:
     type: [notorious]
@@ -2052,10 +2053,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Bugler:
     type: [notorious]
@@ -2079,10 +2080,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Chanter:
     type: [notorious]
@@ -2104,10 +2105,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Constable:
     type: [notorious]
@@ -2129,10 +2130,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Defender:
     type: [notorious]
@@ -2154,10 +2155,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Dollmaster:
     type: [notorious]
@@ -2181,10 +2182,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Dragontamer:
     type: [notorious]
@@ -2204,10 +2205,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Drakekeeper:
     type: [notorious]
@@ -2229,10 +2230,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Enchanter:
     type: [notorious]
@@ -2252,10 +2253,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Exemplar:
     type: [notorious]
@@ -2277,10 +2278,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Eye:
     loot:
@@ -2312,10 +2313,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Grappler:
     type: [notorious]
@@ -2339,10 +2340,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Gutslasher:
     type: [notorious]
@@ -2366,10 +2367,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Hatamoto:
     type: [notorious]
@@ -2391,10 +2392,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Hawker:
     type: [notorious]
@@ -2418,10 +2419,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Hitman:
     type: [notorious]
@@ -2441,10 +2442,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Impaler:
     type: [notorious]
@@ -2468,10 +2469,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Inciter:
     type: [notorious]
@@ -2493,10 +2494,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Kusa:
     type: [notorious]
@@ -2518,10 +2519,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Liberator:
     type: [notorious]
@@ -2543,10 +2544,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Maestro:
     type: [notorious]
@@ -2566,10 +2567,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Mason:
     type: [notorious]
@@ -2591,10 +2592,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Mesmerizer:
     type: [notorious]
@@ -2618,10 +2619,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Militant:
     type: [notorious]
@@ -2643,10 +2644,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Minstrel:
     type: [notorious]
@@ -2668,10 +2669,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Neckchopper:
     type: [notorious]
@@ -2695,10 +2696,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Necromancer:
     type: [notorious]
@@ -2718,10 +2719,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Ogresoother:
     type: [notorious]
@@ -2743,10 +2744,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Oracle:
     type: [notorious]
@@ -2768,10 +2769,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Partisan:
     type: [notorious]
@@ -2793,10 +2794,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Pathfinder:
     type: [notorious]
@@ -2816,10 +2817,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Persecutor:
     type: [notorious]
@@ -2841,10 +2842,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Pillager:
     type: [notorious]
@@ -2868,10 +2869,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Pitfighter:
     type: [notorious]
@@ -2891,10 +2892,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Predator:
     type: [notorious]
@@ -2918,10 +2919,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Prelate:
     type: [notorious]
@@ -2943,10 +2944,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Priest:
     type: [notorious]
@@ -2968,10 +2969,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Protector:
     type: [notorious]
@@ -2993,10 +2994,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Purloiner:
     type: [notorious]
@@ -3018,10 +3019,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Ronin:
     type: [notorious]
@@ -3041,10 +3042,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Salvager:
     type: [notorious]
@@ -3066,10 +3067,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Sentinel:
     type: [notorious]
@@ -3091,10 +3092,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Shaman:
     type: [notorious]
@@ -3114,10 +3115,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Skirmisher:
     type: [notorious]
@@ -3139,10 +3140,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Smithy:
     type: [notorious]
@@ -3162,10 +3163,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Thaumaturge:
     type: [notorious]
@@ -3187,10 +3188,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Tinkerer:
     type: [notorious]
@@ -3210,10 +3211,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Trooper:
     type: [notorious]
@@ -3237,10 +3238,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Undertaker:
     type: [notorious]
@@ -3262,10 +3263,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Vexer:
     type: [notorious]
@@ -3289,10 +3290,10 @@ templates:
           item:   giant_frozen_head
         - chance: very_rare
           item:   fresh_orc_liver
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Vigilante:
     type: [notorious]
@@ -3314,10 +3315,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Vindicator:
     type: [notorious]
@@ -3339,10 +3340,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   vial_of_slime_juice
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Visionary:
     type: [notorious]
@@ -3364,10 +3365,10 @@ templates:
           item:   pile_of_relic_iron
         - chance: very_rare
           item:   colossal_skull
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguard_Welldigger:
     type: [notorious]
@@ -3387,10 +3388,10 @@ templates:
           item:   sparkling_stone
         - chance: very_rare
           item:   jar_of_goblin_grease
-        - chance: very_rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
-        - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
+        - chance: ultra_rare
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Vanguards_Avatar:
     type: [called, notorious]
@@ -3453,9 +3454,9 @@ templates:
         - chance: very_rare
           item:   jar_of_goblin_grease
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Wind_Pukis:
     loot:
@@ -3486,9 +3487,9 @@ templates:
         - chance: very_rare
           item:   fresh_orc_liver
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Xaa_Chau_the_Roctalon:
     attributes:
@@ -3509,9 +3510,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
   Xhoo_Fuza_the_Sublime:
     attributes:
@@ -3532,9 +3533,9 @@ templates:
         - chance: very_rare
           item:   colossal_skull
         - chance: rare
-          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
         - chance: very_rare
-          one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
+          one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks, mirage_jubbah, commodore_frac, pantin_tobe]
 
 spawns:
 

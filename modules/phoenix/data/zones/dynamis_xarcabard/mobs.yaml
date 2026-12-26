@@ -1,7 +1,9 @@
 # Old-school Dynamis spawn layout for dynamis_xarcabard.
-# Regular mobs roll relic armor at very_rare and the demon NMs roll their piece at uncommon.
+# Regular mobs roll relic armor at rare, then again at ultra_rare, with every job in both slots.
+# The demon NMs roll their piece at uncommon.
 # The Sep 9 2008 update raised relic armor drop rates.
 # Source: http://www.playonline.com/pcd/verup/ff11us/detail/3668/detail.html
+# Source: http://pekoe1001.blog.shinobi.jp/Category/6/ (kill log, Nov 2008 to Dec 2009)
 
 templates:
 
@@ -122,10 +124,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindred_Beastmaster:
     type: [notorious]
@@ -141,10 +143,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindred_Black_Mage:
     type: [notorious]
@@ -160,10 +162,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindred_Dark_Knight:
     type: [notorious]
@@ -179,10 +181,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindred_Dragoon:
     type: [notorious]
@@ -198,10 +200,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindred_Monk:
     type: [notorious]
@@ -217,10 +219,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindred_Ninja:
     type: [notorious]
@@ -236,10 +238,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindred_Paladin:
     type: [notorious]
@@ -255,10 +257,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindred_Ranger:
     type: [notorious]
@@ -274,10 +276,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindred_Red_Mage:
     type: [notorious]
@@ -293,10 +295,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindred_Samurai:
     type: [notorious]
@@ -312,10 +314,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindred_Summoner:
     type: [notorious]
@@ -331,10 +333,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindred_Thief:
     type: [notorious]
@@ -350,10 +352,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindred_Warrior:
     type: [notorious]
@@ -369,10 +371,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindred_White_Mage:
     type: [notorious]
@@ -388,10 +390,10 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
-          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
-        - chance: very_rare
-          one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
+        - chance: ultra_rare
+          one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions, mirage_keffiyeh, commodore_tricorne, pantin_taj]
 
   Kindreds_Avatar:
     type: [called, battlefield, notorious]

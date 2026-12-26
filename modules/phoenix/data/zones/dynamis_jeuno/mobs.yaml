@@ -1,7 +1,8 @@
 # Old-school Dynamis spawn layout for dynamis_jeuno.
-# Regular mobs roll relic armor at very_rare.
+# Regular mobs roll relic armor at rare, then again at ultra_rare, with every job in both slots.
 # The Sep 9 2008 update raised relic armor drop rates.
 # Source: http://www.playonline.com/pcd/verup/ff11us/detail/3668/detail.html
+# Source: http://pekoe1001.blog.shinobi.jp/Category/6/ (kill log, Nov 2008 to Dec 2009)
 
 templates:
 
@@ -24,9 +25,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Bandrix_Rockjaw:
     attributes:
@@ -47,9 +48,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Blazox_Boneybod:
     attributes:
@@ -70,9 +71,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Bootrix_Jaggedelbow:
     attributes:
@@ -93,9 +94,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Buffrix_Eargone:
     attributes:
@@ -116,9 +117,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Cloktix_Longnail:
     attributes:
@@ -139,9 +140,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Distilix_Stickytoes:
     attributes:
@@ -162,9 +163,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Elixmix_Hooknose:
     attributes:
@@ -185,9 +186,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Eremix_Snottynostril:
     attributes:
@@ -208,9 +209,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Gabblox_Magpietongue:
     attributes:
@@ -231,9 +232,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Goblin_Golem:
     loot:
@@ -299,9 +300,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Humnox_Drumbelly:
     attributes:
@@ -322,9 +323,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Jabbrox_Grannyguise:
     attributes:
@@ -345,9 +346,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Jabkix_Pigeonpecs:
     attributes:
@@ -369,9 +370,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Karashix_Swollenskull:
     attributes:
@@ -392,9 +393,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Kikklix_Longlegs:
     attributes:
@@ -415,9 +416,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Lurklox_Dhalmelneck:
     attributes:
@@ -438,9 +439,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Mobpix_Mucousmouth:
     attributes:
@@ -461,9 +462,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Morgmox_Moldnoggin:
     attributes:
@@ -484,9 +485,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Mortilox_Wartpaws:
     attributes:
@@ -507,9 +508,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Prowlox_Barrelbelly:
     attributes:
@@ -530,9 +531,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Rutrix_Hamgams:
     attributes:
@@ -553,9 +554,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Scruffix_Shaggychest:
     attributes:
@@ -576,9 +577,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Slystix_Megapeepers:
     attributes:
@@ -599,9 +600,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Smeltix_Thickhide:
     attributes:
@@ -622,9 +623,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Snypestix_Eaglebeak:
     attributes:
@@ -645,9 +646,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Sparkspox_Sweatbrow:
     attributes:
@@ -668,9 +669,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Ticktox_Beadyeyes:
     attributes:
@@ -691,9 +692,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Trailblix_Goatmug:
     attributes:
@@ -714,9 +715,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Tufflix_Loglimbs:
     attributes:
@@ -737,9 +738,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Tymexox_Ninefingers:
     attributes:
@@ -760,9 +761,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Alchemist:
     type: [notorious]
@@ -784,10 +785,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Ambusher:
     type: [notorious]
@@ -809,10 +810,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Armorer:
     type: [notorious]
@@ -834,10 +835,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Dragontamer:
     type: [notorious]
@@ -859,10 +860,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Enchanter:
     type: [notorious]
@@ -884,10 +885,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Hitman:
     type: [notorious]
@@ -909,10 +910,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Maestro:
     type: [notorious]
@@ -934,10 +935,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Necromancer:
     type: [notorious]
@@ -959,10 +960,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Pathfinder:
     type: [notorious]
@@ -984,10 +985,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Pitfighter:
     type: [notorious]
@@ -1009,10 +1010,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Ronin:
     type: [notorious]
@@ -1034,10 +1035,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Shaman:
     type: [notorious]
@@ -1059,10 +1060,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Smithy:
     type: [notorious]
@@ -1084,10 +1085,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Tinkerer:
     type: [notorious]
@@ -1109,10 +1110,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguard_Welldigger:
     type: [notorious]
@@ -1134,10 +1135,10 @@ templates:
           item:   jar_of_goblin_grease
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
-        - chance: very_rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
-        - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+        - chance: rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
+        - chance: ultra_rare
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Vanguards_Avatar:
     type: [called, notorious]
@@ -1185,9 +1186,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
   Wyrmwix_Snakespecs:
     attributes:
@@ -1208,9 +1209,9 @@ templates:
         - chance: very_rare
           one_of: [relic_shield, relic_staff, relic_horn, relic_bow]
         - chance: rare
-          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
         - chance: very_rare
-          one_of: [pantin_churidars, commodore_gants]
+          one_of: [warriors_mufflers, koga_kyahan, scouts_beret, melee_gloves, clerics_pantaloons, duelists_tights, abyss_flanchard, sorcerers_sabots, assassins_poulaines, bards_slippers, saotome_sune-ate, wyrm_finger_gauntlets, pantin_churidars, commodore_gants]
 
 spawns:
 
