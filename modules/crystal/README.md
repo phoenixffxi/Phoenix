@@ -19,6 +19,37 @@ Monberaux's scene (Upper Jeuno) is only event 10 before the split, and events 10
 completes the mission on 207, so players on clients before the split never got the Mysterious Amulet and the scene
 repeated. With the override, event 10 completes the mission for clients before `20110706_0`.
 
+`lua/cop_one_to_be_feared.lua` & `lua/cop_the_warriors_path.lua`: One to be Feared and The Warrior's Path (Sealion's
+Den), for clients before `20151103_0`. Before the split, the scenes at the airship door play when the player enters the
+battlefield (event 32000), and the scenes after the fight play when they win (event 32001). After it, they are their own
+events: 31 and 33 for One to be Feared, 32 and 34 for The Warrior's Path. Clients before the split don't have those
+four, so the server released them unplayed and both missions stopped at the airship door. With the overrides, the door
+opens the battlefield menu straight away, and winning does what the core does when 33 or 34 ends. A player who already
+won and got stuck touches the airship door to move on.
+
+`lua/cop_dawn.lua`: Dawn's scene after the fight (Empyreal Paradox event 6), for clients before `20110427_0`. Before the
+split, it plays inside the win event 32001. Clients before the split don't have event 6, so the server released it on
+every zone-in and the mission stopped there. With the override, the zone-in after the win goes straight to event 3.
+The zone's cutscenes also needed four actors that the entity map lacked (see `tools/compat/entity_map_hints.py`).
+
+`lua/rotz_the_temple_of_uggalepih.lua` & `lua/rotz_return_to_delkfutts_tower.lua`: The Temple of Uggalepih (Sacrificial
+Chamber), for clients before `20110914_0`, and Return to Delkfutt's Tower (Stellar Fulcrum), for clients before
+`20151103_0`. Before the split, the scenes after the fight play inside the win event 32001. After it, they are zone-in
+events: 7 and 8 for the first, 17 for the second. Clients before the split don't have those, so the server released them
+on every zone-in and neither mission completed. With the overrides, winning completes the mission. A player who already
+won and got stuck gets it a few seconds after zoning in.
+
+`lua/nation_5_2_the_shadow_lord.lua`: rank mission 5-2 of all three nations (Throne Room). The scene at the door (event 6)
+plays inside the battlefield entry event 32000 on clients before `20110914_0`, and the scene after the fight (event 7)
+inside the win event 32001 on clients before `20151103_0`. Those clients don't have the separate events, so the server
+released them: the door never opened the battlefield menu, and the Shadow Fragment was never given. With the override,
+zoning in does what event 6 does when it ends, and a player who has won gets the Shadow Fragment a few seconds after the
+zone reloads. Both also free players who were already stuck.
+
+`lua/sandoria_9_2_the_heir_to_the_light.lua`: San d'Oria 9-2 (Qu'Bia Arena), for clients up to `20160203_0`. Players who
+have seen Trion arrive get a skippable repeat of the scene (event 32005), which those clients don't have. The second wave
+and Trion only appear when the scene ends, so a party of repeat viewers couldn't win. They get the full scene (32004).
+
 `lua/shami_legacy_seals.lua`: Shami's seal trade (Port Jeuno event 321), for clients before `20110510_0`.
 The 2010 event takes one seal type (0 Beastmen's, 1 Kindred's) and the new balance, so a legacy trade must
 hold one of those two seals only. Crests and mixed trades are handed back.
@@ -39,6 +70,24 @@ lowers each of those other crafts one rank and caps its skill at `CRAFT_COMMON_C
 revoked" message (today's line id for each zone is in the override's table). At 600, the 75-era value, that is the
 legacy rule: craftsman down to journeyman. This applies to every player: today's client reads these params differently,
 so its renounce menu doesn't work with this override.
+
+`lua/blu_lb_the_beast_within.lua`: The Beast Within, the Blue Mage limit break (Jade Sepulcher), for clients before
+`20151103_0`. Before the split, the scene after the fight plays inside the win event 32001. After it, it is event 6,
+which gives the reward, so players on clients before the split won without the level cap going up. With the override,
+winning gives it. A player who won before the override has to win again.
+
+`lua/dnc_af3_comeback_queen.lua`: Comeback Queen's ending (Upper Jeuno), for clients up to `20100904_2`. The 2010 event
+10151 plays the whole ending. Today it stops early and events 10208 to 10211 follow, one per zone-in, and the last gives
+the Dancer's Casaque. With the override, finishing 10151 gives it. A player who already got stuck zones into Upper Jeuno
+and talks to Laila.
+
+`lua/sch_a_little_knowledge.lua`: Erlene after A Little Knowledge (The Eldieme Necropolis [S]), for clients up to
+`20100904_2`. They don't have event 47, which teaches Embrava and Kaustra. With the override, Erlene plays the usual
+event 15 instead, and the spells aren't taught.
+
+`lua/apocalypse_nigh.lua`: Apocalypse Nigh's scene after the fight (Empyreal Paradox event 7), for clients before
+`20110427_0`. Before the split, it plays inside the win event 32001, and the server released 7 unplayed on every
+zone-in. With the override, winning gives what comes with 7: the title and the warp to Al'Taieu.
 
 `lua/zones/meriphataud_mountains/npcs/the_holy_crest.lua`: The Holy Crest's Wyvern Egg trade at the Meriphataud
 Mountains ??? (qm1), for clients up to `20100904_2`. Their ??? has no event 56, which the core plays before event 33

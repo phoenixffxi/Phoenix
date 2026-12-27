@@ -6,10 +6,6 @@ npcs:
     status:   disappear
     widescan: false
 
-  17739808: # Harmodios
-    status:   disappear
-    widescan: false
-
   17739861: # Home Point #2
     status:   disappear
     widescan: false

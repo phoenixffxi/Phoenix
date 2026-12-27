@@ -31,10 +31,6 @@ templates:
 
 spawns:
 
-  17612836: # Altedour_I_Tavnazia
-    template: null
-    script:   Altedour_I_Tavnazia
-
   17612840: # Jenglot
     template: null
     script:   Jenglot

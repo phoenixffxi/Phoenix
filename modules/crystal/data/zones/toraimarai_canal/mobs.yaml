@@ -69,10 +69,6 @@ templates:
 
 spawns:
 
-  17469516: # Magic_Sludge
-    template: null
-    script:   Magic_Sludge
-
   17469541: # Scavenger_Crab
     template: null
     script:   Scavenger_Crab

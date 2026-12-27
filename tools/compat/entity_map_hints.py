@@ -7,7 +7,8 @@ finds no index): the same stall as the Home Point note in entity_map_suffix.py.
 
 Each hint below was checked by hand and says why. A hint fills a slot only if today's index is unmapped and no other
 index of today maps to that older index; otherwise it is skipped with a warning, so a better alignment wins and a
-stale hint shows up in the build output. build_maps.sh runs this right after entity_map.py.
+stale hint shows up in the build output. MOVES lists the few pairs where the alignment picked the wrong one of today's
+same-named NPCs. build_maps.sh runs this right after entity_map.py.
 
     python entity_map_hints.py <version> <entity_map.bin in> [<entity_map.bin out>]     (no out = preview only)
     python entity_map_hints.py --suggest <version> <entity_map.bin in>
@@ -42,6 +43,12 @@ HINTS = {
         (32, 0x09D, 0x03F, "Sealions Den cutscene actor, Zilartian"),
         (32, 0x09E, 0x040, "Sealions Den cutscene actor, Zilartian"),
         (36, 0x074, 0x043, "unnamed actor; events 1/32001 in 2010, 1/7 today"),
+        # Empyreal Paradox: Altana and "???" carry the idle event, so without them the client waits before every event in
+        # the zone. All of their work values are in today's blocks. 20110427_0 split event 32001 into 32001, 6 and 7.
+        (36, 0x07A, 0x01F, "Altana; idle event before and after the split"),
+        (36, 0x07B, 0x020, "???; idle event before and after the split"),
+        (36, 0x07C, 0x021, "unnamed actor; events 1/2/3/4/32001 before the split, 1/2/3/4/6/7 after"),
+        (36, 0x078, 0x02E, "unnamed actor; events 2/3/4/5 before the split, 2/3/6 here and 4/5/7 on 0x079 after"),
         (51, 0x29C, 0x278, "unnamed actor; events 22 in 2010, 22 today"),
         (51, 0x2A1, 0x27D, "unnamed actor; events 21 in 2010, 21 today"),
         (51, 0x2A3, 0x27F, "unnamed actor; events 21 in 2010, 21 today"),
@@ -85,6 +92,8 @@ HINTS = {
         (87, 0x262, 0x255, "unnamed actor; events 60/62/78/347 in 2010, 60/62/347 today"),
         (87, 0x26E, 0x261, "unnamed actor; events 60/62/63/77/78/347 in 2010, 60/62/63/77/347 today"),
         (105, 0x215, 0x1E1, "unnamed actor; events 504/505/506/507/508 in 2010, 3/20/21/504/505/506/507/508 today"),
+        (169, 0x04C, 0x071, "Magic Sludge, The Root of the Problem's NM; the mob list was reordered later"),
+        (204, 0x024, 0x049, "Altedour I Tavnazia, the Pieuje's Decision NM; moved to the front of the mob list later"),
         (241, 0x0F3, 0x0E5, "Same NPC, renamed later"),
         (244, 0x09B, 0x091, "unnamed actor; events 10062 in 2010, 10206 today"),
         (244, 0x0C4, 0x0BA, "unnamed actor; events 10136/10151 in 2010, 10136/10208 today"),
@@ -101,6 +110,34 @@ HINTS = {
 
     ],
 }
+
+
+# version -> [(zone, today's index the alignment picked, today's right index, older index, why)]
+MOVES = {
+    "20100904_2": [
+        # Today Harmodios is two NPCs: the shopkeeper (events 430, 491) and a copy shown only in cutscenes (event 490).
+        # The older client's one NPC carries all three events and is the shopkeeper.
+        (235, 0x021, 0x020, 0x01F, "Harmodios; the shopkeeper, not his cutscene copy"),
+    ],
+}
+
+
+def apply_moves(zones, moves):
+    """Give the right index of today the older index that the alignment gave its twin. Returns the pairs moved."""
+    by_zone = dict(zones)
+    moved = 0
+    for zone, wrong, right, old, why in moves:
+        m = by_zone.get(zone)
+        if m is None or max(wrong, right) >= len(m) or m[wrong] != old or m[right] != NONE:
+            print(
+                "zone %3d: move %#05x -> %#05x skipped, already moved or the map changed"
+                % (zone, wrong, right)
+            )
+            continue
+        m[wrong], m[right] = NONE, old
+        moved += 1
+        print("zone %3d: older %#05x moved from today %#05x to %#05x (%s)" % (zone, old, wrong, right, why))
+    return moved
 
 
 def apply_hints(zones, hints):
@@ -209,6 +246,7 @@ def main():
         print("no hints for version %s; map unchanged" % version)
     else:
         print("%d hint(s) applied" % apply_hints(zones, hints))
+    print("%d pair(s) moved" % apply_moves(zones, MOVES.get(version, [])))
     if dst:
         write_map(dst, zones)
         print("wrote", dst)

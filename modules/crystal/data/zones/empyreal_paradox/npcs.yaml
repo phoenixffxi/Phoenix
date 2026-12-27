@@ -58,23 +58,7 @@ npcs:
     status:   disappear
     widescan: false
 
-  16924792: # blank
-    status:   disappear
-    widescan: false
-
   16924793: # blank
-    status:   disappear
-    widescan: false
-
-  16924794: # Altana
-    status:   disappear
-    widescan: false
-
-  16924795: # ???
-    status:   disappear
-    widescan: false
-
-  16924796: # blank
     status:   disappear
     widescan: false
 
