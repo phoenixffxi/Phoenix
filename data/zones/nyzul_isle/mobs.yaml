@@ -100,6 +100,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      mob_mods:
+        always_aggro: 1
 
   Alexander_WTC:
     id:           7087
@@ -245,6 +247,8 @@ templates:
         type: [scripted]
       stats:
         mp: 999
+      mob_mods:
+        always_aggro: 1
 
   Amnaf_blu:
     id:         110
@@ -270,6 +274,8 @@ templates:
         type: [scripted]
       stats:
         mp: 9999
+      mob_mods:
+        always_aggro: 1
 
   Ancient_Goobbue:
     id:         123
@@ -2591,7 +2597,7 @@ templates:
   Heraldic_Imp:
     id:         1933
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
@@ -2751,7 +2757,7 @@ templates:
   Imp:
     id:         2065
     species:    imp
-    spell_list: beastmen_blm
+    spell_list: imp
     skill_list: imp
     attributes:
       combat:
@@ -3721,8 +3727,8 @@ templates:
   Mokka:
     id:         2713
     species:    imp
+    spell_list: imp
     type:       [battlefield]
-    spell_list: beastmen_blm
     skill_list: imp
     attributes:
       combat:
@@ -3743,8 +3749,8 @@ templates:
   Mokke:
     id:         2714
     species:    imp
+    spell_list: imp
     type:       [battlefield]
-    spell_list: beastmen_blm
     skill_list: imp
     attributes:
       combat:
@@ -3765,8 +3771,8 @@ templates:
   Mokku:
     id:         2715
     species:    imp
+    spell_list: imp
     type:       [battlefield]
-    spell_list: beastmen_blm
     skill_list: imp
     attributes:
       combat:
@@ -4877,6 +4883,8 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+      mob_mods:
+        always_aggro: 1
 
   Roc:
     id:         3376
@@ -8375,8 +8383,9 @@ spawns:
     at:       [1.000, 1.000, 1.000]
     level:    [76, 77]
   17092999:
-    script: Adamantoise
-    at:     [1.000, 1.000, 1.000]
+    template: Adamantoise
+    at:       [1.000, 1.000, 1.000]
+    level:    [80, 80]              # Capture needed
   17093000:
     template: Behemoth
     at:       [1.000, 1.000, 1.000]

@@ -1,5 +1,5 @@
 -----------------------------------
--- Mob pools, same as the pools in mob_pools.sql
+-- Mob pools, same as the ids of the templates in data/zones/<zone>/mobs.yaml
 -- Usually used for some custom mobskill effects for NMs
 -----------------------------------
 xi = xi or {}
@@ -11,7 +11,6 @@ xi.mobPool =
     ARMED_GEARS            = 243,  -- Armed Gears Restoral
     ASANBOSAM              = 256,  -- Asanbosam's Blood Drain ignores shadows
     AWZDEI_RIGHT           = 301,  -- Aw'zdei right rotation
-    BUGBEAR_MATMAN         = 562,  -- Used for exdata Soul Plate Test
     CEMETERY_CHERRY        = 671,  -- Specific variant of Entangle
     CERNUNNOS              = 682,  -- Specific variant of Entangle
     CYRANUCE_M_CUTAULEON   = 884,  -- Dread Shriek bonus potency
