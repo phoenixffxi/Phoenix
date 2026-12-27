@@ -10,11 +10,14 @@ file and adds `crystal/cpp`. A new file in `phoenix/cpp` has to be added to that
 
 ## Legacy client events
 
-`lua/cop_rites_of_life.lua`: Changes how The Rites of Life begins. The 2010 PS2 client always ends the CoP 
-intro (Lower Delkfutt's Tower event 22) with option 0, which the core script reads as "skipped the rest" and never 
-begins the mission. With the override, option 1 still plays the rest of the intro (events 36-39), and any other 
-option begins the mission as event 39 does. This applies to every player: on today's client, skipping the intro 
-begins the mission too.
+`lua/cop_rites_of_life.lua`: Changes how The Rites of Life begins and ends. `20110706_0` split its cutscenes into
+several events. Before the split, the CoP intro (Lower Delkfutt's Tower event 22) always ends with option 0, which the
+core script reads as "skipped the rest" and never begins the mission. With the override, option 1 still plays the rest
+of the intro (events 36-39), and any other option begins the mission as event 39 does. This applies to every player:
+after the split, skipping the intro begins the mission too.
+Monberaux's scene (Upper Jeuno) is only event 10 before the split, and events 10, 206 and 207 after it. The core
+completes the mission on 207, so players on clients before the split never got the Mysterious Amulet and the scene
+repeated. With the override, event 10 completes the mission for clients before `20110706_0`.
 
 `lua/shami_legacy_seals.lua`: Shami's seal trade (Port Jeuno event 321), for clients before `20110510_0`.
 The 2010 event takes one seal type (0 Beastmen's, 1 Kindred's) and the new balance, so a legacy trade must
