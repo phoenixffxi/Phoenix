@@ -111,7 +111,7 @@ describe('Phoenix Assault Limits', function()
         it('turns a Private First Class instance away at the Runic Seal', function()
             local player = xi.test.world:spawnPlayer({ zone = xi.zone.MOUNT_ZHAYOLM })
             local seal   = player.entities:get('_1p3')
-            player:setLocalVar('INSTANCE_ID', xi.assault.instance.LEBROS_SUPPLIES)
+            player:getData().requestedInstance = { zoneID = xi.zone.LEBROS_CAVERN, name = 'lebros_supplies' }
 
             assert(xi.instance.onEventUpdate(player, 0, 0, seal) == false, 'the instance entry went ahead')
             player.assert:hasLocalVar('INSTANCE_REQUESTED', 0)
