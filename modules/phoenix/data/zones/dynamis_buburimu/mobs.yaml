@@ -1,7 +1,8 @@
 # Old-school Dynamis spawn layout for dynamis_buburimu.
-# Regular mobs roll relic armor at very_rare.
-# The Sep 9 2008 update raised relic armor drop rates.
-# Source: http://www.playonline.com/pcd/verup/ff11us/detail/3668/detail.html
+# Regular mobs roll relic armor in two slots: the original jobs at rare, then BLU, COR and PUP at very_rare.
+# The rates aim for after the Sep 9 2008 update. They are estimates from player logs, with no retail capture.
+# TODO: Add DNC and SCH. One mob could drop both, so they did not share a slot.
+# Research, screenshots and sources: https://gist.github.com/KiplingFFXI/ec2c0c3d0f4f9f23866956b05cccd20b
 
 templates:
 
@@ -961,7 +962,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -980,7 +981,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -999,7 +1000,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1018,7 +1019,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1037,7 +1038,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1056,7 +1057,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1075,7 +1076,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1094,7 +1095,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1113,7 +1114,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1132,7 +1133,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1151,7 +1152,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1170,7 +1171,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1189,7 +1190,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1208,7 +1209,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1227,7 +1228,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1246,7 +1247,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1265,7 +1266,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1284,7 +1285,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1303,7 +1304,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1322,7 +1323,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1341,7 +1342,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1360,7 +1361,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1379,7 +1380,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1398,7 +1399,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1417,7 +1418,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1436,7 +1437,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1455,7 +1456,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1474,7 +1475,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1493,7 +1494,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1512,7 +1513,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1531,7 +1532,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1550,7 +1551,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1569,7 +1570,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1588,7 +1589,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1607,7 +1608,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1626,7 +1627,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1645,7 +1646,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1664,7 +1665,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1683,7 +1684,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1702,7 +1703,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1721,7 +1722,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1740,7 +1741,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1759,7 +1760,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1778,7 +1779,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1797,7 +1798,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1816,7 +1817,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1835,7 +1836,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1854,7 +1855,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1873,7 +1874,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1892,7 +1893,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1911,7 +1912,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1930,7 +1931,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1949,7 +1950,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1968,7 +1969,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -1987,7 +1988,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -2006,7 +2007,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -2025,7 +2026,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -2044,7 +2045,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -2063,7 +2064,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]
@@ -2082,7 +2083,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, assassins_vest, monster_jackcoat, warriors_mufflers, sorcerers_gloves, duelists_gloves, valor_gauntlets, abyss_gauntlets, summoners_bracers, melee_hose, scouts_braccae, saotome_haidate, koga_kyahan, wyrm_greaves]
         - chance: very_rare
           one_of: [pantin_babouches, commodore_gants, mirage_shalwar]

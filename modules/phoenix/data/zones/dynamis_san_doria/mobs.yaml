@@ -1,7 +1,8 @@
 # Old-school Dynamis spawn layout for dynamis_san_doria.
-# Regular mobs roll relic armor at very_rare.
-# The Sep 9 2008 update raised relic armor drop rates.
-# Source: http://www.playonline.com/pcd/verup/ff11us/detail/3668/detail.html
+# Regular mobs roll relic armor in two slots: the original jobs at rare, then BLU, COR and PUP at very_rare.
+# The rates aim for after the Sep 9 2008 update. They are estimates from player logs, with no retail capture.
+# TODO: Add DNC and SCH. One mob could drop both, so they did not share a slot.
+# Research, screenshots and sources: https://gist.github.com/KiplingFFXI/ec2c0c3d0f4f9f23866956b05cccd20b
 
 templates:
 
@@ -112,7 +113,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]
@@ -139,7 +140,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]
@@ -166,7 +167,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]
@@ -193,7 +194,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]
@@ -220,7 +221,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]
@@ -247,7 +248,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]
@@ -274,7 +275,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]
@@ -301,7 +302,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]
@@ -328,7 +329,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]
@@ -355,7 +356,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]
@@ -382,7 +383,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]
@@ -409,7 +410,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]
@@ -436,7 +437,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]
@@ -463,7 +464,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]
@@ -490,7 +491,7 @@ templates:
           item:   fresh_orc_liver
         - chance: very_rare
           one_of: [relic_bhuj, relic_lance, ihintanto, relic_gun]
-        - chance: very_rare
+        - chance: rare
           one_of: [clerics_cap, bards_roundlet, valor_gauntlets, melee_hose, monster_trousers, scouts_braccae, koga_hakama, warriors_calligae, duelists_boots, wyrm_greaves, summoners_pigaches]
         - chance: very_rare
           one_of: [pantin_babouches, mirage_bazubands, commodore_trews]

@@ -1,7 +1,8 @@
 # Old-school Dynamis spawn layout for dynamis_valkurm.
-# Regular mobs roll relic armor at very_rare.
-# The Sep 9 2008 update raised relic armor drop rates.
-# Source: http://www.playonline.com/pcd/verup/ff11us/detail/3668/detail.html
+# Regular mobs roll relic armor in two slots: the original jobs at rare, then BLU, COR and PUP at very_rare.
+# The rates aim for after the Sep 9 2008 update. They are estimates from player logs, with no retail capture.
+# TODO: Add DNC and SCH. One mob could drop both, so they did not share a slot.
+# Research, screenshots and sources: https://gist.github.com/KiplingFFXI/ec2c0c3d0f4f9f23866956b05cccd20b
 
 templates:
 
@@ -287,7 +288,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -306,7 +307,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -325,7 +326,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -344,7 +345,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -363,7 +364,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -382,7 +383,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -401,7 +402,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -420,7 +421,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -439,7 +440,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -458,7 +459,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -477,7 +478,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -496,7 +497,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -515,7 +516,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -534,7 +535,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -553,7 +554,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -572,7 +573,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -591,7 +592,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -610,7 +611,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -629,7 +630,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -648,7 +649,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -667,7 +668,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -686,7 +687,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -705,7 +706,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -724,7 +725,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -743,7 +744,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -762,7 +763,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -781,7 +782,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -800,7 +801,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -819,7 +820,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -838,7 +839,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -857,7 +858,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -876,7 +877,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -895,7 +896,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -914,7 +915,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -933,7 +934,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -952,7 +953,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -971,7 +972,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -990,7 +991,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1009,7 +1010,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1028,7 +1029,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1047,7 +1048,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1066,7 +1067,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1085,7 +1086,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1104,7 +1105,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1123,7 +1124,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1142,7 +1143,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1161,7 +1162,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1180,7 +1181,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1199,7 +1200,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1218,7 +1219,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1237,7 +1238,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1256,7 +1257,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1275,7 +1276,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1294,7 +1295,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1313,7 +1314,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1332,7 +1333,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1351,7 +1352,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1370,7 +1371,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1389,7 +1390,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
@@ -1408,7 +1409,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [assassins_bonnet, monster_helm, scouts_bracers, koga_hakama, wyrm_brais, summoners_spats, warriors_calligae, melee_gaiters, clerics_duckbills, sorcerers_sabots, duelists_boots, valor_leggings, abyss_sollerets, bards_slippers, saotome_sune-ate]
         - chance: very_rare
           one_of: [mirage_charuqs, commodore_trews, pantin_churidars]
