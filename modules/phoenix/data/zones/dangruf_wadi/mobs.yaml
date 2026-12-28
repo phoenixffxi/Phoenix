@@ -238,6 +238,11 @@ templates:
       spawn:
         respawn: 480 # Era dungeon timers
 
+  Wadi_Leech:
+    attributes:
+      spawn:
+        respawn: 480 # Era dungeon timers
+
 spawns:
 
   17559577:
