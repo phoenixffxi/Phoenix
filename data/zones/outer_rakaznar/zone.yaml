@@ -1,9 +1,10 @@
 # yaml-language-server: $schema=../../schemas/zone.schema.json
 
 type: [dungeon]
-misc: [fellow, mazurka, tractor, pet, trust, los_player_block]
+misc: [fellow, mazurka, tractor, pet, trust, los_player_block, no_soultrapper]
 music:
   day:          73
   night:        73
   battle_solo:  57
   battle_party: 57
+weather: adoulin_11

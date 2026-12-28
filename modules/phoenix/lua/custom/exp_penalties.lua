@@ -79,9 +79,11 @@ local penaltyBySize =
 m:addOverride('xi.experiencePoints.calculate', function(member, mob, data)
     local calculationData     = data
     local hasLevelRestriction = member:getStatusEffect(xi.effect.LEVEL_RESTRICTION)
+    -- A Guide Beret match is not the area's own restriction
     if
         cappedZones[member:getZoneID()] and
         hasLevelRestriction and
+        hasLevelRestriction:getSubType() ~= xi.item.GUIDE_BERET and
         member:getMainLvl() < member:getJobLevel(member:getMainJob())
     then
         local actualPartyData = getActualPartyLevel(member, mob, data)

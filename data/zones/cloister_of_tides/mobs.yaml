@@ -7,6 +7,7 @@ templates:
     display_name: Leviathan_Prime
     species:      leviathan
     type:         [notorious, battlefield]
+    skill_list:   avatar_leviathan_tbw
     attributes:
       combat:
         skill: polearm
@@ -27,14 +28,15 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 4000
+        hp: 5300 # TODO: Capture needed, the unkillable phase spoils estimates (4617 to 5620).
+    content: asa
 
   Leviathan_Prime_TBL:
-    id:            4646
-    display_name:  Leviathan_Prime
-    species:       leviathan
-    type:          [notorious, battlefield]
-    skill_list_id: 323
+    id:           4646
+    display_name: Leviathan_Prime
+    species:      leviathan
+    type:         [notorious, battlefield]
+    skill_list:   avatar_leviathan_tbw
     attributes:
       combat:
         skill: polearm
@@ -58,11 +60,11 @@ templates:
         hp: 8000
 
   Leviathan_Prime_TBL_2:
-    id:            4646
-    display_name:  Leviathan_Prime
-    species:       leviathan
-    type:          [notorious, battlefield]
-    skill_list_id: 323
+    id:           4646
+    display_name: Leviathan_Prime
+    species:      leviathan
+    type:         [notorious, battlefield]
+    skill_list:   avatar_leviathan_tbw
     attributes:
       combat:
         skill: polearm
@@ -84,11 +86,13 @@ templates:
         type: [scripted]
 
   Leviathan_Prime_TSTBW:
-    id:            7054
-    display_name:  Leviathan_Prime
-    species:       leviathan
-    type:          [notorious, battlefield]
-    skill_list_id: 1182
+    id:           7054
+    display_name: Leviathan_Prime
+    species:      leviathan
+    type:         [notorious, battlefield]
+    skills:
+      - barracuda_dive
+      - water_ii
     attributes:
       combat:
         skill: polearm
@@ -116,11 +120,11 @@ templates:
         hp: 700
 
   Leviathan_Prime_WTB:
-    id:            2402
-    display_name:  Leviathan_Prime
-    species:       leviathan
-    type:          [notorious, battlefield]
-    skill_list_id: 2028
+    id:           2402
+    display_name: Leviathan_Prime
+    species:      leviathan
+    type:         [notorious, battlefield]
+    skill_list:   avatar_leviathan_wtb
     attributes:
       combat:
         skill: polearm
@@ -159,13 +163,12 @@ templates:
         hp: 25000
 
   Water_Elemental_T:
-    id:            6142
-    display_name:  Water_Elemental
-    species:       water_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 15
-    skill_list_id: 106
+    id:           6142
+    display_name: Water_Elemental
+    species:      water_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   elemental_water
     attributes:
       combat:
         skill: staff

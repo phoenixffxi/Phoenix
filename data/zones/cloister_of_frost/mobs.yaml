@@ -3,10 +3,10 @@
 templates:
 
   Dryad:
-    id:            1126
-    species:       sapling
-    type:          [battlefield]
-    skill_list_id: 216
+    id:         1126
+    species:    sapling
+    type:       [battlefield]
+    skill_list: sapling
     attributes:
       combat:
         skill: scythe
@@ -26,13 +26,12 @@ templates:
         hp: 1960
 
   Ice_Elemental_T:
-    id:            6138
-    display_name:  Ice_Elemental
-    species:       ice_elemental
-    type:          [battlefield]
-    roam:          [scripted]
-    spell_list_id: 14
-    skill_list_id: 103
+    id:           6138
+    display_name: Ice_Elemental
+    species:      ice_elemental
+    type:         [battlefield]
+    roam:         [scripted]
+    spell_list:   elemental_ice
     attributes:
       combat:
         skill: staff
@@ -61,6 +60,7 @@ templates:
     display_name: Shiva_Prime
     species:      shiva
     type:         [notorious, battlefield]
+    skill_list:   avatar_shiva_tbi
     attributes:
       combat:
         skill: great_axe
@@ -81,14 +81,15 @@ templates:
       spawn:
         type: [scripted]
       stats:
-        hp: 4000
+        hp: 5300 # TODO: Capture needed, the unkillable phase spoils estimates (4617 to 5620).
+    content: asa
 
   Shiva_Prime_TBI:
-    id:            4642
-    display_name:  Shiva_Prime
-    species:       shiva
-    type:          [notorious, battlefield]
-    skill_list_id: 319
+    id:           4642
+    display_name: Shiva_Prime
+    species:      shiva
+    type:         [notorious, battlefield]
+    skill_list:   avatar_shiva_tbi
     attributes:
       combat:
         skill: great_axe
@@ -112,11 +113,11 @@ templates:
         hp: 8000
 
   Shiva_Prime_TBI_2:
-    id:            4642
-    display_name:  Shiva_Prime
-    species:       shiva
-    type:          [notorious, battlefield]
-    skill_list_id: 319
+    id:           4642
+    display_name: Shiva_Prime
+    species:      shiva
+    type:         [notorious, battlefield]
+    skill_list:   avatar_shiva_tbi
     attributes:
       combat:
         skill: great_axe
@@ -138,11 +139,13 @@ templates:
         type: [scripted]
 
   Shiva_Prime_TSTBI:
-    id:            7051
-    display_name:  Shiva_Prime
-    species:       shiva
-    type:          [notorious, battlefield]
-    skill_list_id: 1179
+    id:           7051
+    display_name: Shiva_Prime
+    species:      shiva
+    type:         [notorious, battlefield]
+    skills:
+      - axe_kick
+      - blizzard_ii
     attributes:
       combat:
         skill: great_axe
@@ -164,11 +167,11 @@ templates:
         hp: 700
 
   Shiva_Prime_WTB:
-    id:            3607
-    display_name:  Shiva_Prime
-    species:       shiva
-    type:          [notorious, battlefield]
-    skill_list_id: 2025
+    id:           3607
+    display_name: Shiva_Prime
+    species:      shiva
+    type:         [notorious, battlefield]
+    skill_list:   avatar_shiva_wtb
     attributes:
       combat:
         skill: great_axe

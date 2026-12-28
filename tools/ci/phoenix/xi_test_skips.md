@@ -18,8 +18,8 @@ Replaced by `systems/base_stats.lua`.
 
 ### Claim shield
 
-`custom/lua/claim_shield.lua` keeps Sewer Syrup, Xolotl, Citipati, Golden Bat and Valkurm Emperor unkillable and unclaimable for 5 seconds after they spawn.
-Replaced by `jobs/thf/traits/gilfinder.lua`, `systems/event_target.lua` and `systems/spawn_handler.lua`.
+`custom/lua/claim_shield.lua` keeps Sewer Syrup, Xolotl, Citipati, Golden Bat, Valkurm Emperor and Odqan unkillable and unclaimable for 5 seconds after they spawn.
+Replaced by `jobs/thf/traits/gilfinder.lua`, `systems/event_target.lua`, `systems/spawn_handler.lua` and `systems/odqan.lua`.
 
 - `^jobs::thf::traits::Gilfinder::`
 - `^systems::Event target::is not inherited from a mob engaging the player`
@@ -28,6 +28,8 @@ Replaced by `jobs/thf/traits/gilfinder.lua`, `systems/event_target.lua` and `sys
 - `^systems::Spawn Handler::night lottery slot::keeps a killed NM out of the roll until its cooldown ends`
 - `^systems::Spawn Handler::lottery slot::brings the same NM back after it deaggros`
 - `^systems::Spawn Handler::lottery slot::keeps the NM out of the roll until its cooldown ends`
+- `^systems::Odqan::comes back after his timer, only in fog`
+- `^systems::Odqan::stays for a fight when the fog ends and fades after it`
 
 ### Quicksand Caves respawn
 
@@ -38,7 +40,7 @@ Replaced by `systems/spawn_handler.lua`.
 
 ### Chocobo digging
 
-`phoenix/lua/globals/hobbies/chocobo_digging` replaces digging with era rules that have no raised chocobo abilities, and keeps fatigue in account vars.
+`phoenix/lua/globals/hobbies/chocobo_digging` replaces digging with era rules, Burrow and Bore included, and keeps fatigue in account vars.
 Replaced by `systems/chocobo_raising/digging.lua`.
 
 - `^systems::chocobo_raising::Chocobo digging::`
@@ -87,7 +89,7 @@ Replaced by `packets/s2c/0x028_battle2/battle2.lua`.
 
 ### Jug pets
 
-Era jug pets use Sic instead of Ready (`era/lua/globals/pets/jug.lua`).
+Era jug pets use Sic instead of Ready (`era/data/wotg/pets.yaml`).
 Replaced by the Jug Pet Sic case in `packets/s2c/0x028_battle2/battle2.lua`.
 
 - `^packets::s2c::0x028_battle2::BATTLE2::Beastmaster::Jug Pet Ready`
@@ -105,6 +107,20 @@ Phoenix's Dynamis - Jeuno uses the old-school layout.
 Replaced by `systems/pathing/dynamis_jeuno_roam_pathing.lua`, which uses an Armorer from that layout.
 
 - `^systems::pathing::Dynamis - Jeuno roam pathing away from the spawn anchor::roams out via the staircase`
+
+### Assault limits
+
+`phoenix/lua/quests/assault_limits.lua` only opens Private Second Class assaults, and Requiem is a Private First Class one.
+`modules/phoenix/Quests/assault_limits.lua` covers the limit, but nothing replaces the Requiem run itself yet.
+
+- `^systems::instances::Requiem::`
+
+### Sanraku
+
+`phoenix/lua/zones/npc_visibility.lua` hides Sanraku, so he can't take the trade.
+There's nothing to replace this with.
+
+- `^systems::Soultrapper::payout::pays Sanraku's quote in zeni`
 
 ## Era settings
 
@@ -147,6 +163,15 @@ Replaced by `systems/spawn_handler.lua`.
 
 - `^systems::Spawn Handler::scripted spawns::respawns Simurgh after kill within respawn window`
 
+### Fame ranks
+
+`era/lua/data/fame_rank_points.lua` keeps the fame ranks from before February 2014, when rank 3 needed 500 fame.
+The tests give 125 fame, so Nanaa Mihgo and Salim never offer their quests and every later case fails with them.
+There's nothing to replace these with yet.
+
+- `^quests::Quest: Rock Racketeer::`
+- `^quests::Quest: Bait and Switch::`
+
 ### Nightingale and Troubadour
 
 `era/lua/globals/job_utils/bard.lua` drops the instant cast chance and song accuracy that the merits gave from March 2012, and puts their recast reduction back.
@@ -161,6 +186,7 @@ WotG and later content is off on Phoenix, so there's nothing to replace these wi
 
 - `^missions::Wings of the Goddess::`
 - `^missions::A Shantotto Ascension::`
+- `^missions::asa::`
 - `^missions::Seekers of Adoulin::`
 - `^missions::Rhapsodies of Vana'diel::`
 - `^quests::WOTG Nation Quests`
@@ -176,7 +202,12 @@ WotG and later content is off on Phoenix, so there's nothing to replace these wi
 - `^systems::spells::AoE::Accession #sch::`
 - `^systems::spells::AoE::Songs #brd::forces single target with Pianissimo`
 - `^jobs::brd::Bard song abilities::Pianissimo::halves song cast time`
+- `^systems::instances::Light in the Darkness::`
 - `^systems::Job traits::applies the highest rank`
+- `^systems::Job traits::replaces Double Attack with Triple Attack`
+- `^systems::Job traits::replaces Gilfinder with Treasure Hunter`
+- `^systems::Job traits::Job Trait Bonus gifts::do not`
+- `^systems::Soultrapper::refusals::refuses a mob that cannot be photographed`
 - `^systems::TargetFind::Valaineral trust`
 - `^systems::Kid Mithra shops::Macchi Gazlitah::`
 - `^systems::Stable area NPCs::has Palabelle turn away a player outside the CRA`

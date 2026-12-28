@@ -7,6 +7,7 @@ music:
   night:        114
   battle_solo:  101
   battle_party: 103
+weather: base_04
 
 zonelines:
 
@@ -83,7 +84,7 @@ zonelines:
     scale: [1.000, 4.000]
 
 transport:
-  ship: 17207829
+  ship: 17207830
   runs:
     batallia_airship:
       dock:   [0.000, 200.000, 0.000]

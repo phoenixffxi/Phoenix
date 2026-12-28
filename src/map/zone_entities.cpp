@@ -464,25 +464,37 @@ void CZoneEntities::TransportDepart(const uint16 boundary, const xi::ZoneId prev
     {
         if (PCurrentChar->isInTriggerArea(boundary))
         {
+            // Forget the last leg they rode. The new one is saved when they zone aboard.
+            if (PCurrentChar->getCharVar("[transport]departure") != 0)
+            {
+                PCurrentChar->setCharVar("[transport]departure", 0);
+            }
+
             sendTransportEvent(PCurrentChar, prevZoneId, transport);
         }
     }
 }
 
-void CZoneEntities::DisembarkAll()
+void CZoneEntities::DisembarkAll(const std::string_view transport)
 {
     TracyZoneScoped;
 
     FOR_EACH_PAIR_CAST_SECOND(CCharEntity*, PCurrentChar, m_charList)
     {
         // This runs every tick until the zone is empty.
-        // Anyone already watching the event is on their way out, and restarting it would mean they never land.
-        if (PCurrentChar->isNpcLocked())
+        // Anyone watching the event or waiting to zone is on their way out, and restarting it would mean they never land.
+        if (PCurrentChar->isNpcLocked() || PCurrentChar->requestedZoneChange)
         {
             continue;
         }
 
-        sendTransportEvent(PCurrentChar, m_zone->GetID(), "");
+        // Wait until a player who logged in aboard has loaded. Retail waits three seconds.
+        if (!PCurrentChar->PSession->canZoneOut())
+        {
+            continue;
+        }
+
+        sendTransportEvent(PCurrentChar, m_zone->GetID(), transport);
     }
 }
 
@@ -545,9 +557,7 @@ void CZoneEntities::DecreaseZoneCounter(CCharEntity* PChar)
     // Remove pets
     if (PChar->PPet != nullptr)
     {
-        auto* PPet = static_cast<CPetEntity*>(PChar->PPet);
-
-        charutils::BuildingCharPetAbilityTable(PChar, PPet, 0); // blank the pet commands
+        charutils::BuildingCharPetAbilityTable(PChar, nullptr);
 
         if (PChar->PPet->isCharmed)
         {
@@ -556,7 +566,7 @@ void CZoneEntities::DecreaseZoneCounter(CCharEntity* PChar)
         else
         {
             PChar->PPet->status = xi::Status::Disappear;
-            if (static_cast<CPetEntity*>(PChar->PPet)->getPetType() == PET_TYPE::AVATAR)
+            if (static_cast<CPetEntity*>(PChar->PPet)->getPetType() == xi::PetType::Avatar)
             {
                 PChar->setModifier(xi::Mod::AVATAR_PERPETUATION, 0);
             }

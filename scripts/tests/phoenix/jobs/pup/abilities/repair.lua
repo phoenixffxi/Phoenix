@@ -2,6 +2,7 @@
 -- Phoenix version of the jobs/pup/abilities/repair.lua healing case.
 -- era/lua/globals/job_utils/puppetmaster.lua drops Repair's burst heal, so the oil heals through Regen
 -- (10 HP a tick for 30 seconds for a plain Automaton Oil).
+-- Covers: modules/era/lua/globals/job_utils/puppetmaster.lua
 -----------------------------------
 describe('Repair', function()
     it('heals the automaton with an oil at or below the synced level', function()
@@ -18,7 +19,7 @@ describe('Repair', function()
         player.actions:setLevelSync(syncTarget)
         assert(player:getMainLvl() == 20, string.format('expected sync to 20, level=%d', player:getMainLvl()))
 
-        player:spawnPet(xi.petId.AUTOMATON)
+        player:spawnPet(xi.petId.HARLEQUIN_FRAME)
         local pet = player:getPet()
         assert(pet)
 

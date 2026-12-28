@@ -6,10 +6,10 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Cutlass_Scorpion:
-    id:            871
-    display_name:  Cutlass_Scorpion_AC
-    species:       scorpion
-    skill_list_id: 217
+    id:           871
+    display_name: Cutlass_Scorpion_AC
+    species:      scorpion
+    skill_list:   scorpion
     attributes:
       combat:
         skill: scythe

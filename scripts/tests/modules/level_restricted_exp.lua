@@ -1,6 +1,8 @@
 -----------------------------------
 -- Exercises the real EXP calculation and module overrides in an isolated Lua
 -- environment, without changing the running world's modules or EXP tables.
+-- Covers: modules/phoenix/lua/custom/exp_penalties.lua
+-- Covers: modules/era/lua/globals/toau_experience_points.lua
 -----------------------------------
 describe('Module: exp_penalties', function()
     local function constant(value)
@@ -20,6 +22,7 @@ describe('Module: exp_penalties', function()
             mobMod        = xi.mobMod,
             mobDifficulty = xi.mobDifficulty,
             keyItem       = xi.keyItem,
+            item          = xi.item,
             data          = { experiencePoints = { baseTable = {} } },
         }
 
@@ -118,7 +121,7 @@ describe('Module: exp_penalties', function()
                 return self.bonus
             end,
         }
-        member.effects[xi.effect.LEVEL_RESTRICTION] = { getSubPower = constant(0) }
+        member.effects[xi.effect.LEVEL_RESTRICTION] = { getSubPower = constant(0), getSubType = constant(0) }
 
         local mob =
         {
@@ -247,8 +250,17 @@ describe('Module: exp_penalties', function()
         assert(calculate(member, mob, data).exp == 200)
         member.effects[xi.effect.LEVEL_SYNC] = {}
         assert(calculate(member, mob, data).exp == 200)
-        member.effects[xi.effect.LEVEL_RESTRICTION] = { getSubPower = constant(0) }
+        member.effects[xi.effect.LEVEL_RESTRICTION] = { getSubPower = constant(0), getSubType = constant(0) }
         assert(calculate(member, mob, data).exp == 100)
+    end)
+
+    it('leaves a Guide Beret match alone', function()
+        local calculate, member, mob, data = fixture()
+
+        member.zoneId = xi.zone.PSOXJA
+        assert(calculate(member, mob, data).exp == 100)
+        member.effects[xi.effect.LEVEL_RESTRICTION].getSubType = constant(xi.item.GUIDE_BERET)
+        assert(calculate(member, mob, data).exp == 200)
     end)
 
     it('leaves unaffected levels alone', function()

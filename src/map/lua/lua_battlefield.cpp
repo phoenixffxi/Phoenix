@@ -77,7 +77,7 @@ auto CLuaBattlefield::getRemainingTime() -> uint32
 
 auto CLuaBattlefield::getWipeTime() -> uint32
 {
-    return static_cast<uint32>(timer::count_seconds(m_PLuaBattlefield->GetWipeTime() - timer::start_time));
+    return static_cast<uint32>(timer::count_seconds(m_PLuaBattlefield->GetWipeTime()));
 }
 
 auto CLuaBattlefield::getMaxParticipants() -> uint32
@@ -234,7 +234,7 @@ void CLuaBattlefield::setTimeLimit(uint32 seconds)
 
 void CLuaBattlefield::setWipeTime(uint32 seconds)
 {
-    m_PLuaBattlefield->SetWipeTime(timer::start_time + std::chrono::seconds(seconds));
+    m_PLuaBattlefield->SetWipeTime(std::chrono::seconds(seconds));
 }
 
 void CLuaBattlefield::setRecord(const std::string& name, uint32 seconds)
@@ -242,26 +242,37 @@ void CLuaBattlefield::setRecord(const std::string& name, uint32 seconds)
     m_PLuaBattlefield->SetRecord(name, std::chrono::seconds(seconds), m_PLuaBattlefield->GetPlayerCount());
 }
 
-void CLuaBattlefield::setStatus(uint8 status)
+auto CLuaBattlefield::setStatus(uint8 status) -> bool
 {
-    m_PLuaBattlefield->SetStatus(status);
+    return m_PLuaBattlefield->SetStatus(status);
 }
 
-auto CLuaBattlefield::insertEntity(uint16 targid, bool ally, bool inBattlefield) -> CBaseEntity*
+auto CLuaBattlefield::insertEntity(uint16 targid, bool inBattlefield) -> CBaseEntity*
 {
     BATTLEFIELDMOBCONDITION conditions = static_cast<BATTLEFIELDMOBCONDITION>(0);
     ENTITYTYPE              filter     = static_cast<ENTITYTYPE>(0x1F);
 
-    auto* PEntity = ally ? mobutils::InstantiateAlly(targid, m_PLuaBattlefield->GetZoneID()) : m_PLuaBattlefield->GetZone()->GetEntity(targid, filter);
+    auto* PEntity = m_PLuaBattlefield->GetZone()->GetEntity(targid, filter);
 
     if (PEntity)
     {
-        m_PLuaBattlefield->InsertEntity(PEntity, inBattlefield, conditions, ally);
+        m_PLuaBattlefield->InsertEntity(PEntity, inBattlefield, conditions);
         return PEntity;
     }
 
     ShowError("CLuaBattlefield::insertEntity - targid ID %u not found!", targid);
     return nullptr;
+}
+
+auto CLuaBattlefield::insertAlly(const std::string& name) -> CBaseEntity*
+{
+    auto* PAlly = mobutils::InstantiateAlly(m_PLuaBattlefield->GetZoneID(), name);
+    if (PAlly)
+    {
+        m_PLuaBattlefield->InsertEntity(PAlly, true, CONDITION_NONE, true);
+    }
+
+    return PAlly;
 }
 
 auto CLuaBattlefield::cleanup(bool cleanup) -> bool
@@ -271,14 +282,18 @@ auto CLuaBattlefield::cleanup(bool cleanup) -> bool
 
 void CLuaBattlefield::win()
 {
-    m_PLuaBattlefield->SetStatus(static_cast<uint8>(BATTLEFIELD_STATUS_WON));
-    m_PLuaBattlefield->CanCleanup(true);
+    if (m_PLuaBattlefield->SetStatus(static_cast<uint8>(BATTLEFIELD_STATUS_WON)))
+    {
+        m_PLuaBattlefield->CanCleanup(true);
+    }
 }
 
 void CLuaBattlefield::lose()
 {
-    m_PLuaBattlefield->SetStatus(static_cast<uint8>(BATTLEFIELD_STATUS_LOST));
-    m_PLuaBattlefield->CanCleanup(true);
+    if (m_PLuaBattlefield->SetStatus(static_cast<uint8>(BATTLEFIELD_STATUS_LOST)))
+    {
+        m_PLuaBattlefield->CanCleanup(true);
+    }
 }
 
 void CLuaBattlefield::addGroups(const sol::table& groups, bool hasMultipleArenas)
@@ -750,6 +765,7 @@ void CLuaBattlefield::Register()
     SOL_REGISTER("setRecord", CLuaBattlefield::setRecord);
     SOL_REGISTER("setStatus", CLuaBattlefield::setStatus);
     SOL_REGISTER("insertEntity", CLuaBattlefield::insertEntity);
+    SOL_REGISTER("insertAlly", CLuaBattlefield::insertAlly);
     SOL_REGISTER("cleanup", CLuaBattlefield::cleanup);
     SOL_REGISTER("win", CLuaBattlefield::win);
     SOL_REGISTER("lose", CLuaBattlefield::lose);

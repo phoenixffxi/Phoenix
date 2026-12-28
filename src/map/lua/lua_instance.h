@@ -22,6 +22,7 @@
 #pragma once
 
 #include "common/cbasetypes.h"
+#include "data/enums/zone.h"
 
 #include <sol/forward.hpp>
 
@@ -46,10 +47,9 @@ public:
 
     friend auto operator<<(std::ostream& out, const CLuaInstance& instance) -> std::ostream&;
 
-    auto getID() -> uint16;
     auto getName() -> const std::string&;
     auto getZone() -> CLuaZone;
-    auto getEntranceZoneID() -> uint32;
+    auto getEntranceZoneID() -> xi::ZoneId;
     auto getAllies() -> sol::table;
     auto getChars() -> sol::table;
     auto getMobs() -> sol::table;
@@ -78,7 +78,7 @@ public:
     void complete();
     auto completed() -> bool;
 
-    auto insertAlly(uint32 groupid) -> CBaseEntity*;
+    auto insertAlly(const std::string& name) -> CBaseEntity*;
     auto insertDynamicEntity(sol::table table) -> CBaseEntity*;
 
     auto operator==(const CLuaInstance& other) const -> bool

@@ -7,6 +7,7 @@ music:
   night:        118
   battle_solo:  101
   battle_party: 103
+weather: base_08
 
 zonelines:
 
@@ -47,7 +48,7 @@ zonelines:
     scale: [1.000, 4.000]
 
 transport:
-  ship: 17228357
+  ship: 17228358
   runs:
     rolanberry_airship:
       dock:   [0.000, 200.000, 0.000]

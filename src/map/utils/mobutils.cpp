@@ -27,6 +27,8 @@
 #include "ai/ai_container.h"
 #include "battleutils.h"
 #include "data/enums/mob_mod.h"
+#include "data/enums/mob_skill_list.h"
+#include "data/loader.h"
 #include "grades.h"
 #include "instance.h"
 #include "items/item_weapon.h"
@@ -37,8 +39,11 @@
 #include "status_effect_container.h"
 #include "trait.h"
 #include "utils/dataset_loader.h"
+#include "utils/itemutils.h"
 #include "zone_entities.h"
 #include "zoneutils.h"
+
+#include <deque>
 
 namespace mobutils
 {
@@ -46,12 +51,71 @@ namespace mobutils
 namespace
 {
 
-ModsMap_t mobPoolModsList;
-ModsMap_t mobSpawnModsList;
-
 using EcosystemsDataset = xi::data::datasets::ecosystems::Dataset;
 
 HashMap<uint16, SpeciesInfo> speciesData;
+
+HashMap<xi::ZoneId, HashMap<std::string, MobTemplate>> templates;
+
+// Loot names items, so it resolves here, after the item table loads.
+auto buildDropList(const xi::ZoneId zoneId, const xi::data::MobTemplateData& mobTemplate) -> const DropList_t*
+{
+    // every mob holds a pointer, so a deque keeps the earlier entries put
+    static std::deque<DropList_t> ownedDropLists;
+
+    const auto& loot = mobTemplate.Loot;
+    if (loot.empty())
+    {
+        return nullptr;
+    }
+
+    const auto resolve = [&](const std::string& name) -> uint16
+    {
+        if (name == "nothing")
+        {
+            return 0;
+        }
+
+        const auto itemId = xi::items::lookupIdByName(name);
+        if (!itemId)
+        {
+            ShowCriticalFmt("buildDropList: template '{}' in zone {} names unknown or ambiguous item '{}'", mobTemplate.Name, static_cast<uint32>(zoneId), name);
+            std::exit(-1);
+        }
+
+        return *itemId;
+    };
+
+    DropList_t dropList;
+
+    for (const auto& roll : loot.Drops)
+    {
+        if (roll.OneOf.empty())
+        {
+            dropList.Items.emplace_back(DROP_NORMAL, resolve(roll.Item), roll.Chance);
+            continue;
+        }
+
+        auto& group = dropList.Groups.emplace_back(roll.Chance);
+        for (const auto& [name, weight] : roll.OneOf)
+        {
+            group.Items.emplace_back(DROP_GROUPED, resolve(name), weight);
+        }
+    }
+
+    for (const auto& name : loot.Steal)
+    {
+        dropList.Items.emplace_back(DROP_STEAL, resolve(name), 0);
+    }
+
+    // Despoil keeps its weights, though the engine picks uniformly.
+    for (const auto& [name, weight] : loot.Despoil)
+    {
+        dropList.Items.emplace_back(DROP_DESPOIL, resolve(name), weight);
+    }
+
+    return &ownedDropLists.emplace_back(std::move(dropList));
+}
 
 } // namespace
 
@@ -84,13 +148,7 @@ void LoadSpeciesData()
     }
 }
 
-void ApplySpecies(CMobEntity* PMob)
-{
-    ApplySpecies(PMob, GetSpeciesData(PMob->m_Species).MobAttributes);
-}
-
 // The attributes arrive already merged, so a caller with more layers than the species applies the whole chain.
-// This writes every field it covers, so a caller reading the same fields from SQL has to assign after it, not before.
 void ApplySpecies(CMobEntity* PMob, const xi::data::MobAttributesData& attributes)
 {
     const auto& species = GetSpeciesData(PMob->m_Species);
@@ -145,15 +203,26 @@ void ApplySpecies(CMobEntity* PMob, const xi::data::MobAttributesData& attribute
     PMob->m_TrueDetection = attributes.TrueDetection;
 }
 
-auto GetSpeciesData(const uint16 speciesId) -> const SpeciesInfo&
+auto FindSpeciesData(const uint16 speciesId) -> const SpeciesInfo*
 {
     const auto it = speciesData.find(speciesId);
     if (it == speciesData.end())
     {
+        return nullptr;
+    }
+
+    return &it->second;
+}
+
+auto GetSpeciesData(const uint16 speciesId) -> const SpeciesInfo&
+{
+    const auto* species = FindSpeciesData(speciesId);
+    if (!species)
+    {
         throw std::runtime_error(fmt::format("mobutils::GetSpeciesData: unknown speciesID {}", speciesId));
     }
 
-    return it->second;
+    return *species;
 }
 
 /************************************************************************
@@ -1018,12 +1087,12 @@ void CalculateMobStats(CMobEntity* PMob, bool recover)
         CMobEntity* PPet = static_cast<CMobEntity*>(PMob->PPet);
 
         // give pet spell list
-        PPet->m_SpellListContainer = mobSpellList::GetMobSpellList(PMob->getMobMod(xi::MobMod::PetSpellList));
+        PPet->m_SpellListContainer = mobSpellList::GetMobSpellList(static_cast<xi::MobSpellList>(PMob->getMobMod(xi::MobMod::PetSpellList)));
     }
 
     if (PMob->getMobMod(xi::MobMod::SpellList))
     {
-        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(PMob->getMobMod(xi::MobMod::SpellList));
+        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(static_cast<xi::MobSpellList>(PMob->getMobMod(xi::MobMod::SpellList)));
     }
 
     // cap all stats for mLvl / job
@@ -1356,37 +1425,34 @@ void SetupRoaming(CMobEntity* PMob)
 
 void SetupPetSkills(CMobEntity* PMob)
 {
-    int16 skillListId = 0;
     // same mob can spawn as different species
     // can't set this from the database
-    switch (PMob->m_Species)
+    const auto skillList = [&]
     {
-        case 248: // ifrit
-            skillListId = 715;
-            break;
-        case 255: // titan
-            skillListId = 716;
-            break;
-        case 249: // levi
-            skillListId = 717;
-            break;
-        case 247: // garuda
-            skillListId = 718;
-            break;
-        case 253: // shiva
-            skillListId = 719;
-            break;
-        case 252: // ramuh
-            skillListId = 720;
-            break;
-        case 243: // carbuncle
-            skillListId = 721;
-            break;
-    }
+        switch (PMob->m_Species)
+        {
+            case 248: // ifrit
+                return xi::MobSkillList::MobAvatarIfrit;
+            case 255: // titan
+                return xi::MobSkillList::MobAvatarTitan;
+            case 249: // levi
+                return xi::MobSkillList::MobAvatarLevi;
+            case 247: // garuda
+                return xi::MobSkillList::MobAvatarGaruda;
+            case 253: // shiva
+                return xi::MobSkillList::MobAvatarShiva;
+            case 252: // ramuh
+                return xi::MobSkillList::MobAvatarRamuh;
+            case 243: // carbuncle
+                return xi::MobSkillList::MobAvatarCarbuncle;
+        }
 
-    if (skillListId != 0)
+        return xi::MobSkillList::None;
+    }();
+
+    if (skillList != xi::MobSkillList::None)
     {
-        PMob->setMobMod(xi::MobMod::SkillList, skillListId);
+        PMob->setMobMod(xi::MobMod::SkillList, std::to_underlying(skillList));
     }
 }
 
@@ -1535,13 +1601,18 @@ void GetAvailableSpells(CMobEntity* PMob)
     }
 }
 
-void SetSpellList(CMobEntity* PMob, uint16 spellList)
+void SetSpellList(CMobEntity* PMob, const xi::MobSpellList spellList)
 {
     if (auto* PSpellList = mobSpellList::GetMobSpellList(spellList))
     {
-        PMob->m_SpellListContainer = PSpellList;
-        RecalculateSpellContainer(PMob);
+        SetSpellList(PMob, PSpellList);
     }
+}
+
+void SetSpellList(CMobEntity* PMob, CMobSpellList* PSpellList)
+{
+    PMob->m_SpellListContainer = PSpellList;
+    RecalculateSpellContainer(PMob);
 }
 
 void InitializeMob(CMobEntity* PMob)
@@ -1564,434 +1635,192 @@ void InitializeMob(CMobEntity* PMob)
     }
 }
 
-/*
-Loads up mob mods from the mob_pool_mods table. This will allow you to change
-a mobs regen rate, magic defense, triple attack rate from a table instead of hardcoding it.
-
-Usage:
-
-    Goblin Diggers have a vermin killer trait, so find its poolid and put it in mod_pool_mods table.
-
-Species-wide mods live in data/ecosystems.yaml instead.
-*/
-void LoadSqlModifiers()
+void ApplyTemplate(CMobEntity* PMob, const MobTemplate& mobTemplate, const xi::data::MobAttributesOverrides& spawnAttributes)
 {
-    // load pool mods
-    auto rset = db::preparedStmt("SELECT poolid, modid, value, is_mob_mod "
-                                 "FROM mob_pool_mods");
-    FOR_DB_MULTIPLE_RESULTS(rset)
+    const auto& data = mobTemplate.Data;
+
+    PMob->packetName = data.DisplayName;
+    PMob->m_Type     = data.Type;
+    PMob->m_Species  = static_cast<uint16>(data.Species);
+
+    // Merge the whole chain of attributes:
+    // Ecosystem -> Family -> Species -> Templates -> Spawn
+    auto attributes = GetSpeciesData(PMob->m_Species).MobAttributes;
+    xi::data::applyOverrides(attributes, data.Attributes);
+    xi::data::applyOverrides(attributes, spawnAttributes);
+
+    ApplySpecies(PMob, attributes);
+
+    // The weapon's own defaults are not a mob's, so these are always applied.
+    auto* mainWeapon = static_cast<CItemWeapon*>(PMob->m_Weapons[SLOT_MAIN]);
+    mainWeapon->setMaxHit(1);
+    mainWeapon->setSkillType(attributes.CombatSkill.value_or(xi::SkillType::None));
+    mainWeapon->setDelay(attributes.Delay.value_or(kDefaultMobDelay));
+    mainWeapon->setBaseDelay(attributes.Delay.value_or(kDefaultMobDelay));
+
+    PMob->m_dmgMult = attributes.DamageMultiplier.value_or(kDefaultMobDamageMultiplier);
+
+    if (attributes.Look)
     {
-        const auto  pool     = rset->get<uint16>("poolid");
-        ModsList_t* poolMods = GetMobPoolMods(pool, true);
-
-        const auto id = rset->get<xi::Mod>("modid");
-
-        auto* mod = new CModifier(id);
-        mod->setModAmount(rset->get<int16>("value"));
-
-        if (rset->get<bool>("is_mob_mod"))
-        {
-            poolMods->mobMods.emplace_back(mod);
-        }
-        else
-        {
-            poolMods->mods.emplace_back(mod);
-        }
-    }
-}
-
-void Cleanup()
-{
-    // Manually delete and clean up pointers
-    for (auto spawnMod : mobSpawnModsList)
-    {
-        if (spawnMod.second)
-        {
-            for (auto mobMods : spawnMod.second->mobMods)
-            {
-                destroy(mobMods);
-            }
-
-            for (auto mods : spawnMod.second->mods)
-            {
-                destroy(mods);
-            }
-            destroy(spawnMod.second);
-        }
-    }
-    mobSpawnModsList.clear();
-
-    for (auto mobPoolMods : mobPoolModsList)
-    {
-        if (mobPoolMods.second)
-        {
-            for (auto mobMods : mobPoolMods.second->mobMods)
-            {
-                destroy(mobMods);
-            }
-
-            for (auto mods : mobPoolMods.second->mods)
-            {
-                destroy(mods);
-            }
-            destroy(mobPoolMods.second);
-        }
-    }
-    mobPoolModsList.clear();
-}
-
-auto GetMobPoolMods(uint32 poolId, bool create) -> ModsList_t*
-{
-    if (mobPoolModsList[poolId])
-    {
-        return mobPoolModsList[poolId];
+        PMob->look = look_t(attributes.Look->data());
     }
 
-    if (create)
+    PMob->HPmodifier = attributes.Stats.HP;
+    PMob->MPmodifier = attributes.Stats.MP;
+
+    PMob->m_RespawnTime = std::chrono::seconds(attributes.Respawn.value_or(0));
+    PMob->m_SpawnType   = attributes.SpawnType.value_or(xi::SpawnType::Normal);
+
+    if (attributes.SpawnWindow)
     {
-        // create new one
-        ModsList_t* mods = new ModsList_t;
-        mods->id         = poolId;
-
-        mobPoolModsList[poolId] = mods;
-
-        return mods;
+        PMob->setSpawnWindow(attributes.SpawnWindow->first, attributes.SpawnWindow->second);
     }
 
-    return nullptr;
-}
+    PMob->m_name_prefix = attributes.NamePrefix.value_or(0);
+    PMob->loc.p.moving  = attributes.Moving.value_or(0);
 
-auto GetMobSpawnMods(uint32 mobId, bool create) -> ModsList_t*
-{
-    if (mobSpawnModsList[mobId])
+    PMob->m_flags      = static_cast<xi::EntityFlags>(attributes.EntityFlags.value_or(0));
+    PMob->animation    = attributes.Animation.value_or(xi::Animation::None);
+    PMob->animationsub = attributes.AnimationSub.value_or(0);
+    if (PMob->animationsub != 0)
     {
-        return mobSpawnModsList[mobId];
+        PMob->setMobMod(xi::MobMod::SpawnAnimationsub, PMob->animationsub);
     }
 
-    if (create)
+    PMob->m_DropList           = mobTemplate.Loot;
+    PMob->m_SpellListContainer = mobTemplate.Spells;
+    if (!PMob->m_SpellListContainer)
     {
-        // create new one
-        ModsList_t* mods = new ModsList_t;
-        mods->id         = mobId;
-
-        mobSpawnModsList[mobId] = mods;
-
-        return mods;
+        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(data.SpellList);
     }
 
-    return nullptr;
-}
+    PMob->m_Pool  = data.Id;
+    PMob->m_Title = data.Title;
 
-void AddSqlModifiers(CMobEntity* PMob)
-{
-    // find my species mods
-    const auto& speciesAttributes = GetSpeciesData(PMob->m_Species).MobAttributes;
+    PMob->allegiance      = data.Allegiance;
+    PMob->namevis         = static_cast<xi::NameVis>(attributes.NameVis.value_or(0));
+    PMob->modelHitboxSize = std::max<float>(0.0f, attributes.Hitbox.value_or(0) / 10.0f);
+    PMob->modelSize       = attributes.ModelSize.value_or(0);
 
-    for (const auto& [id, value] : speciesAttributes.Mods)
+    PMob->m_roamFlags    = data.RoamFlags;
+    PMob->m_MobSkillList = data.SkillList;
+
+    // must be here first to define mobmods
+    InitializeMob(PMob);
+
+    for (const auto& [id, value] : attributes.Mods)
     {
         PMob->addModifier(id, value);
     }
 
-    for (const auto& [id, value] : speciesAttributes.MobMods)
+    for (const auto& [id, value] : attributes.MobMods)
     {
         PMob->setMobMod(id, value);
     }
+}
 
-    // find my pools mods
-    ModsList_t* PPoolMods = GetMobPoolMods(PMob->m_Pool);
-
-    if (PPoolMods != nullptr)
+void LoadTemplates(const xi::ZoneId zoneId, HashMap<std::string, xi::data::MobTemplateData> zoneTemplates)
+{
+    auto [entry, inserted] = templates.try_emplace(zoneId);
+    if (!inserted)
     {
-        // add them
-        for (auto& mod : PPoolMods->mods)
-        {
-            PMob->addModifier(mod->getModID(), mod->getModAmount());
-        }
-
-        for (auto& mobMod : PPoolMods->mobMods)
-        {
-            PMob->setMobMod(static_cast<xi::MobMod>(mobMod->getModID()), mobMod->getModAmount());
-        }
+        return;
     }
 
-    // find my IDs mods
-    ModsList_t* PSpawnMods = GetMobSpawnMods(PMob->id);
-
-    if (PSpawnMods != nullptr)
+    for (auto& [name, data] : zoneTemplates)
     {
-        // add them
-        for (auto& mod : PSpawnMods->mods)
+        // a template with its own skills gets a list ID
+        if (!data.Skills.empty())
         {
-            PMob->addModifier(mod->getModID(), mod->getModAmount());
+            data.SkillList = battleutils::AddMobSkillList(data.Skills);
         }
 
-        for (auto& mobMod : PSpawnMods->mobMods)
+        MobTemplate mobTemplate{ .Loot = buildDropList(zoneId, data) };
+        if (!data.Spells.empty())
         {
-            PMob->setMobMod(static_cast<xi::MobMod>(mobMod->getModID()), mobMod->getModAmount());
+            mobTemplate.Spells = mobSpellList::AddMobSpellList(data.Spells);
         }
+
+        mobTemplate.Data = std::move(data);
+        entry->second.emplace(name, std::move(mobTemplate));
     }
 }
 
-auto InstantiateAlly(const uint32 groupid, const xi::ZoneId zoneID, CInstance* instance) -> CMobEntity*
+auto GetTemplates(const xi::ZoneId zoneId) -> const HashMap<std::string, MobTemplate>&
 {
-    CMobEntity* PMob = nullptr;
-
-    const auto rset = db::preparedStmt("SELECT zoneid, mob_groups.name, packet_name, respawntime, "
-                                       "spawntype, dropid, mob_groups.HP, mob_groups.MP, "
-                                       "mob_spawn_points.minLevel, mob_spawn_points.maxLevel, modelid, mJob, "
-                                       "sJob, cmbSkill, cmbDmgMult, cmbDelay, "
-                                       "behavior, links, mobType, immunity, "
-                                       "slash_sdt, pierce_sdt, "
-                                       "h2h_sdt, impact_sdt, magical_sdt, "
-                                       "fire_sdt, ice_sdt, wind_sdt, earth_sdt, lightning_sdt, water_sdt, light_sdt, dark_sdt, "
-                                       "fire_res_rank, ice_res_rank, wind_res_rank, earth_res_rank, lightning_res_rank, water_res_rank, light_res_rank, dark_res_rank, "
-                                       "paralyze_res_rank, bind_res_rank, silence_res_rank, slow_res_rank, poison_res_rank, light_sleep_res_rank, dark_sleep_res_rank, blind_res_rank, stun_res_rank, gravity_res_rank, "
-                                       "mob_pools.speciesid, name_prefix, entityFlags, animationsub, "
-                                       "hasSpellScript, spellList, "
-                                       "mob_groups.poolid, allegiance, namevis, aggro, "
-                                       "mob_pools.skill_list_id, mob_pools.true_detection, "
-                                       "mob_pools.modelSize, mob_pools.modelHitboxSize "
-                                       "FROM mob_groups INNER JOIN mob_spawn_points ON mob_groups.groupid = mob_spawn_points.groupid "
-                                       "INNER JOIN mob_pools ON mob_groups.poolid = mob_pools.poolid "
-                                       "INNER JOIN mob_resistances ON mob_pools.resist_id = mob_resistances.resist_id "
-                                       "WHERE mob_groups.groupid = ? AND mob_groups.zoneid = ?",
-                                       groupid,
-                                       zoneID);
-    FOR_DB_SINGLE_RESULT(rset)
+    // a zone not loaded on this process reads its file on first use; main thread only, since this inserts into templates
+    if (!templates.contains(zoneId))
     {
-        PMob            = new CMobEntity();
-        PMob->PInstance = instance;
-
-        PMob->name.insert(0, rset->get<std::string>("name"));
-        PMob->packetName.insert(0, rset->get<std::string>("packet_name"));
-
-        PMob->m_RespawnTime = std::chrono::seconds(rset->get<uint32>("respawntime"));
-        PMob->m_SpawnType   = rset->get<xi::SpawnType>("spawntype");
-        PMob->m_DropID      = rset->get<uint32>("dropid");
-
-        PMob->HPmodifier = rset->get<uint32>("HP");
-        PMob->MPmodifier = rset->get<uint32>("MP");
-
-        PMob->m_minLevel = rset->get<uint8>("minLevel");
-        PMob->m_maxLevel = rset->get<uint8>("maxLevel");
-
-        uint16 sqlModelID[10];
-        db::extractFromBlob(rset, "modelid", sqlModelID);
-        PMob->look = look_t(sqlModelID);
-
-        PMob->SetMJob(rset->get<uint8>("mJob"));
-        PMob->SetSJob(rset->get<uint8>("sJob"));
-
-        static_cast<CItemWeapon*>(PMob->m_Weapons[SLOT_MAIN])->setMaxHit(1);
-        static_cast<CItemWeapon*>(PMob->m_Weapons[SLOT_MAIN])->setSkillType(rset->get<xi::SkillType>("cmbSkill"));
-        PMob->m_dmgMult = rset->get<uint16>("cmbDmgMult");
-        static_cast<CItemWeapon*>(PMob->m_Weapons[SLOT_MAIN])->setDelay(rset->get<uint16>("cmbDelay"));
-        static_cast<CItemWeapon*>(PMob->m_Weapons[SLOT_MAIN])->setBaseDelay(rset->get<uint16>("cmbDelay"));
-
-        PMob->m_Behavior = rset->get<xi::Behavior>("behavior");
-        PMob->m_Type     = rset->get<xi::MobType>("mobType");
-        PMob->m_Immunity = rset->get<xi::Immunity>("immunity");
-
-        PMob->setModifier(xi::Mod::SLASH_SDT, rset->get<int16>("slash_sdt"));
-        PMob->setModifier(xi::Mod::PIERCE_SDT, rset->get<int16>("pierce_sdt"));
-        PMob->setModifier(xi::Mod::HTH_SDT, rset->get<int16>("h2h_sdt"));
-        PMob->setModifier(xi::Mod::IMPACT_SDT, rset->get<int16>("impact_sdt"));
-
-        PMob->setModifier(xi::Mod::UDMGMAGIC, rset->get<int16>("magical_sdt")); // Modifier 389, base 10000 stored as signed integer. Positives signify less damage.
-
-        PMob->setModifier(xi::Mod::FIRE_SDT, rset->get<int16>("fire_sdt"));         // Modifier 54, base 10000 stored as signed integer. Positives signify less damage.
-        PMob->setModifier(xi::Mod::ICE_SDT, rset->get<int16>("ice_sdt"));           // Modifier 55, base 10000 stored as signed integer. Positives signify less damage.
-        PMob->setModifier(xi::Mod::WIND_SDT, rset->get<int16>("wind_sdt"));         // Modifier 56, base 10000 stored as signed integer. Positives signify less damage.
-        PMob->setModifier(xi::Mod::EARTH_SDT, rset->get<int16>("earth_sdt"));       // Modifier 57, base 10000 stored as signed integer. Positives signify less damage.
-        PMob->setModifier(xi::Mod::THUNDER_SDT, rset->get<int16>("lightning_sdt")); // Modifier 58, base 10000 stored as signed integer. Positives signify less damage.
-        PMob->setModifier(xi::Mod::WATER_SDT, rset->get<int16>("water_sdt"));       // Modifier 59, base 10000 stored as signed integer. Positives signify less damage.
-        PMob->setModifier(xi::Mod::LIGHT_SDT, rset->get<int16>("light_sdt"));       // Modifier 60, base 10000 stored as signed integer. Positives signify less damage.
-        PMob->setModifier(xi::Mod::DARK_SDT, rset->get<int16>("dark_sdt"));         // Modifier 61, base 10000 stored as signed integer. Positives signify less damage.
-
-        PMob->setModifier(xi::Mod::FIRE_RES_RANK, rset->get<int8>("fire_res_rank"));
-        PMob->setModifier(xi::Mod::ICE_RES_RANK, rset->get<int8>("ice_res_rank"));
-        PMob->setModifier(xi::Mod::WIND_RES_RANK, rset->get<int8>("wind_res_rank"));
-        PMob->setModifier(xi::Mod::EARTH_RES_RANK, rset->get<int8>("earth_res_rank"));
-        PMob->setModifier(xi::Mod::THUNDER_RES_RANK, rset->get<int8>("lightning_res_rank"));
-        PMob->setModifier(xi::Mod::WATER_RES_RANK, rset->get<int8>("water_res_rank"));
-        PMob->setModifier(xi::Mod::LIGHT_RES_RANK, rset->get<int8>("light_res_rank"));
-        PMob->setModifier(xi::Mod::DARK_RES_RANK, rset->get<int8>("dark_res_rank"));
-
-        PMob->setModifier(xi::Mod::PARALYZE_RES_RANK, rset->get<int8>("paralyze_res_rank"));
-        PMob->setModifier(xi::Mod::BIND_RES_RANK, rset->get<int8>("bind_res_rank"));
-        PMob->setModifier(xi::Mod::SILENCE_RES_RANK, rset->get<int8>("silence_res_rank"));
-        PMob->setModifier(xi::Mod::SLOW_RES_RANK, rset->get<int8>("slow_res_rank"));
-        PMob->setModifier(xi::Mod::POISON_RES_RANK, rset->get<int8>("poison_res_rank"));
-        PMob->setModifier(xi::Mod::LIGHT_SLEEP_RES_RANK, rset->get<int8>("light_sleep_res_rank"));
-        PMob->setModifier(xi::Mod::DARK_SLEEP_RES_RANK, rset->get<int8>("dark_sleep_res_rank"));
-        PMob->setModifier(xi::Mod::BLIND_RES_RANK, rset->get<int8>("blind_res_rank"));
-        PMob->setModifier(xi::Mod::STUN_RES_RANK, rset->get<int8>("stun_res_rank"));
-        PMob->setModifier(xi::Mod::GRAVITY_RES_RANK, rset->get<int8>("gravity_res_rank"));
-
-        PMob->m_Species     = rset->get<uint16>("speciesid");
-        PMob->m_name_prefix = rset->get<uint8>("name_prefix");
-        ApplySpecies(PMob);
-        PMob->setMobMod(xi::MobMod::Charmable, 0); // Allies are never charmable
-        PMob->m_flags = rset->get<xi::EntityFlags>("entityFlags");
-
-        // Special sub animation for Mob (yovra, jailer of love, phuabo)
-        // yovra 1: On top/in the sky, 2: , 3: On top/in the sky
-        // phuabo 1: Underwater, 2: Out of the water, 3: Goes back underwater
-        PMob->animationsub = rset->get<uint32>("animationsub");
-
-        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(rset->get<uint16>("spellList"));
-
-        PMob->m_Pool = rset->get<uint32>("poolid");
-
-        PMob->allegiance      = rset->get<xi::Allegiance>("allegiance");
-        PMob->namevis         = rset->get<xi::NameVis>("namevis");
-        PMob->modelHitboxSize = std::max<float>(0.0f, rset->getOrDefault<float>("modelHitboxSize", 0) / 10.f);
-        PMob->modelSize       = rset->getOrDefault<uint8>("modelSize", 0);
-        PMob->m_Aggro         = rset->get<bool>("aggro");
-        PMob->m_MobSkillList  = rset->get<uint16>("skill_list_id");
-        PMob->m_Link          = rset->get<uint8>("links");
-        PMob->m_TrueDetection = rset->get<bool>("true_detection");
-
-        if (instance)
-        {
-            instance->AssignDynamicTargIDandLongID(PMob);
-            instance->InsertMOB(PMob);
-        }
-        else if (CZone* PZone = zoneutils::GetZone(zoneID))
-        {
-            PZone->GetZoneEntities()->AssignDynamicTargIDandLongID(PMob);
-            PZone->GetZoneEntities()->InsertMOB(PMob);
-        }
-        else
-        {
-            ShowError("Mobutils::InstantiateAlly failed to get zone from zoneutils::GetZone(zoneID)");
-        }
-
-        // Ensure dynamic targid is released on death
-        PMob->m_bReleaseTargIDOnDisappear = true;
-
-        // must be here first to define mobmods
-        mobutils::InitializeMob(PMob);
-
-        luautils::OnEntityLoad(PMob);
-
-        luautils::OnMobInitialize(PMob);
-        if (CZone* PZone = zoneutils::GetZone(zoneID))
-        {
-            PZone->FindPartyForMob(PMob);
-        }
-        luautils::ApplyMixins(PMob);
-        luautils::ApplyZoneMixins(PMob);
-
-        PMob->saveModifiers();
-        PMob->saveMobModifiers();
+        auto mobs = xi::data::loadZoneFile<xi::data::datasets::zones::mobs::Dataset>(zoneId).value_or(xi::data::Mobs{});
+        LoadTemplates(zoneId, std::move(mobs.Templates));
     }
 
-    return PMob;
+    return templates.at(zoneId);
 }
 
-auto InstantiateDynamicMob(const uint32 groupid, const xi::ZoneId groupZoneId, const xi::ZoneId targetZoneId) -> CMobEntity*
+auto GetTemplate(const xi::ZoneId zoneId, const std::string& name) -> const MobTemplate*
 {
-    auto* PMob = new CMobEntity();
-
-    const auto rset = db::preparedStmt("SELECT zoneid, mob_groups.name, packet_name, respawntime, "
-                                       "spawntype, dropid, mob_groups.HP, mob_groups.MP, "
-                                       "modelid, mJob, "
-                                       "sJob, cmbSkill, cmbDmgMult, cmbDelay, "
-                                       "behavior, links, mobType, immunity, "
-                                       "slash_sdt, pierce_sdt, "
-                                       "h2h_sdt, impact_sdt, magical_sdt, fire_sdt, "
-                                       "ice_sdt, wind_sdt, earth_sdt, lightning_sdt, "
-                                       "water_sdt, light_sdt, dark_sdt, fire_res_rank, "
-                                       "ice_res_rank, wind_res_rank, earth_res_rank, lightning_res_rank, "
-                                       "water_res_rank, light_res_rank, dark_res_rank, "
-                                       "mob_pools.speciesid, name_prefix, entityFlags, animationsub, "
-                                       "hasSpellScript, spellList, "
-                                       "mob_groups.poolid, allegiance, namevis, aggro, "
-                                       "mob_pools.modelSize, mob_pools.modelHitboxSize, "
-                                       "mob_pools.skill_list_id, mob_pools.true_detection "
-                                       "FROM mob_groups INNER JOIN mob_pools ON mob_groups.poolid = mob_pools.poolid "
-                                       "INNER JOIN mob_resistances ON mob_pools.resist_id = mob_resistances.resist_id "
-                                       "WHERE mob_groups.groupid = ? AND mob_groups.zoneid = ?",
-                                       groupid,
-                                       groupZoneId);
-    FOR_DB_SINGLE_RESULT(rset)
+    const auto& zoneTemplates = GetTemplates(zoneId);
+    if (const auto found = zoneTemplates.find(name); found != zoneTemplates.end())
     {
-        PMob->name.insert(0, rset->get<std::string>("name"));
-        PMob->packetName.insert(0, rset->get<std::string>("packet_name"));
-
-        PMob->m_RespawnTime = std::chrono::seconds(rset->get<uint32>("respawntime"));
-        PMob->m_SpawnType   = rset->get<xi::SpawnType>("spawntype");
-        PMob->m_DropID      = rset->get<uint32>("dropid");
-
-        PMob->HPmodifier = rset->get<uint32>("HP");
-        PMob->MPmodifier = rset->get<uint32>("MP");
-
-        uint16 sqlModelID[10];
-        db::extractFromBlob(rset, "modelid", sqlModelID);
-        PMob->look = look_t(sqlModelID);
-
-        PMob->SetMJob(rset->get<uint8>("mJob"));
-        PMob->SetSJob(rset->get<uint8>("sJob"));
-
-        static_cast<CItemWeapon*>(PMob->m_Weapons[SLOT_MAIN])->setMaxHit(1);
-        static_cast<CItemWeapon*>(PMob->m_Weapons[SLOT_MAIN])->setSkillType(rset->get<xi::SkillType>("cmbSkill"));
-        PMob->m_dmgMult = rset->get<uint16>("cmbDmgMult");
-        static_cast<CItemWeapon*>(PMob->m_Weapons[SLOT_MAIN])->setDelay(rset->get<uint16>("cmbDelay"));
-        static_cast<CItemWeapon*>(PMob->m_Weapons[SLOT_MAIN])->setBaseDelay(rset->get<uint16>("cmbDelay"));
-
-        PMob->m_Behavior = rset->get<xi::Behavior>("behavior");
-        PMob->m_Type     = rset->get<xi::MobType>("mobType");
-        PMob->m_Immunity = rset->get<xi::Immunity>("immunity");
-
-        PMob->setModifier(xi::Mod::SLASH_SDT, rset->get<int16>("slash_sdt"));
-        PMob->setModifier(xi::Mod::PIERCE_SDT, rset->get<int16>("pierce_sdt"));
-        PMob->setModifier(xi::Mod::HTH_SDT, rset->get<int16>("h2h_sdt"));
-        PMob->setModifier(xi::Mod::IMPACT_SDT, rset->get<int16>("impact_sdt"));
-
-        PMob->setModifier(xi::Mod::UDMGMAGIC, rset->get<int16>("magical_sdt")); // Modifier 389, base 10000 stored as signed integer. Positives signify less damage.
-
-        PMob->setModifier(xi::Mod::FIRE_SDT, rset->get<int16>("fire_sdt"));         // Modifier 54, base 10000 stored as signed integer. Positives signify less damage.
-        PMob->setModifier(xi::Mod::ICE_SDT, rset->get<int16>("ice_sdt"));           // Modifier 55, base 10000 stored as signed integer. Positives signify less damage.
-        PMob->setModifier(xi::Mod::WIND_SDT, rset->get<int16>("wind_sdt"));         // Modifier 56, base 10000 stored as signed integer. Positives signify less damage.
-        PMob->setModifier(xi::Mod::EARTH_SDT, rset->get<int16>("earth_sdt"));       // Modifier 57, base 10000 stored as signed integer. Positives signify less damage.
-        PMob->setModifier(xi::Mod::THUNDER_SDT, rset->get<int16>("lightning_sdt")); // Modifier 58, base 10000 stored as signed integer. Positives signify less damage.
-        PMob->setModifier(xi::Mod::WATER_SDT, rset->get<int16>("water_sdt"));       // Modifier 59, base 10000 stored as signed integer. Positives signify less damage.
-        PMob->setModifier(xi::Mod::LIGHT_SDT, rset->get<int16>("light_sdt"));       // Modifier 60, base 10000 stored as signed integer. Positives signify less damage.
-        PMob->setModifier(xi::Mod::DARK_SDT, rset->get<int16>("dark_sdt"));         // Modifier 61, base 10000 stored as signed integer. Positives signify less damage.
-
-        PMob->setModifier(xi::Mod::FIRE_RES_RANK, rset->get<int8>("fire_res_rank"));
-        PMob->setModifier(xi::Mod::ICE_RES_RANK, rset->get<int8>("ice_res_rank"));
-        PMob->setModifier(xi::Mod::WIND_RES_RANK, rset->get<int8>("wind_res_rank"));
-        PMob->setModifier(xi::Mod::EARTH_RES_RANK, rset->get<int8>("earth_res_rank"));
-        PMob->setModifier(xi::Mod::THUNDER_RES_RANK, rset->get<int8>("lightning_res_rank"));
-        PMob->setModifier(xi::Mod::WATER_RES_RANK, rset->get<int8>("water_res_rank"));
-        PMob->setModifier(xi::Mod::LIGHT_RES_RANK, rset->get<int8>("light_res_rank"));
-        PMob->setModifier(xi::Mod::DARK_RES_RANK, rset->get<int8>("dark_res_rank"));
-
-        PMob->m_Species     = rset->get<uint16>("speciesid");
-        PMob->m_name_prefix = rset->get<uint8>("name_prefix");
-        ApplySpecies(PMob);
-        PMob->m_flags = rset->get<xi::EntityFlags>("entityFlags");
-
-        PMob->animationsub = rset->get<uint32>("animationsub");
-
-        PMob->m_SpellListContainer = mobSpellList::GetMobSpellList(rset->get<uint16>("spellList"));
-
-        PMob->m_Pool = rset->get<uint32>("poolid");
-
-        PMob->allegiance      = rset->get<xi::Allegiance>("allegiance");
-        PMob->namevis         = rset->get<xi::NameVis>("namevis");
-        PMob->modelHitboxSize = std::max<float>(0.0f, rset->getOrDefault<float>("modelHitboxSize", 0) / 10.f);
-        PMob->modelSize       = rset->getOrDefault<uint8>("modelSize", 0);
-        PMob->m_Aggro         = rset->get<bool>("aggro");
-        PMob->m_MobSkillList  = rset->get<uint16>("skill_list_id");
-        PMob->m_Link          = rset->get<uint8>("links");
-        PMob->m_TrueDetection = rset->get<bool>("true_detection");
-
-        mobutils::InitializeMob(PMob);
-        mobutils::AddSqlModifiers(PMob);
+        return &found->second;
     }
+
+    return nullptr;
+}
+
+void RunInitScripts(CMobEntity* PMob)
+{
+    luautils::OnMobInitialize(PMob);
+    PMob->loc.zone->FindPartyForMob(PMob);
+    luautils::ApplyMixins(PMob);
+    luautils::ApplyZoneMixins(PMob);
+
+    PMob->saveModifiers();
+    PMob->saveMobModifiers();
+}
+
+auto InstantiateAlly(const xi::ZoneId zoneId, const std::string& name, CInstance* instance) -> CMobEntity*
+{
+    const auto* mobTemplate = GetTemplate(zoneId, name);
+    if (!mobTemplate || mobTemplate->Data.MaxLevel == 0)
+    {
+        ShowErrorFmt("InstantiateAlly: zone {} has no template '{}', or it has no max level", static_cast<uint16>(zoneId), name);
+        return nullptr;
+    }
+
+    auto* PZone = zoneutils::GetZone(zoneId);
+    if (!PZone)
+    {
+        ShowErrorFmt("InstantiateAlly: zone {} is not loaded", static_cast<uint16>(zoneId));
+        return nullptr;
+    }
+
+    auto* PMob       = new CMobEntity();
+    PMob->PInstance  = instance;
+    PMob->name       = mobTemplate->Data.Name;
+    PMob->m_minLevel = mobTemplate->Data.MinLevel;
+    PMob->m_maxLevel = mobTemplate->Data.MaxLevel;
+
+    ApplyTemplate(PMob, *mobTemplate);
+    PMob->setMobMod(xi::MobMod::Charmable, 0); // Allies are never charmable
+
+    // Ensure dynamic targid is released on death
+    PMob->m_bReleaseTargIDOnDisappear = true;
+
+    if (instance)
+    {
+        instance->AssignDynamicTargIDandLongID(PMob);
+    }
+    else
+    {
+        PZone->GetZoneEntities()->AssignDynamicTargIDandLongID(PMob);
+    }
+
+    PZone->InsertMOB(PMob);
+
+    luautils::OnEntityLoad(PMob);
+    RunInitScripts(PMob);
 
     return PMob;
 }
@@ -2017,7 +1846,7 @@ void WeaknessTrigger(CBaseEntity* PTarget, WeaknessType level)
     // TODO: Weakness Triggers are actually MAGIC_SCHEDULOR + Terror flag...
     action_t action{
         .actorId    = PTarget->id,
-        .actiontype = ActionCategory::MobSkillFinish,
+        .actiontype = xi::ActionCategory::MobSkillFinish,
         .targets    = {
             {
                 .actorId = PTarget->id,

@@ -26,11 +26,11 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Floating_Eye:
-    id:            374
-    display_name:  Bat_Eye
-    species:       ahriman
-    spell_list_id: 11
-    skill_list_id: 4
+    id:           374
+    display_name: Bat_Eye
+    species:      ahriman
+    spell_list:   ahriman
+    skill_list:   ahriman
     attributes:
       combat:
         skill: club
@@ -58,9 +58,9 @@ templates:
         ahriman_wing:            0
 
   Goblin_Furrier:
-    id:            1665
-    species:       goblin
-    skill_list_id: 133
+    id:         1665
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -100,11 +100,48 @@ templates:
         bowl_of_goblin_stew:       0
         goblin_mushpot:            0
 
+  Goblin_Pathfinder:
+    id:         1694
+    species:    goblin
+    skill_list: goblin
+    attributes:
+      combat:
+        skill: axe
+      jobs: [bst, bst]
+      render:
+        look:
+          type:  standard
+          model: 487
+        entity_flags: 131
+        model_size:     1
+        hitbox:        12
+      behaviors:
+        aggressive: true
+        links:      true
+      spawn:
+        respawn: 720
+    loot:
+      drops:
+        - chance: very_rare
+          item:   brass_cuisses
+        - chance: very_rare
+          item:   brass_mask
+        - chance: very_rare
+          item:   brass_finger_gauntlets
+        - chance: very_rare
+          item:   brass_greaves
+      steal: silver_beastcoin
+      despoil:
+        loaf_of_goblin_bread:      0
+        chunk_of_goblin_chocolate: 0
+        bowl_of_goblin_stew:       0
+        goblin_mushpot:            0
+
   Goblin_Shaman:
-    id:            1710
-    species:       goblin
-    spell_list_id: 21
-    skill_list_id: 133
+    id:         1710
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -137,9 +174,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Smithy:
-    id:            1715
-    species:       armored_goblin
-    skill_list_id: 133
+    id:         1715
+    species:    armored_goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -208,6 +245,9 @@ templates:
     attributes:
       spawn:
         respawn: 480 # Era dungeon timers
+
+  Goblins_Bats:
+    content: null # Era Goblin Pathfinder pet
 
   Hecteyes_RP:
     attributes:
@@ -339,15 +379,30 @@ spawns:
     level:    [30, 33]
 
   17457258:
-    template: Goblin_Smithy
+    template: Goblin_Pathfinder
     at:       null
     region:   nw_110
     level:    [32, 36]
+    script:   Goblin_Chaser
+
+  17457259:
+    template: Goblins_Bats
+    at:       [1.000, 1.000, 1.000]
+    region:   null
+    level:    [25, 27]
 
   17457260:
-    template: Goblin_Smithy
+    template: Goblin_Pathfinder
+    at:       null
     region:   nw_110
     level:    [32, 36]
+    script:   Goblin_Chaser
+
+  17457261:
+    template: Goblins_Bats
+    at:       [1.000, 1.000, 1.000]
+    region:   null
+    level:    [25, 27]
 
   17457262:
     template: Goblin_Smithy

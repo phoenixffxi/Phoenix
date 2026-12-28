@@ -1,7 +1,8 @@
 # Old-school Dynamis spawn layout for dynamis_tavnazia.
-# Regular mobs roll relic armor at very_rare.
-# The Sep 9 2008 update raised relic armor drop rates.
-# Source: http://www.playonline.com/pcd/verup/ff11us/detail/3668/detail.html
+# Regular mobs roll relic armor in two slots: the original jobs at rare, then BLU, COR and PUP at very_rare.
+# The rates aim for after the Sep 9 2008 update. They are estimates from player logs, with no retail capture.
+# TODO: Add DNC and SCH. One mob could drop both, so they did not share a slot.
+# Research, screenshots and sources: https://gist.github.com/KiplingFFXI/ec2c0c3d0f4f9f23866956b05cccd20b
 
 templates:
 
@@ -76,12 +77,12 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Nightmare_Antlion:
-    id:            104
-    display_name:  Ambusher_Antlion
-    species:       antlion
-    type:          [notorious]
-    roam:          [ambush]
-    skill_list_id: 357
+    id:           104
+    display_name: Ambusher_Antlion
+    species:      antlion
+    type:         [notorious]
+    roam:         [ambush]
+    skill_list:   ambush_antlion
     attributes:
       combat:
         skill: great_axe
@@ -122,12 +123,11 @@ templates:
       steal: ordelle_bronzepiece
 
   Umbral_Diabolos:
-    id:            1028
-    display_name:  Diabolos_Club
-    species:       diabolos
-    type:          [notorious]
-    spell_list_id: 108
-    skill_list_id: 35
+    id:           1028
+    display_name: Diabolos_Club
+    species:      diabolos
+    type:         [notorious]
+    spells:       [bio_iii, drain, aspir, sleepga_ii, dispelga, blindga, death]
     attributes:
       combat:
         skill: staff
@@ -200,7 +200,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -219,7 +219,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -238,7 +238,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -257,7 +257,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -276,7 +276,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -295,7 +295,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -314,7 +314,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -333,7 +333,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -352,7 +352,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -371,7 +371,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -390,7 +390,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -409,7 +409,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -428,7 +428,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -447,7 +447,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -466,7 +466,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_cyclas, clerics_bliaut, sorcerers_coat, duelists_tabard, abyss_cuirass, bards_justaucorps, saotome_domaru, koga_chainmail, wyrm_mail, summoners_doublet, warriors_cuisses, assassins_culottes, valor_breeches, monster_gaiters, scouts_socks]
         - chance: very_rare
           one_of: [mirage_jubbah, commodore_frac, pantin_tobe]
@@ -512,7 +512,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
@@ -531,7 +531,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
@@ -550,7 +550,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
@@ -569,7 +569,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
@@ -588,7 +588,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
@@ -607,7 +607,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
@@ -626,7 +626,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
@@ -645,7 +645,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
@@ -664,7 +664,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
@@ -683,7 +683,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
@@ -702,7 +702,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
@@ -721,7 +721,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
@@ -740,7 +740,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
@@ -759,7 +759,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]
@@ -778,7 +778,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [melee_crown, sorcerers_petasos, duelists_chapeau, abyss_burgeonet, saotome_kabuto, wyrm_armet, summoners_horn, warriors_lorica, valor_surcoat, scouts_jerkin, clerics_mitts, assassins_armlets, monster_gloves, koga_tekko, bards_cannions]
         - chance: very_rare
           one_of: [mirage_keffiyeh, commodore_tricorne, pantin_taj]

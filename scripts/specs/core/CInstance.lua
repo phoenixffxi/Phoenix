@@ -5,11 +5,6 @@
 local CInstance = {}
 
 ---@nodiscard
----@return integer
-function CInstance:getID()
-end
-
----@nodiscard
 ---@return string
 function CInstance:getName()
 end
@@ -149,9 +144,9 @@ end
 function CInstance:completed()
 end
 
----@param groupid integer
+---@param name string
 ---@return CBaseEntity?
-function CInstance:insertAlly(groupid)
+function CInstance:insertAlly(name)
 end
 
 ---@param entityTable table

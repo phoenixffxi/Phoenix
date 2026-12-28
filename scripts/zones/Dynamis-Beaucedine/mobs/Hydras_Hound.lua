@@ -5,7 +5,11 @@
 ---@type TMobEntity
 local entity = {}
 
-entity.onMobDeath = function(mob, player, optParams)
+entity.onMobEngage = function(mob, target)
+    mob:setMagicCastingEnabled(false)
+    mob:timer(12000, function(mobArg)
+        mobArg:setMagicCastingEnabled(true)
+    end)
 end
 
 return entity

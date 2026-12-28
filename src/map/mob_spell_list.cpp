@@ -19,22 +19,25 @@
 ===========================================================================
 */
 
+#include <common/synchronized.h>
 #include <common/types/hash_map.h>
 
 #include <algorithm>
-#include <cstring>
+#include <deque>
+#include <utility>
 
-#include "lua/luautils.h"
+#include "data/datasets/mob_spell_lists/dataset.h"
+#include "utils/dataset_loader.h"
 
 #include "mob_spell_list.h"
 #include "spell.h"
 
-CMobSpellList::CMobSpellList(Maybe<uint16> listId)
+CMobSpellList::CMobSpellList(Maybe<xi::MobSpellList> listId)
 : m_listId(listId)
 {
 }
 
-auto CMobSpellList::getId() const -> Maybe<uint16>
+auto CMobSpellList::getId() const -> Maybe<xi::MobSpellList>
 {
     return m_listId;
 }
@@ -63,56 +66,54 @@ namespace mobSpellList
 namespace
 {
 
-HashMap<uint16, std::unique_ptr<CMobSpellList>> PMobSpellList;
+HashMap<xi::MobSpellList, std::unique_ptr<CMobSpellList>> PMobSpellList;
+
+Synchronized<std::deque<CMobSpellList>> ownedSpellLists;
 
 } // namespace
 
 // Load list of spells
 void LoadMobSpellList()
 {
-    PMobSpellList[0] = std::make_unique<CMobSpellList>(0); // Add empty spell list for mobSpellListId 0
+    PMobSpellList[xi::MobSpellList::None] = std::make_unique<CMobSpellList>(xi::MobSpellList::None);
 
-    constexpr auto query = db::Query(
-        "SELECT mob_spell_lists.spell_list_id, "
-        "mob_spell_lists.spell_id, "
-        "mob_spell_lists.min_level, "
-        "mob_spell_lists.max_level "
-        "FROM mob_spell_lists "
-        "WHERE spell_list_id < ? "
-        "ORDER BY min_level ASC");
-
-    const auto rset = db::preparedStmt(query, MAX_MOBSPELLLIST_ID);
-    FOR_DB_MULTIPLE_RESULTS(rset)
+    for (const auto& list : xi::data::loadDataset<xi::data::datasets::mob_spell_lists::Dataset>())
     {
-        const auto spellListId = rset->get<uint16>("spell_list_id");
-        const auto spellId     = rset->get<xi::Spell>("spell_id");
-        const auto minLvl      = rset->get<uint16>("min_level");
-        const auto maxLvl      = rset->get<uint16>("max_level");
-
-        if (spell::GetSpell(spellId) == nullptr)
+        auto PSpellList = std::make_unique<CMobSpellList>(list.Id);
+        for (const auto& entry : list.Spells)
         {
-            continue;
+            PSpellList->AddSpell(entry.Spell, entry.MinLevel, entry.MaxLevel);
         }
 
-        if (!PMobSpellList.contains(spellListId))
-        {
-            PMobSpellList.emplace(spellListId, std::make_unique<CMobSpellList>(spellListId));
-        }
-
-        PMobSpellList[spellListId]->AddSpell(spellId, minLvl, maxLvl);
+        PMobSpellList[list.Id] = std::move(PSpellList);
     }
 }
 
 // Get Spell By ID
-auto GetMobSpellList(const uint16 mobSpellListId) -> CMobSpellList*
+auto GetMobSpellList(const xi::MobSpellList mobSpellListId) -> CMobSpellList*
 {
     if (PMobSpellList.contains(mobSpellListId))
     {
         return PMobSpellList[mobSpellListId].get();
     }
 
-    ShowErrorFmt("Mob spell list ID {} does not exist.", mobSpellListId);
+    ShowErrorFmt("Mob spell list ID {} does not exist.", std::to_underlying(mobSpellListId));
     return nullptr;
+}
+
+auto AddMobSpellList(const std::vector<xi::data::MobSpellData>& spells) -> CMobSpellList*
+{
+    CMobSpellList spellList(std::nullopt);
+
+    for (const auto& entry : spells)
+    {
+        spellList.AddSpell(entry.Spell, entry.MinLevel, entry.MaxLevel);
+    }
+
+    return ownedSpellLists.write([&](auto& lists) -> CMobSpellList*
+                                 {
+                                     return &lists.emplace_back(std::move(spellList));
+                                 });
 }
 
 }; // namespace mobSpellList

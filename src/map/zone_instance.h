@@ -34,7 +34,7 @@ public:
 
     DISALLOW_COPY_AND_MOVE(CZoneInstance);
 
-    auto CreateInstance(uint32 instanceid) -> CInstance*;
+    auto CreateInstance(const InstanceRecord& record) -> CInstance*;
 
     auto GetCharByName(const std::string& name) -> CCharEntity* override; // finds the player if exists in zone
     auto GetCharByID(uint32 id) -> CCharEntity* override;
@@ -63,7 +63,7 @@ public:
     void FindPartyForMob(CBaseEntity* PEntity) override; // looking for a party for the monster
 
     void TransportDepart(uint16 boundary, xi::ZoneId prevZoneId, std::string_view transport) override; // ship/boat is leaving, passengers need to be collected
-    void DisembarkAll() override;                                                                      // the voyage zone is between runs, put whoever is still aboard ashore
+    void DisembarkAll(std::string_view transport) override;                                            // the voyage zone is between runs, put whoever is still aboard ashore
 
     void PushPacket(CBaseEntity*, GLOBAL_MESSAGE_TYPE, const std::unique_ptr<CBasicPacket>&) override; // send a global package within the zone
 

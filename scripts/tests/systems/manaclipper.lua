@@ -91,7 +91,7 @@ describe('Manaclipper mobs', function()
         end)
 
         player = xi.test.world:spawnPlayer({ zone = xi.zone.MANACLIPPER })
-        player:gotoZone(xi.zone.WEST_RONFAURE)
+        player:gotoZone(xi.zone.GM_HOME)
         boarding = false
         zone = GetZone(xi.zone.MANACLIPPER)
         assert(zone, 'Manaclipper is not loaded')
@@ -323,7 +323,7 @@ describe('Manaclipper mobs', function()
 
                 if mobId == ID.mob.URAGNITE[1] or mobId == ID.mob.URAGNITE[2] then
                     assert(mob:getAnimationSub() == 4)
-                    assert(mob:getMobMod(xi.mobMod.SKILL_LIST) == 251)
+                    assert(mob:getMobMod(xi.mobMod.SKILL_LIST) == xi.mobSkillList.URAGNITE)
                     assert(mob:getLocalVar('[uragnite]chanceToShell') == 20)
                     assert(mob:hasListener('ROAM_TICK'))
                     assert(mob:hasListener('TAKE_DAMAGE'))
@@ -459,6 +459,7 @@ describe('Manaclipper mobs', function()
         player.entities:moveTo(mobId)
         player:setUnkillable(true)
         player.packets:clear()
+        assert(player:isAlive(), 'the passenger must be alive to draw enmity')
         mob:addEnmity(player, 100, 100)
 
         for _ = 1, 15 do

@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../schemas/zone.schema.json
 
-misc: [fellow, mazurka, tractor, pet, trust]
+misc: [fellow, mazurka, tractor, pet, trust, no_soultrapper]
 music:
   day:          62
   night:        62
   battle_solo:  62
   battle_party: 62
+weather: adoulin_11

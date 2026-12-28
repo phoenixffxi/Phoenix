@@ -6,12 +6,12 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Giant_Grub:
-    id:            6415
-    display_name:  Witchetty_Grub
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list_id: 258
+    id:           6415
+    display_name: Witchetty_Grub
+    species:      worm
+    roam:         [worm]
+    spell_list:   worm
+    skill_list:   worm
     attributes:
       combat:
         skill: scythe
@@ -46,10 +46,10 @@ templates:
         chunk_of_zinc_ore:   0
 
   Goblin_Gambler:
-    id:            1666
-    species:       goblin
-    spell_list_id: 21
-    skill_list_id: 133
+    id:         1666
+    species:    goblin
+    spell_list: beastmen_blm
+    skill_list: goblin
     attributes:
       combat:
         skill: club
@@ -86,10 +86,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Leecher:
-    id:            1683
-    species:       goblin
-    spell_list_id: 20
-    skill_list_id: 133
+    id:         1683
+    species:    goblin
+    spell_list: beastmen_whm
+    skill_list: goblin
     attributes:
       combat:
         skill: staff
@@ -142,9 +142,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Mugger:
-    id:            1690
-    species:       goblin
-    skill_list_id: 133
+    id:         1690
+    species:    goblin
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger

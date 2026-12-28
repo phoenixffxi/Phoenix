@@ -6,10 +6,10 @@ templates:
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Leech:
-    id:            3165
-    display_name:  Poison_Leech
-    species:       leech
-    skill_list_id: 172
+    id:           3165
+    display_name: Poison_Leech
+    species:      leech
+    skill_list:   leech_1
     attributes:
       combat:
         skill: scythe
@@ -35,9 +35,9 @@ templates:
         vial_of_bird_blood:     0
 
   Mouse_Bat:
-    id:            2763
-    species:       bat
-    skill_list_id: 46
+    id:         2763
+    species:    bat
+    skill_list: bat
     attributes:
       combat:
         skill: club
@@ -61,11 +61,11 @@ templates:
         bat_wing: 0
 
   Tunnel_Worm:
-    id:            4053
-    species:       worm
-    roam:          [worm]
-    spell_list_id: 9
-    skill_list_id: 258
+    id:         4053
+    species:    worm
+    roam:       [worm]
+    spell_list: worm
+    skill_list: worm
     attributes:
       combat:
         skill: scythe

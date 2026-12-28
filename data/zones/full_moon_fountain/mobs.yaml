@@ -3,11 +3,12 @@
 templates:
 
   Ace_of_Batons:
-    id:            30
-    species:       batons
-    type:          [notorious, battlefield]
-    spell_list_id: 556
-    skill_list_id: 61
+    id:      30
+    species: batons
+    type:    [notorious, battlefield]
+    # Ace of Batons (BLM) Windurst Mission 9-2
+    spells:     [banishga_iii, stone_iv, flare, drown, stun]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -30,12 +31,13 @@ templates:
           item:   ace_of_batons_card
 
   Ace_of_Batons_Large:
-    id:            7263
-    display_name:  Ace_of_Batons
-    species:       batons
-    type:          [notorious, battlefield]
-    spell_list_id: 556
-    skill_list_id: 61
+    id:           7263
+    display_name: Ace_of_Batons
+    species:      batons
+    type:         [notorious, battlefield]
+    # Ace of Batons (BLM) Windurst Mission 9-2
+    spells:     [banishga_iii, stone_iv, flare, drown, stun]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -58,11 +60,12 @@ templates:
           item:   ace_of_batons_card
 
   Ace_of_Coins:
-    id:            31
-    species:       coins
-    type:          [notorious, battlefield]
-    spell_list_id: 557
-    skill_list_id: 61
+    id:      31
+    species: coins
+    type:    [notorious, battlefield]
+    # Ace of Coins (RDM) Windurst Mission 9-2
+    spells:     [diaga_ii, blink, fire_ii, blizzard_ii, stone_iii, water_ii, bio_ii]
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -85,12 +88,13 @@ templates:
           item:   ace_of_coins_card
 
   Ace_of_Coins_Large:
-    id:            7265
-    display_name:  Ace_of_Coins
-    species:       coins
-    type:          [notorious, battlefield]
-    spell_list_id: 557
-    skill_list_id: 61
+    id:           7265
+    display_name: Ace_of_Coins
+    species:      coins
+    type:         [notorious, battlefield]
+    # Ace of Coins (RDM) Windurst Mission 9-2
+    spells:     [diaga_ii, blink, fire_ii, blizzard_ii, stone_iii, water_ii, bio_ii]
+    skill_list: cardian
     attributes:
       combat:
         skill: club
@@ -113,11 +117,12 @@ templates:
           item:   ace_of_coins_card
 
   Ace_of_Cups:
-    id:            32
-    species:       cups
-    type:          [notorious, battlefield]
-    spell_list_id: 558
-    skill_list_id: 61
+    id:      32
+    species: cups
+    type:    [notorious, battlefield]
+    # Ace of Cups (WHM) Windurst Mission 9-2
+    spells:     [cure_v, paralyna, blindna, silena, holy, dia_ii, diaga_ii, blink, stoneskin]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -140,12 +145,13 @@ templates:
           item:   ace_of_cups_card
 
   Ace_of_Cups_Large:
-    id:            7262
-    display_name:  Ace_of_Cups
-    species:       cups
-    type:          [notorious, battlefield]
-    spell_list_id: 558
-    skill_list_id: 61
+    id:           7262
+    display_name: Ace_of_Cups
+    species:      cups
+    type:         [notorious, battlefield]
+    # Ace of Cups (WHM) Windurst Mission 9-2
+    spells:     [cure_v, paralyna, blindna, silena, holy, dia_ii, diaga_ii, blink, stoneskin]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -168,11 +174,12 @@ templates:
           item:   ace_of_cups_card
 
   Ace_of_Swords:
-    id:            33
-    species:       swords
-    type:          [notorious, battlefield]
-    spell_list_id: 559
-    skill_list_id: 61
+    id:      33
+    species: swords
+    type:    [notorious, battlefield]
+    # Ace of Cups (PLD) Windurst Mission 9-2
+    spells:     [cure_iv, banish_ii, flash]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -195,12 +202,13 @@ templates:
           item:   ace_of_swords_card
 
   Ace_of_Swords_Large:
-    id:            7264
-    display_name:  Ace_of_Swords
-    species:       swords
-    type:          [notorious, battlefield]
-    spell_list_id: 559
-    skill_list_id: 61
+    id:           7264
+    display_name: Ace_of_Swords
+    species:      swords
+    type:         [notorious, battlefield]
+    # Ace of Cups (PLD) Windurst Mission 9-2
+    spells:     [cure_iv, banish_ii, flash]
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -223,11 +231,12 @@ templates:
           item:   ace_of_swords_card
 
   Ajido-Marujido:
-    id:            75
-    species:       tarutaru
-    type:          [battlefield]
-    spell_list_id: 134
-    skill_list_id: 481
+    id:         75
+    species:    tarutaru
+    type:       [battlefield]
+    level:      [75, 75]
+    spell_list: ajido_marujido
+    skill_list: ajido_marujido
     attributes:
       combat:
         skill: club
@@ -252,10 +261,15 @@ templates:
     allegiance: player
 
   Carbuncle_Prime:
-    id:            636
-    species:       carbuncle
-    type:          [notorious, battlefield]
-    skill_list_id: 2031
+    id:      636
+    species: carbuncle
+    type:    [notorious, battlefield]
+    skills:
+      - poison_nails # Waking the Beast, poison_nails
+      - shining_ruby # Waking the Beast, shining_ruby
+      - glittering_ruby # Waking the Beast, glittering_ruby
+      - meteorite # Waking the Beast, meteorite
+      - healing_ruby_ii # Waking the Beast, healing_ruby_ii
     attributes:
       combat:
         skill: scythe
@@ -275,11 +289,380 @@ templates:
       stats:
         hp: 20000
 
+  Clone_of_Flames:
+    id:      8172
+    species: fomor
+    type:    [notorious, battlefield]
+    spells:
+      - fire_iii
+      - fire_iv
+      - virus
+    skill_list: fomor_1
+    attributes:
+      combat:
+        skill: staff
+        delay: 340
+      jobs: [blm, blm]
+      resists:
+        immune_status: [plague]
+      mob_mods:
+        astral_pet_offset: 1
+      render:
+        look:
+          type:  equipped
+          race:  5
+          face:  29
+          head:  4115
+          body:  8211
+          hands: 12307
+          legs:  16403
+          feet:  20499
+          main:  24905
+          sub:   28672
+        entity_flags: 131
+        hitbox:        12
+      behaviors:
+        aggressive: true
+        links:      true
+      mods:
+        regen: 10 # Observed on retail: about 1 percent every 19 seconds.
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 6525
+    content: asa
+
+  Clone_of_Torrents:
+    id:      8173
+    species: fomor
+    type:    [notorious, battlefield]
+    spells:
+      - water_iii
+      - water_iv
+      - waterga_ii
+      - flood
+      - flood_ii
+      - poison_ii
+    skill_list: fomor_1
+    attributes:
+      combat:
+        skill: staff
+        delay: 340
+      jobs: [blm, blm]
+      mob_mods:
+        astral_pet_offset: 1
+      render:
+        look:
+          type:  equipped
+          race:  5
+          face:  29
+          head:  4115
+          body:  8211
+          hands: 12307
+          legs:  16403
+          feet:  20499
+          main:  24901
+          sub:   28672
+        entity_flags: 131
+        hitbox:        12
+      behaviors:
+        aggressive: true
+        links:      true
+      mods:
+        regen: 10 # Observed on retail: about 1 percent every 19 seconds.
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 6525
+    content: asa
+
+  Clone_of_Boulders:
+    id:      8174
+    species: fomor
+    type:    [notorious, battlefield]
+    spells:
+      - stone_iii
+      - stone_iv
+      - stonega_ii
+      - quake
+      - slow_ii
+    skill_list: fomor_1
+    attributes:
+      combat:
+        skill: staff
+        delay: 340
+      jobs: [blm, blm]
+      resists:
+        immune_status: [slow]
+      mob_mods:
+        astral_pet_offset: 1
+      render:
+        look:
+          type:  equipped
+          race:  5
+          face:  29
+          head:  4115
+          body:  8211
+          hands: 12307
+          legs:  16403
+          feet:  20499
+          main:  24907
+          sub:   28672
+        entity_flags: 131
+        hitbox:        12
+      behaviors:
+        aggressive: true
+        links:      true
+      mods:
+        regen: 10 # Observed on retail: about 1 percent every 19 seconds.
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 6525
+    content: asa
+
+  Clone_of_Gusts:
+    id:      8175
+    species: fomor
+    type:    [notorious, battlefield]
+    spells:
+      - aero_iii
+      - aero_iv
+      - silence
+    skill_list: fomor_1
+    attributes:
+      combat:
+        skill: staff
+        delay: 340
+      jobs: [blm, blm]
+      mob_mods:
+        astral_pet_offset: 1
+      render:
+        look:
+          type:  equipped
+          race:  5
+          face:  29
+          head:  4115
+          body:  8211
+          hands: 12307
+          legs:  16403
+          feet:  20499
+          main:  24902
+          sub:   28672
+        entity_flags: 131
+        hitbox:        12
+      behaviors:
+        aggressive: true
+        links:      true
+      mods:
+        regen: 10 # Observed on retail: about 1 percent every 19 seconds.
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 6525
+    content: asa
+
+  Clone_of_Sparks:
+    id:      8176
+    species: fomor
+    type:    [notorious, battlefield]
+    spells:
+      - thunder_iv
+      - thundaga_ii
+      - burst
+      - burst_ii
+      - stun
+    skill_list: fomor_1
+    attributes:
+      combat:
+        skill: staff
+        delay: 340
+      jobs: [blm, blm]
+      resists:
+        immune_status: [stun]
+      mob_mods:
+        astral_pet_offset: 1
+      render:
+        look:
+          type:  equipped
+          race:  5
+          face:  29
+          head:  4115
+          body:  8211
+          hands: 12307
+          legs:  16403
+          feet:  20499
+          main:  24904
+          sub:   28672
+        entity_flags: 131
+        hitbox:        12
+      behaviors:
+        aggressive: true
+        links:      true
+      mods:
+        regen: 10 # Observed on retail: about 1 percent every 19 seconds.
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 6525
+    content: asa
+
+  Clone_of_Glaciers:
+    id:      8177
+    species: fomor
+    type:    [notorious, battlefield]
+    spells:
+      - blizzard_iii
+      - blizzard_iv
+      - blizzaga_ii
+      - freeze
+      - freeze_ii
+      - paralyze_ii
+    skill_list: fomor_1
+    attributes:
+      combat:
+        skill: staff
+        delay: 340
+      jobs: [blm, blm]
+      resists:
+        immune_status: [bind, paralyze]
+      mob_mods:
+        astral_pet_offset: 1
+      render:
+        look:
+          type:  equipped
+          race:  5
+          face:  29
+          head:  4115
+          body:  8211
+          hands: 12307
+          legs:  16403
+          feet:  20499
+          main:  24903
+          sub:   28672
+        entity_flags: 131
+        hitbox:        12
+      behaviors:
+        aggressive: true
+        links:      true
+      mods:
+        regen: 10 # Observed on retail: about 1 percent every 19 seconds.
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 6525
+    content: asa
+
+  Clone_of_Lights:
+    id:      8178
+    species: fomor
+    type:    [notorious, battlefield]
+    spells:
+      - banish_ii
+      - banish_iii
+      - banishga_ii
+      - holy
+      - protect_iv
+      - shell_iv
+      - blindna
+      - erase
+    skill_list: fomor_1
+    attributes:
+      combat:
+        skill: staff
+        delay: 340
+      jobs: [whm, whm]
+      resists:
+        immune_status: [light_sleep]
+      mob_mods:
+        astral_pet_offset: 1
+      render:
+        look:
+          type:  equipped
+          race:  5
+          face:  29
+          head:  4115
+          body:  8211
+          hands: 12307
+          legs:  16403
+          feet:  20499
+          main:  24906
+          sub:   28672
+        entity_flags: 131
+        hitbox:        12
+      behaviors:
+        aggressive: true
+        links:      true
+      mods:
+        regen: 10 # Observed on retail: about 1 percent every 19 seconds.
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 6525
+    content: asa
+
+  Clone_of_Shadows:
+    id:      8179
+    species: fomor
+    type:    [notorious, battlefield]
+    spells:
+      - drain
+      - drain_ii
+      - absorb_int
+      - absorb_mnd
+      - absorb_str
+      - absorb_acc
+      - curse
+      - dispel
+      - dread_spikes
+    skill_list: fomor_1
+    attributes:
+      combat:
+        skill: staff
+        delay: 340
+      jobs: [drk, drk]
+      resists:
+        immune_status: [dark_sleep]
+      mob_mods:
+        astral_pet_offset: 1
+      render:
+        look:
+          type:  equipped
+          race:  5
+          face:  29
+          head:  4115
+          body:  8211
+          hands: 12307
+          legs:  16403
+          feet:  20499
+          main:  24900
+          sub:   28672
+        entity_flags: 131
+        hitbox:        12
+      behaviors:
+        aggressive: true
+        links:      true
+      mods:
+        regen: 10 # Observed on retail: about 1 percent every 19 seconds.
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 6525
+    content: asa
+
   Fenrir_Prime:
-    id:            1322
-    species:       fenrir
-    type:          [notorious, battlefield]
-    skill_list_id: 36
+    id:      1322
+    species: fenrir
+    type:    [notorious, battlefield]
+    skills:
+      - moonlit_charge
+      - crescent_fang
+      - lunar_cry
+      - ecliptic_growl
+      - lunar_roar
+      - eclipse_bite
+      - ecliptic_howl
+      - howling_moon_1
     attributes:
       combat:
         skill: great_axe
@@ -305,11 +688,11 @@ templates:
         mp: 12500
 
   Garuda_Prime_WTB:
-    id:            1473
-    display_name:  Garuda_Prime
-    species:       garuda
-    type:          [notorious, battlefield]
-    skill_list_id: 2026
+    id:           1473
+    display_name: Garuda_Prime
+    species:      garuda
+    type:         [notorious, battlefield]
+    skill_list:   avatar_garuda_wtb
     attributes:
       combat:
         skill: great_axe
@@ -344,11 +727,11 @@ templates:
         hp: 5000
 
   Ifrit_Prime_WTB:
-    id:            2050
-    display_name:  Ifrit_Prime
-    species:       ifrit
-    type:          [notorious, battlefield]
-    skill_list_id: 2013
+    id:           2050
+    display_name: Ifrit_Prime
+    species:      ifrit
+    type:         [notorious, battlefield]
+    skill_list:   avatar_ifrit_wtb
     attributes:
       combat:
         skill: axe
@@ -383,11 +766,11 @@ templates:
         hp: 5000
 
   Leviathan_Prime_WTB:
-    id:            2402
-    display_name:  Leviathan_Prime
-    species:       leviathan
-    type:          [notorious, battlefield]
-    skill_list_id: 2028
+    id:           2402
+    display_name: Leviathan_Prime
+    species:      leviathan
+    type:         [notorious, battlefield]
+    skill_list:   avatar_leviathan_wtb
     attributes:
       combat:
         skill: polearm
@@ -425,12 +808,172 @@ templates:
       stats:
         hp: 5000
 
+  Pet_Prime_Ifrit:
+    id:           8180
+    display_name: Pet_Prime
+    species:      ifrit
+    type:         [battlefield]
+    attributes:
+      jobs: [smn, smn]
+      render:
+        look:
+          type:  standard
+          model: 793
+        entity_flags: 651
+        model_size:     1
+        hitbox:         7
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 5000
+    content: asa
+
+  Pet_Prime_Leviathan:
+    id:           8181
+    display_name: Pet_Prime
+    species:      leviathan
+    type:         [battlefield]
+    attributes:
+      jobs: [smn, smn]
+      render:
+        look:
+          type:  standard
+          model: 795
+        entity_flags: 651
+        model_size:     1
+        hitbox:         7
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 5000
+    content: asa
+
+  Pet_Prime_Titan:
+    id:           8182
+    display_name: Pet_Prime
+    species:      titan
+    type:         [battlefield]
+    attributes:
+      jobs: [smn, smn]
+      render:
+        look:
+          type:  standard
+          model: 794
+        entity_flags: 651
+        model_size:     1
+        hitbox:         7
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 5000
+    content: asa
+
+  Pet_Prime_Garuda:
+    id:           8183
+    display_name: Pet_Prime
+    species:      garuda
+    type:         [battlefield]
+    attributes:
+      jobs: [smn, smn]
+      render:
+        look:
+          type:  standard
+          model: 796
+        entity_flags: 523
+        model_size:     1
+        hitbox:         7
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 5000
+    content: asa
+
+  Pet_Prime_Ramuh:
+    id:           8184
+    display_name: Pet_Prime
+    species:      ramuh
+    type:         [battlefield]
+    attributes:
+      jobs: [smn, smn]
+      render:
+        look:
+          type:  standard
+          model: 798
+        entity_flags: 651
+        model_size:     1
+        hitbox:         7
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 5000
+    content: asa
+
+  Pet_Prime_Shiva:
+    id:           8185
+    display_name: Pet_Prime
+    species:      shiva
+    type:         [battlefield]
+    attributes:
+      jobs: [smn, smn]
+      render:
+        look:
+          type:  standard
+          model: 797
+        entity_flags: 523
+        model_size:     1
+        hitbox:         7
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 5000
+    content: asa
+
+  Pet_Prime_Carbuncle:
+    id:           8186
+    display_name: Pet_Prime
+    species:      carbuncle
+    type:         [battlefield]
+    attributes:
+      jobs: [smn, smn]
+      render:
+        look:
+          type:  standard
+          model: 791
+        entity_flags: 651
+        model_size:     1
+        hitbox:         7
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 5000
+    content: asa
+
+  Pet_Prime_Fenrir:
+    id:           8187
+    display_name: Pet_Prime
+    species:      fenrir
+    type:         [battlefield]
+    attributes:
+      jobs: [smn, smn]
+      render:
+        look:
+          type:  standard
+          model: 792
+        entity_flags: 651
+        model_size:     1
+        hitbox:         7
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 5000
+    content: asa
+
   Ramuh_Prime_WTB:
-    id:            3317
-    display_name:  Ramuh_Prime
-    species:       ramuh
-    type:          [notorious, battlefield]
-    skill_list_id: 2027
+    id:           3317
+    display_name: Ramuh_Prime
+    species:      ramuh
+    type:         [notorious, battlefield]
+    skill_list:   avatar_ramuh_wtb
     attributes:
       combat:
         skill: staff
@@ -467,11 +1010,11 @@ templates:
         hp: 5000
 
   Shiva_Prime_WTB:
-    id:            3607
-    display_name:  Shiva_Prime
-    species:       shiva
-    type:          [notorious, battlefield]
-    skill_list_id: 2025
+    id:           3607
+    display_name: Shiva_Prime
+    species:      shiva
+    type:         [notorious, battlefield]
+    skill_list:   avatar_shiva_wtb
     attributes:
       combat:
         skill: great_axe
@@ -509,10 +1052,10 @@ templates:
         hp: 5000
 
   Tatzlwurm:
-    id:            3851
-    species:       wyvern
-    type:          [battlefield]
-    skill_list_id: 266
+    id:         3851
+    species:    wyvern
+    type:       [battlefield]
+    skill_list: wyvern
     attributes:
       combat:
         skill: scythe
@@ -532,11 +1075,11 @@ templates:
         hp: 5000
 
   Titan_Prime_WTB:
-    id:            3931
-    display_name:  Titan_Prime
-    species:       titan
-    type:          [notorious, battlefield]
-    skill_list_id: 2029
+    id:           3931
+    display_name: Titan_Prime
+    species:      titan
+    type:         [notorious, battlefield]
+    skill_list:   avatar_titan_wtb
     attributes:
       combat:
         skill: great_axe
@@ -574,11 +1117,11 @@ templates:
         hp: 5000
 
   Yali:
-    id:            4462
-    species:       manticore
-    type:          [battlefield]
-    spell_list_id: 135
-    skill_list_id: 179
+    id:         4462
+    species:    manticore
+    type:       [battlefield]
+    spell_list: yali
+    skill_list: manticore
     attributes:
       combat:
         skill: scythe
@@ -838,101 +1381,221 @@ spawns:
     at:       [1.000, 1.000, 1.000]
     level:    [80, 85]
   17473591:
-    script: Clone_of_Flames
+    template: Clone_of_Flames
+    at:       [336.000, 47.300, -353.200, 64] # Observed on retail: areas 1 and 2 match. TODO: Capture needed, area 3.
+    level:    [65, 65]
   17473592:
-    script: Pet_Prime
+    template: Pet_Prime_Ifrit
+    script:   Pet_Prime
+    at:       [337.000, 47.300, -352.200]
+    level:    [65, 65]
   17473593:
-    script: Clone_of_Torrents
+    template: Clone_of_Torrents
+    at:       [339.000, 47.300, -353.200, 64]
+    level:    [65, 65]
   17473594:
-    script: Pet_Prime
+    template: Pet_Prime_Leviathan
+    script:   Pet_Prime
+    at:       [340.000, 47.300, -352.200]
+    level:    [65, 65]
   17473595:
-    script: Clone_of_Boulders
+    template: Clone_of_Boulders
+    at:       [342.000, 47.300, -353.200, 64]
+    level:    [65, 65]
   17473596:
-    script: Pet_Prime
+    template: Pet_Prime_Titan
+    script:   Pet_Prime
+    at:       [343.000, 47.300, -352.200]
+    level:    [65, 65]
   17473597:
-    script: Clone_of_Gusts
+    template: Clone_of_Gusts
+    at:       [345.000, 47.300, -353.200, 64]
+    level:    [65, 65]
   17473598:
-    script: Pet_Prime
+    template: Pet_Prime_Garuda
+    script:   Pet_Prime
+    at:       [346.000, 47.300, -352.200]
+    level:    [65, 65]
   17473599:
-    script: Clone_of_Sparks
+    template: Clone_of_Sparks
+    at:       [336.000, 47.300, -351.200, 64]
+    level:    [65, 65]
   17473600:
-    script: Pet_Prime
+    template: Pet_Prime_Ramuh
+    script:   Pet_Prime
+    at:       [337.000, 47.300, -350.200]
+    level:    [65, 65]
   17473601:
-    script: Clone_of_Glaciers
+    template: Clone_of_Glaciers
+    at:       [339.000, 47.300, -351.200, 64]
+    level:    [65, 65]
   17473602:
-    script: Pet_Prime
+    template: Pet_Prime_Shiva
+    script:   Pet_Prime
+    at:       [340.000, 47.300, -350.200]
+    level:    [65, 65]
   17473603:
-    script: Clone_of_Lights
+    template: Clone_of_Lights
+    at:       [342.000, 47.300, -351.200, 64]
+    level:    [65, 65]
   17473604:
-    script: Pet_Prime
+    template: Pet_Prime_Carbuncle
+    script:   Pet_Prime
+    at:       [343.000, 47.300, -350.200]
+    level:    [65, 65]
   17473605:
-    script: Clone_of_Shadows
+    template: Clone_of_Shadows
+    at:       [345.000, 47.300, -351.200, 64]
+    level:    [65, 65]
   17473606:
-    script: Pet_Prime
+    template: Pet_Prime_Fenrir
+    script:   Pet_Prime
+    at:       [346.000, 47.300, -350.200]
+    level:    [65, 65]
   17473607:
-    script: Clone_of_Flames
+    template: Clone_of_Flames
+    at:       [-64.727, 9.300, 44.558, 64]
+    level:    [65, 65]
   17473608:
-    script: Pet_Prime
+    template: Pet_Prime_Ifrit
+    script:   Pet_Prime
+    at:       [-63.727, 9.300, 45.558]
+    level:    [65, 65]
   17473609:
-    script: Clone_of_Torrents
+    template: Clone_of_Torrents
+    at:       [-61.727, 9.300, 44.558, 64]
+    level:    [65, 65]
   17473610:
-    script: Pet_Prime
+    template: Pet_Prime_Leviathan
+    script:   Pet_Prime
+    at:       [-60.727, 9.300, 45.558]
+    level:    [65, 65]
   17473611:
-    script: Clone_of_Boulders
+    template: Clone_of_Boulders
+    at:       [-58.727, 9.300, 44.558, 64]
+    level:    [65, 65]
   17473612:
-    script: Pet_Prime
+    template: Pet_Prime_Titan
+    script:   Pet_Prime
+    at:       [-57.727, 9.300, 45.558]
+    level:    [65, 65]
   17473613:
-    script: Clone_of_Gusts
+    template: Clone_of_Gusts
+    at:       [-55.727, 9.300, 44.558, 64]
+    level:    [65, 65]
   17473614:
-    script: Pet_Prime
+    template: Pet_Prime_Garuda
+    script:   Pet_Prime
+    at:       [-54.727, 9.300, 45.558]
+    level:    [65, 65]
   17473615:
-    script: Clone_of_Sparks
+    template: Clone_of_Sparks
+    at:       [-64.727, 9.300, 46.558, 64]
+    level:    [65, 65]
   17473616:
-    script: Pet_Prime
+    template: Pet_Prime_Ramuh
+    script:   Pet_Prime
+    at:       [-63.727, 9.300, 47.558]
+    level:    [65, 65]
   17473617:
-    script: Clone_of_Glaciers
+    template: Clone_of_Glaciers
+    at:       [-61.727, 9.300, 46.558, 64]
+    level:    [65, 65]
   17473618:
-    script: Pet_Prime
+    template: Pet_Prime_Shiva
+    script:   Pet_Prime
+    at:       [-60.727, 9.300, 47.558]
+    level:    [65, 65]
   17473619:
-    script: Clone_of_Lights
+    template: Clone_of_Lights
+    at:       [-58.727, 9.300, 46.558, 64]
+    level:    [65, 65]
   17473620:
-    script: Pet_Prime
+    template: Pet_Prime_Carbuncle
+    script:   Pet_Prime
+    at:       [-57.727, 9.300, 47.558]
+    level:    [65, 65]
   17473621:
-    script: Clone_of_Shadows
+    template: Clone_of_Shadows
+    at:       [-55.727, 9.300, 46.558, 64]
+    level:    [65, 65]
   17473622:
-    script: Pet_Prime
+    template: Pet_Prime_Fenrir
+    script:   Pet_Prime
+    at:       [-54.727, 9.300, 47.558]
+    level:    [65, 65]
   17473623:
-    script: Clone_of_Flames
+    template: Clone_of_Flames
+    at:       [-383.943, -52.700, 406.774, 64]
+    level:    [65, 65]
   17473624:
-    script: Pet_Prime
+    template: Pet_Prime_Ifrit
+    script:   Pet_Prime
+    at:       [-382.943, -52.700, 407.774]
+    level:    [65, 65]
   17473625:
-    script: Clone_of_Torrents
+    template: Clone_of_Torrents
+    at:       [-380.943, -52.700, 406.774, 64]
+    level:    [65, 65]
   17473626:
-    script: Pet_Prime
+    template: Pet_Prime_Leviathan
+    script:   Pet_Prime
+    at:       [-379.943, -52.700, 407.774]
+    level:    [65, 65]
   17473627:
-    script: Clone_of_Boulders
+    template: Clone_of_Boulders
+    at:       [-377.943, -52.700, 406.774, 64]
+    level:    [65, 65]
   17473628:
-    script: Pet_Prime
+    template: Pet_Prime_Titan
+    script:   Pet_Prime
+    at:       [-376.943, -52.700, 407.774]
+    level:    [65, 65]
   17473629:
-    script: Clone_of_Gusts
+    template: Clone_of_Gusts
+    at:       [-374.943, -52.700, 406.774, 64]
+    level:    [65, 65]
   17473630:
-    script: Pet_Prime
+    template: Pet_Prime_Garuda
+    script:   Pet_Prime
+    at:       [-373.943, -52.700, 407.774]
+    level:    [65, 65]
   17473631:
-    script: Clone_of_Sparks
+    template: Clone_of_Sparks
+    at:       [-383.943, -52.700, 408.774, 64]
+    level:    [65, 65]
   17473632:
-    script: Pet_Prime
+    template: Pet_Prime_Ramuh
+    script:   Pet_Prime
+    at:       [-382.943, -52.700, 409.774]
+    level:    [65, 65]
   17473633:
-    script: Clone_of_Glaciers
+    template: Clone_of_Glaciers
+    at:       [-380.943, -52.700, 408.774, 64]
+    level:    [65, 65]
   17473634:
-    script: Pet_Prime
+    template: Pet_Prime_Shiva
+    script:   Pet_Prime
+    at:       [-379.943, -52.700, 409.774]
+    level:    [65, 65]
   17473635:
-    script: Clone_of_Lights
+    template: Clone_of_Lights
+    at:       [-377.943, -52.700, 408.774, 64]
+    level:    [65, 65]
   17473636:
-    script: Pet_Prime
+    template: Pet_Prime_Carbuncle
+    script:   Pet_Prime
+    at:       [-376.943, -52.700, 409.774]
+    level:    [65, 65]
   17473637:
-    script: Clone_of_Shadows
+    template: Clone_of_Shadows
+    at:       [-374.943, -52.700, 408.774, 64]
+    level:    [65, 65]
   17473638:
-    script: Pet_Prime
+    template: Pet_Prime_Fenrir
+    script:   Pet_Prime
+    at:       [-373.943, -52.700, 409.774]
+    level:    [65, 65]
   17473639:
     script: Fenrir_Prime
   17473640:

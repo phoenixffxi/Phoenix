@@ -7,7 +7,7 @@ local zoneObject = {}
 
 zoneObject.onInitialize = function(zone)
     zone:registerCuboidTriggerArea(1, -112, -3, -17, -96, 3, -3)     -- event COP
-    zone:registerCuboidTriggerArea(2, 53.5, 5, -165.3, 66.5, 6, -72) -- drawbridge area
+    zone:registerCuboidTriggerArea(2, 53.5, 5, -160, 66.5, 6, -80) -- drawbridge area
     xi.conquest.toggleRegionalNPCs(zone)
 
     -- Set drawbridge NPCs always relevant to clients
@@ -47,6 +47,13 @@ zoneObject.onZoneIn = function(player, prevZone)
             player:setPos(-36.000, 7.000, -58.000, 194)
             return { 73, -1, bit.bor(xi.cutsceneFlag.RESET_CAMERA, xi.cutsceneFlag.NO_PCS) }
         end
+    end
+
+    -- Logged out on the docked airship. Move them off the berth.
+    -- Capture needed. Assumed the same as the Port Jeuno capture.
+    local zone = player:getZone()
+    if zone and zone:isPointInTriggerArea(315, player:getPos()) then
+        player:setPos(-36.420, 7.363, -57.374, 185)
     end
 
     return xi.moghouse.onMoghouseZoneEvent(player, prevZone)

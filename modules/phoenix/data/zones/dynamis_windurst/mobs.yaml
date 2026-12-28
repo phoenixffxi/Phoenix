@@ -1,18 +1,19 @@
 # Old-school Dynamis spawn layout for dynamis_windurst.
-# Regular mobs roll relic armor at very_rare.
-# The Sep 9 2008 update raised relic armor drop rates.
-# Source: http://www.playonline.com/pcd/verup/ff11us/detail/3668/detail.html
+# Regular mobs roll relic armor in two slots: the original jobs at rare, then BLU and PUP at very_rare.
+# The rates aim for after the Sep 9 2008 update. They are estimates from player logs, with no retail capture.
+# TODO: Add DNC and SCH. One mob could drop both, so they did not share a slot.
+# Research, screenshots and sources: https://gist.github.com/KiplingFFXI/ec2c0c3d0f4f9f23866956b05cccd20b
 
 templates:
 
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Manifest_Icon:
-    id:            5122
-    species:       yagudo_statue
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 95
+    id:         5122
+    species:    yagudo_statue
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: dynamis_statue_yagudo
     attributes:
       combat:
         skill: staff
@@ -184,7 +185,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]
@@ -211,7 +212,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]
@@ -238,7 +239,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]
@@ -265,7 +266,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]
@@ -292,7 +293,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]
@@ -319,7 +320,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]
@@ -346,7 +347,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]
@@ -373,7 +374,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]
@@ -400,7 +401,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]
@@ -427,7 +428,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]
@@ -454,7 +455,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]
@@ -481,7 +482,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]
@@ -508,7 +509,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]
@@ -535,7 +536,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]
@@ -562,7 +563,7 @@ templates:
           item:   colossal_skull
         - chance: very_rare
           one_of: [relic_knuckles, relic_dagger, relic_sword, relic_maul]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, assassins_bonnet, monster_helm, koga_hatsuburi, sorcerers_gloves, abyss_gauntlets, scouts_bracers, saotome_haidate, summoners_spats, clerics_duckbills, valor_leggings]
         - chance: very_rare
           one_of: [mirage_charuqs, pantin_dastanas]

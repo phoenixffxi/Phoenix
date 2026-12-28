@@ -20,7 +20,7 @@ xi.znm = xi.znm or {}
 
 -- Called during JstMidnight tick
 xi.znm.UpdateSanrakusMobs = function()
-    SetServerVariable('[ZNM][Sanraku]Interest', math.randomInt(1, #xi.znm.SANRAKUS_INTEREST))
+    SetServerVariable('[ZNM][Sanraku]Interest', math.randomInt(0, #xi.znm.SANRAKUS_INTEREST))
     SetServerVariable('[ZNM][Sanraku]Fauna', math.randomInt(1, #xi.znm.SANRAKUS_FAUNA))
     SetServerVariable('[ZNM][Sanraku]Trades', math.randomInt(0, 250))
 end
@@ -33,19 +33,6 @@ xi.znm.serverPlateTrades = function()
     else
         SetServerVariable('[ZNM][Sanraku]Trades', currentTrades + 1)
     end
-end
-
--- Get Sanraku's 'Subject of Interest'
-xi.znm.getSanrakusInterest = function()
-    local interest = GetServerVariable('[ZNM][Sanraku]Interest')
-
-    -- Initialize the server var if it hasn't been already
-    if interest == nil or interest == 0 then
-        interest = math.randomInt(1, #xi.znm.SANRAKUS_INTEREST)
-        SetServerVariable('[ZNM][Sanraku]Interest', interest)
-    end
-
-    return interest
 end
 
 -- Get Sanraku's 'Recommended Fauna'
@@ -90,68 +77,46 @@ end
 -- Main interest objective
 
 xi.znm.isCurrentFamily = function(plateData)
-    local family          = plateData.familyId
-    local currectInterest = xi.znm.getSanrakusInterest()
-    local interestRow     = xi.znm.SANRAKUS_INTEREST[currectInterest]
+    local interestRow = xi.znm.SANRAKUS_INTEREST[GetServerVariable('[ZNM][Sanraku]Interest')]
 
-    if family == interestRow.family then
-        -- Handle elementals as all have same family
-        if currectInterest >= 45 and currectInterest <= 51 then
-            if plateData.signature ~= interestRow.name then
-                return false
-            end
-        end
-
-        return true
-    end
-
-    return false
+    return plateData.familyId == interestRow.family and
+        (not interestRow.species or plateData.speciesId == interestRow.species)
 end
 
 -- Secondary interest objective
 xi.znm.isCurrentEcosystem = function(plateData)
-    local family          = plateData.familyId
-    local currectInterest = xi.znm.getSanrakusInterest()
-    local interestRow     = xi.znm.SANRAKUS_INTEREST[currectInterest]
+    local interestRow = xi.znm.SANRAKUS_INTEREST[GetServerVariable('[ZNM][Sanraku]Interest')]
 
-    if utils.contains(family, interestRow.ecoSystem) then
+    if plateData.ecosystem == interestRow.ecosystem then
         return true
     end
 
-    return false
+    -- Demons and frogs also count as beastmen
+    return interestRow.ecosystem == xi.ecosystem.BEASTMEN and
+        (plateData.familyId == xi.mobFamily.DEMON or plateData.familyId == xi.mobFamily.FROG)
 end
 
-xi.znm.calculatePlateZeni = function(player, plateData)
-    -- Cache the soulplate value on the player
-    local zeni  = plateData.quality
-    local bonus = 'none'
+xi.znm.calculatePlateZeni = function(plateData)
+    local level  = plateData.level
+    local factor = xi.znm.SOULPLATE_FAMILY_FACTOR[plateData.familyId] or 1
+
+    -- Fitted to retail quotes, off by 15 zeni on about one in eight
+    if xi.znm.isCurrentFamily(plateData) then
+        level  = math.min(level + 20, 92)
+        factor = factor + 2
+    elseif xi.znm.isCurrentEcosystem(plateData) then
+        level  = math.min(level + 10, 92)
+        factor = factor + 1
+    end
 
     if xi.znm.isCurrentFauna(plateData) then
-        zeni = zeni + xi.znm.SOULPLATE_FAUNA
-        bonus = 'Fauna'
-    elseif xi.znm.isCurrentFamily(plateData) then
-        zeni = zeni + xi.znm.SOULPLATE_INTEREST
-        bonus = 'family'
-    elseif xi.znm.isCurrentEcosystem(plateData) then
-        zeni = zeni + xi.znm.SOULPLATE_ECOSYSTEM
-        bonus = 'ecoSystem'
+        factor = factor + xi.znm.SOULPLATE_FAUNA
     end
 
-    utils.unused(bonus)
+    local quality = math.floor(plateData.quality * 5 / 3)
+    local base    = math.floor((level * quality * 3 - 100) / 250)
 
-    -- to avoid pictures being handed to low level chars, adding this check
-    -- low level chars get 1/3 less when they take the pic, customizing to also affect trade in.
-    if player:getMainLvl() <= 10 then
-        zeni = zeni / 3
-    end
-
-    zeni = utils.clamp(zeni, xi.znm.SOULPLATE_MIN_VALUE, xi.znm.SOULPLATE_MAX_VALUE)
-
-    -- if player:getDebugMode() then
-    --     player:printToPlayer(string.format('name: %s zeni %i, bonus: %s', plateData.signature, zeni, bonus))
-    -- end
-
-    return zeni
+    return math.max(1, 15 * math.ceil(base * factor / 5))
 end
 
 -----------------------------------
@@ -165,10 +130,10 @@ xi.znm.soultrapper = xi.znm.soultrapper or {}
 -----------------------------------
 
 xi.znm.soultrapper.onItemCheck = function(target, item, caster)
-    -- can not be used on non mobs or Structure type mobs
     if
         not target:isMob() or
-        (target:getSpecies() >= 370 and target:getSpecies() <= 379) -- All structures
+        target:getMobMod(xi.mobMod.NO_SOULTRAPPER) > 0 or
+        caster:canUseMisc(xi.zoneMisc.NO_SOULTRAPPER)
     then
         return xi.msg.basic.ITEM_CANNOT_USE_TARGET
     end
@@ -203,9 +168,14 @@ end
 -----------------------------------
 
 xi.znm.soultrapper.onItemUse = function(target, player, item)
-    -- Soul plate not guaranteed
-    -- to validate long term: some posts hint at level correction on success rate vs. higher level mobs.
-    if math.randomInt(1, 100) > xi.znm.SOULTRAPPER_SUCCESS * xi.znm.SOULPLATE_HS_MULT then
+    local headingAway = math.abs(player:getFacingAngle(target)) / 64
+    local hitRate     = xi.znm.SOULTRAPPER_SUCCESS * (1 - headingAway)
+
+    if player:checkDistance(target) > target:getHitboxSize() + xi.znm.SOULTRAPPER_NEAR_RANGE then
+        hitRate = hitRate * xi.znm.SOULTRAPPER_FAR_RATE
+    end
+
+    if math.randomInt(1, 100) > hitRate then
         -- todo, message should show to all in area
         player:timer(4000, function(playerArg)
             playerArg:messageBasic(xi.msg.basic.SOULTRAPPER_FAILED)
@@ -217,7 +187,7 @@ xi.znm.soultrapper.onItemUse = function(target, player, item)
         player:removeAmmo(1)
 
         -- Determine quality starting value
-        local quality = xi.znm.soultrapper.getZeniValue(target, player)
+        local quality = xi.znm.soultrapper.getPlateQuality(target, player)
 
         -- Pick a skill totally at random...
         local skillIndex, skillEntry = xi.pankration.getRandomFeralSkill(target)
@@ -228,8 +198,8 @@ xi.znm.soultrapper.onItemUse = function(target, player, item)
             plate:setExData({
                 signature   = target:getName(),
                 zoneId      = target:getZoneID(),
-                familyId    = target:getFamily(),
-                poolId      = target:getPool(),
+                speciesId   = target:getSpecies(),
+                templateId  = target:getPool(),
                 level       = target:getMainLvl(),
                 quality     = quality,
                 feralSkill  = skillIndex,
@@ -248,76 +218,23 @@ end
 -- onItemUse Helpers
 -----------------------------------
 
-xi.znm.soultrapper.getZeniValue = function(target, player)
-    local hpp      = target:getHPP()
-    local isNM     = target:isNM()
-    local distance = player:checkDistance(target)
-    local isFacing = target:isFacing(player)
-    local level    = target:getMainLvl()
+xi.znm.soultrapper.getPlateQuality = function(target, player)
+    local mobTarget   = target:getTarget()
+    local isOnPlayer  = mobTarget ~= nil and mobTarget:getID() == player:getID()
+    local isEngaged   = target:isEngaged() and (isOnPlayer or player:hasClaim(target))
+    local hpLost      = (100 - target:getHPP()) / 100
+    local headingAway = math.abs(target:getFacingAngle(player)) / 128
+    local aimedAway   = math.abs(player:getFacingAngle(target)) / 64
 
-    -- Starting value
-    local zeni = 10
+    local quality = xi.znm.SOULPLATE_BASE_QUALITY
+    quality = quality / (isEngaged and 1 or xi.znm.SOULPLATE_IDLE_DIVISOR)
+    quality = quality * (1 + xi.znm.SOULPLATE_HP_BONUS * hpLost)
+    quality = quality * (1 - xi.znm.SOULPLATE_HEADING_LOSS * headingAway)
+    quality = quality * (1 - xi.znm.SOULPLATE_AIM_LOSS * aimedAway)
+    quality = quality * (1 - xi.znm.SOULPLATE_DISTANCE_LOSS * player:checkDistance(target))
+    quality = math.min(quality, xi.znm.SOULPLATE_MAX_QUALITY)
 
-    -- Distance Component
-    zeni = zeni * utils.clamp((1 / distance) * 8, 1, 1.5)
-
-    -- Size Component
-    zeni = zeni + (target:getHitboxSize() * 5) -- needs verification
-
-    -- Angle/Facing Component
-    if isFacing then
-        zeni = zeni * xi.znm.SOULPLATE_FACING_MULT
-    end
-
-    -- HP% Component
-    zeni = zeni * 1 + math.abs(hpp - 100) / 6
-
-    if
-        target:getSpecies() == xi.mobSpecies.EUVHI and
-        target:getZoneID() == 33
-    then -- Dahak and Aw'euvhi
-        zeni = zeni + xi.znm.SOULPLATE_UNIQUE_AMOUNT
-    elseif
-        target:getSpecies() == xi.mobSpecies.CHIGOE or
-        target:getSpecies() == xi.mobSpecies.DJIGGA
-    then -- chigoe penalty
-        zeni = zeni - xi.znm.SOULPLATE_UNIQUE_AMOUNT
-    -- Generic NM/Rarity Component
-    elseif isNM then
-        if level >= 80 then
-            zeni = zeni * xi.znm.SOULPLATE_HNM_MULT
-        else
-            zeni = zeni * xi.znm.SOULPLATE_NM_MULT
-        end
-    end
-
-    -- level component. dependent on mob level, not player. need to validate level above 75 to see if the values are the same to prove/disprove
-    if level < 75 then
-        zeni = zeni - (75 - level)
-    else
-        zeni = zeni + (level - 75)
-    end
-
-    zeni = utils.clamp(zeni, xi.znm.SOULPLATE_MIN_VALUE, xi.znm.SOULPLATE_MAX_VALUE)
-
-    -- Add a little randomness
-    zeni = zeni + math.randomInt(1, 6)
-
-    -- Having claim on the mob you take pictures of increases Zeni reward significantly.
-    -- If another party has claim on the mob, you will only receive 1-5 Zeni for the pictures you take, even in the best possible situation.
-    if not player:hasClaim(target) then
-        zeni = math.max(1, zeni * 0.01)
-    end
-
-    if player:getMainLvl() <= 10 then
-        zeni = zeni / 3
-    end
-
-    -- Sanitize Zeni
-    zeni = math.floor(zeni) -- Remove any floating point information
-    zeni = utils.clamp(zeni, xi.znm.SOULPLATE_MIN_VALUE, xi.znm.SOULPLATE_MAX_VALUE)
-
-    return zeni
+    return math.floor(quality)
 end
 
 -----------------------------------
@@ -334,7 +251,7 @@ xi.znm.ryo.onTrade = function(player, npc, trade)
     if npcUtil.tradeHasExactly(trade, xi.item.SOUL_PLATE) then
         -- Cache the soulplate value on the player
         local item = trade:getItem(0)
-        local zeni = xi.znm.calculatePlateZeni(player, item:getExData())
+        local zeni = xi.znm.calculatePlateZeni(item:getExData())
         xi.znm.ryo.setTradedPlateValue(player, zeni)
 
         player:startEvent(914)
@@ -365,7 +282,7 @@ xi.znm.ryo.onEventUpdate = function(player, csid, option, npc)
         player:updateEvent(zeniValue)
     elseif csid == 913 then
         if option == 200 then -- 'Sanraku's subject of interest'
-            local param = xi.znm.getSanrakusInterest()
+            local param = GetServerVariable('[ZNM][Sanraku]Interest')
 
             player:updateEvent(param, 0)
         elseif option == 201 then -- 'Sanraku's recommended fauna'
@@ -457,7 +374,7 @@ xi.znm.sanraku.handleTradeWithPlate = function(player, npc, item)
     end
 
     -- Cache the soulplate value on the player
-    local zeni = xi.znm.calculatePlateZeni(player, item:getExData())
+    local zeni = xi.znm.calculatePlateZeni(item:getExData())
     xi.znm.sanraku.setTradedPlateValue(player, zeni)
     xi.znm.serverPlateTrades()
 

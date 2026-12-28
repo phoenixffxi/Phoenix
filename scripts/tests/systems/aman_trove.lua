@@ -442,8 +442,8 @@ describe('A.M.A.N. Trove', function()
                 y                    = y,
                 z                    = z - 0.5,
                 rotation             = 0,
-                groupId              = 5,
-                groupZoneId          = 154,
+                template             = 'Fafnir',
+                templateZone         = xi.zone.DRAGONS_AERY,
                 minLevel             = 1,
                 maxLevel             = 1,
                 releaseIdOnDisappear = true,
@@ -451,7 +451,7 @@ describe('A.M.A.N. Trove', function()
             assert(dummy, 'failed to insert the dummy')
 
             dummy:spawn()
-            battlefield:insertEntity(dummy:getTargID(), false, true)
+            battlefield:insertEntity(dummy:getTargID(), true)
             xi.test.world:tick()
 
             player:changeJob(xi.job.BLM)

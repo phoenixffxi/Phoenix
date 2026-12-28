@@ -158,13 +158,13 @@ void CZoneInstance::TransportDepart(uint16 boundary, xi::ZoneId prevZoneId, std:
     }
 }
 
-void CZoneInstance::DisembarkAll()
+void CZoneInstance::DisembarkAll(const std::string_view transport)
 {
     TracyZoneScoped;
 
     for (const auto& PInstance : m_InstanceList)
     {
-        PInstance->DisembarkAll();
+        PInstance->DisembarkAll(transport);
     }
 }
 
@@ -598,11 +598,11 @@ void CZoneInstance::ForEachAllyInstance(CBaseEntity* PEntity, FnRef<void(CMobEnt
     }
 }
 
-auto CZoneInstance::CreateInstance(uint32 instanceid) -> CInstance*
+auto CZoneInstance::CreateInstance(const InstanceRecord& record) -> CInstance*
 {
     TracyZoneScoped;
 
-    m_InstanceList.emplace_back(std::make_unique<CInstance>(scheduler_, config_, this, instanceid));
+    m_InstanceList.emplace_back(std::make_unique<CInstance>(scheduler_, config_, this, record));
 
     auto* PInstance = m_InstanceList.back().get();
     instancesByRun_.emplace(PInstance->runId(), PInstance);

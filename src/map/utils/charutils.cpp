@@ -700,9 +700,9 @@ auto LoadFromCharStatsSQL(CCharEntity* PChar) -> CharStatsRow
         if (petHP)
         {
             PChar->petZoningInfo.petHP        = petHP;
-            PChar->petZoningInfo.petID        = rset->get<uint8>("pet_id");
+            PChar->petZoningInfo.petID        = rset->get<xi::PetId>("pet_id");
             PChar->petZoningInfo.petMP        = rset->get<int16>("pet_mp");
-            PChar->petZoningInfo.petType      = rset->get<PET_TYPE>("pet_type");
+            PChar->petZoningInfo.petType      = rset->get<xi::PetType>("pet_type");
             PChar->petZoningInfo.petLevel     = rset->get<uint8>("pet_level");
             PChar->petZoningInfo.respawnPet   = true;
             auto jugTimestamp                 = static_cast<uint32>(PChar->getCharVar("jugpet-spawn-time"));
@@ -3303,80 +3303,44 @@ void BuildingCharWeaponSkills(CCharEntity* PChar)
     }
 }
 
-void BuildingCharPetAbilityTable(CCharEntity* PChar, CPetEntity* PPet, uint32 PetID)
+void BuildingCharPetAbilityTable(CCharEntity* PChar, const CPetEntity* PPet)
 {
-    if (PPet == nullptr || PChar == nullptr)
+    if (PChar == nullptr)
     {
-        ShowWarning("PPet or PChar was null.");
+        ShowWarning("PChar was null.");
         return;
     }
 
     std::memset(&PChar->m_PetCommands, 0, sizeof(PChar->m_PetCommands));
 
-    if (PetID == 0)
-    { // technically Fire Spirit but we're using this to null the abilities shown
-        PChar->pushPacket<GP_SERV_COMMAND_COMMAND_DATA>(PChar);
-        return;
-    }
-
-    if (PChar->GetMJob() == xi::Job::SMN || PChar->GetSJob() == xi::Job::SMN)
+    const auto addCommand = [&](const auto id)
     {
-        std::vector<CAbility*> AbilitiesList = ability::GetAbilities(xi::Job::SMN);
+        addPetAbility(PChar, std::to_underlying(id) - std::to_underlying(xi::JobAbility::HealingRuby));
+    };
 
-        for (auto PAbility : AbilitiesList)
+    if (PPet != nullptr && PPet->isAvatar() && !PPet->isTemporaryAvatar() && (PChar->GetMJob() == xi::Job::SMN || PChar->GetSJob() == xi::Job::SMN))
+    {
+        const auto& skills = petutils::GetPetInfo(PPet->petID())->skills;
+        for (const auto* PAbility : ability::GetAbilities(xi::Job::SMN))
         {
-            if (PPet->GetMLevel() >= PAbility->getLevel() && ((PetID >= PETID_CARBUNCLE && PetID <= PETID_CAIT_SITH) || PetID == PETID_SIREN) && CheckAbilityAddtype(PChar, PAbility))
+            if (std::ranges::contains(skills, static_cast<xi::PetSkill>(PAbility->getID())) &&
+                PPet->GetMLevel() >= PAbility->getLevel() &&
+                CheckAbilityAddtype(PChar, PAbility))
             {
-                if (PetID == PETID_CARBUNCLE)
-                {
-                    if (PAbility->getID() >= ABILITY_HEALING_RUBY && PAbility->getID() <= ABILITY_SOOTHING_RUBY)
-                    {
-                        addPetAbility(PChar, PAbility->getID() - ABILITY_HEALING_RUBY);
-                    }
-                    else if (PAbility->getID() == ABILITY_PACIFYING_RUBY)
-                    {
-                        addPetAbility(PChar, 261);
-                    }
-                }
-                else if (PetID >= PETID_FENRIR && PetID <= PETID_RAMUH)
-                {
-                    if (PAbility->getID() >= (ABILITY_HEALING_RUBY + ((PetID - 8) * 16)) && PAbility->getID() < (ABILITY_HEALING_RUBY + ((PetID - 7) * 16)))
-                    {
-                        addPetAbility(PChar, PAbility->getID() - ABILITY_HEALING_RUBY);
-                    }
-                }
-                else if (PetID == PETID_DIABOLOS)
-                {
-                    if (PAbility->getID() >= ABILITY_CAMISADO && PAbility->getID() <= ABILITY_BLINDSIDE)
-                    {
-                        addPetAbility(PChar, PAbility->getID() - ABILITY_HEALING_RUBY);
-                    }
-                }
-                else if (PetID == PETID_CAIT_SITH)
-                {
-                    if (PAbility->getID() > ABILITY_SOOTHING_RUBY && PAbility->getID() < ABILITY_MOONLIT_CHARGE)
-                    {
-                        addPetAbility(PChar, PAbility->getID() - ABILITY_HEALING_RUBY);
-                    }
-                }
-                else if (PetID == PETID_SIREN)
-                {
-                    if (PAbility->getID() >= ABILITY_CLARSACH_CALL && PAbility->getID() <= ABILITY_HYSTERIC_ASSAULT)
-                    {
-                        uint16 sirenAbilltyPacketOffset = 0x1C0;
-                        uint16 sirenAbilityPacketBit    = (PAbility->getID() - ABILITY_CLARSACH_CALL) + sirenAbilltyPacketOffset;
-                        addPetAbility(PChar, sirenAbilityPacketBit);
-                    }
-                }
+                addCommand(PAbility->getID());
             }
         }
     }
-    if (PPet->getPetType() == PET_TYPE::JUG_PET && !hasAbility(PChar, ABILITY_SIC) && PChar->GetMLevel() >= 25)
+    else if (PPet != nullptr && PPet->getPetType() == xi::PetType::JugPet && PChar->GetMLevel() >= 25)
     {
-        // jug pet lists hold the job ability ids of the pet's Ready moves
-        for (const auto abilityid : battleutils::GetMobSkillList(PPet->m_MobSkillList))
+        // Sic picks the move, so hide the Ready commands.
+        const auto* sic = ability::GetAbility(xi::JobAbility::Sic);
+        if (!sic || !sic->hasAddType(xi::AbilityAddType::JugPet))
         {
-            addPetAbility(PChar, std::to_underlying(abilityid) - ABILITY_HEALING_RUBY);
+            for (const auto skill : petutils::GetPetInfo(PPet->petID())->skills)
+            {
+                addCommand(skill);
+            }
         }
     }
 
@@ -3402,7 +3366,7 @@ void BuildingCharAbilityTable(CCharEntity* PChar)
 
     const auto learn = [&](CAbility* PAbility)
     {
-        addAbility(PChar, PAbility->getID());
+        addAbility(PChar, std::to_underlying(PAbility->getID()));
         const auto* charge     = ability::GetCharge(PChar, static_cast<uint16>(PAbility->getRecastId()));
         auto        chargeTime = timer::duration{ 0s };
         auto        maxCharges = 0;
@@ -3434,7 +3398,7 @@ void BuildingCharAbilityTable(CCharEntity* PChar)
                     break;
                 }
 
-                if (PAbility->getID() < ABILITY_HEALING_RUBY && PAbility->getID() != ABILITY_PET_COMMANDS && PAbility->getID() != ABILITY_PROVOKE && CheckAbilityAddtype(PChar, PAbility))
+                if (PAbility->getID() < xi::JobAbility::HealingRuby && PAbility->getID() != xi::JobAbility::PetCommands && PAbility->getID() != xi::JobAbility::Provoke && CheckAbilityAddtype(PChar, PAbility))
                 {
                     learn(PAbility);
                 }
@@ -3453,7 +3417,7 @@ void BuildingCharAbilityTable(CCharEntity* PChar)
 
         if (PChar->GetMLevel() >= PAbility->getLevel())
         {
-            if (PAbility->getID() < ABILITY_HEALING_RUBY && PAbility->getID() != ABILITY_PET_COMMANDS && CheckAbilityAddtype(PChar, PAbility))
+            if (PAbility->getID() < xi::JobAbility::HealingRuby && PAbility->getID() != xi::JobAbility::PetCommands && CheckAbilityAddtype(PChar, PAbility))
             {
                 learn(PAbility);
             }
@@ -3479,9 +3443,9 @@ void BuildingCharAbilityTable(CCharEntity* PChar)
 
         if (PChar->GetSLevel() >= PAbility->getLevel())
         {
-            if (PAbility->getLevel() != 0 && PAbility->getID() < ABILITY_HEALING_RUBY)
+            if (PAbility->getLevel() != 0 && PAbility->getID() < xi::JobAbility::HealingRuby)
             {
-                if (PAbility->getID() != ABILITY_PET_COMMANDS && CheckAbilityAddtype(PChar, PAbility) && !(PAbility->getAddType() & ADDTYPE_MAIN_ONLY))
+                if (PAbility->getID() != xi::JobAbility::PetCommands && CheckAbilityAddtype(PChar, PAbility) && !PAbility->hasAddType(xi::AbilityAddType::MainOnly))
                 {
                     learn(PAbility);
                 }
@@ -5748,7 +5712,7 @@ void SaveCharStats(CCharEntity* PChar)
                      PChar->profile.mhflag,
                      PChar->GetMJob(),
                      PChar->GetSJob(true),
-                     PChar->petZoningInfo.petID,
+                     std::to_underlying(PChar->petZoningInfo.petID),
                      static_cast<uint8>(PChar->petZoningInfo.petType),
                      PChar->petZoningInfo.petHP,
                      PChar->petZoningInfo.petMP,
@@ -6335,7 +6299,7 @@ void CheckUnarmedWeapon(CCharEntity* PChar)
 
 auto CheckAbilityAddtype(CCharEntity* PChar, const CAbility* PAbility) -> bool
 {
-    if (PAbility->getAddType() & ADDTYPE_MERIT)
+    if (PAbility->hasAddType(xi::AbilityAddType::Merit))
     {
         if (!PChar->PMeritPoints->GetMerit(static_cast<xi::Merit>(PAbility->getMeritModID())))
         {
@@ -6348,73 +6312,72 @@ auto CheckAbilityAddtype(CCharEntity* PChar, const CAbility* PAbility) -> bool
             return false;
         }
     }
-    if (PAbility->getAddType() & ADDTYPE_ASTRAL_FLOW)
+    if (PAbility->hasAddType(xi::AbilityAddType::AstralFlow))
     {
         if (!PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::AstralFlow))
         {
             return false;
         }
     }
-    if (PAbility->getAddType() & ADDTYPE_LEARNED)
+    if (PAbility->hasAddType(xi::AbilityAddType::Learned))
     {
-        if (!hasLearnedAbility(PChar, PAbility->getID()))
+        if (!hasLearnedAbility(PChar, std::to_underlying(PAbility->getID())))
         {
             return false;
         }
     }
-    if (PAbility->getAddType() & ADDTYPE_LIGHT_ARTS)
+    if (PAbility->hasAddType(xi::AbilityAddType::LightArts))
     {
         if (!PChar->StatusEffectContainer->HasStatusEffect({ xi::StatusEffect::LightArts, xi::StatusEffect::AddendumWhite }))
         {
             return false;
         }
     }
-    if (PAbility->getAddType() & ADDTYPE_DARK_ARTS)
+    if (PAbility->hasAddType(xi::AbilityAddType::DarkArts))
     {
         if (!PChar->StatusEffectContainer->HasStatusEffect({ xi::StatusEffect::DarkArts, xi::StatusEffect::AddendumBlack }))
         {
             return false;
         }
     }
-    if ((PAbility->getAddType() & (ADDTYPE_JUGPET | ADDTYPE_CHARMPET)) == (ADDTYPE_JUGPET | ADDTYPE_CHARMPET))
+    if (PAbility->hasAddType(xi::AbilityAddType::JugPet) && PAbility->hasAddType(xi::AbilityAddType::CharmPet))
     {
         if (!PChar->PPet || !(PChar->PPet->objtype == TYPE_MOB ||
-                              (PChar->PPet->objtype == TYPE_PET && static_cast<CPetEntity*>(PChar->PPet)->getPetType() == PET_TYPE::JUG_PET)))
+                              (PChar->PPet->objtype == TYPE_PET && static_cast<CPetEntity*>(PChar->PPet)->getPetType() == xi::PetType::JugPet)))
         {
             return false;
         }
     }
-    if ((PAbility->getAddType() & (ADDTYPE_JUGPET | ADDTYPE_CHARMPET)) == ADDTYPE_JUGPET)
+    if (PAbility->hasAddType(xi::AbilityAddType::JugPet) && !PAbility->hasAddType(xi::AbilityAddType::CharmPet))
     {
-        if (!PChar->PPet || PChar->PPet->objtype != TYPE_PET || static_cast<CPetEntity*>(PChar->PPet)->getPetType() != PET_TYPE::JUG_PET)
+        if (!PChar->PPet || PChar->PPet->objtype != TYPE_PET || static_cast<CPetEntity*>(PChar->PPet)->getPetType() != xi::PetType::JugPet)
         {
             return false;
         }
     }
-    if ((PAbility->getAddType() & (ADDTYPE_JUGPET | ADDTYPE_CHARMPET)) == ADDTYPE_CHARMPET)
+    if (PAbility->hasAddType(xi::AbilityAddType::CharmPet) && !PAbility->hasAddType(xi::AbilityAddType::JugPet))
     {
         if (!PChar->PPet || PChar->PPet->objtype != TYPE_MOB)
         {
             return false;
         }
     }
-    if (PAbility->getAddType() & ADDTYPE_AVATAR)
+    if (PAbility->hasAddType(xi::AbilityAddType::Avatar))
     {
-        if (!PChar->PPet || PChar->PPet->objtype != TYPE_PET || static_cast<CPetEntity*>(PChar->PPet)->getPetType() != PET_TYPE::AVATAR)
+        if (!PChar->PPet || PChar->PPet->objtype != TYPE_PET || static_cast<CPetEntity*>(PChar->PPet)->getPetType() != xi::PetType::Avatar)
         {
             return false;
         }
 
         // Alexander, Odin and Atomos grant no abilities (Assault, Release...) to the master.
-        const auto* petEntity = static_cast<CPetEntity*>(PChar->PPet);
-        if (petEntity->petID() == PETID_ALEXANDER || petEntity->petID() == PETID_ODIN || petEntity->petID() == PETID_ATOMOS)
+        if (static_cast<const CPetEntity*>(PChar->PPet)->isTemporaryAvatar())
         {
             return false;
         }
     }
-    if (PAbility->getAddType() & ADDTYPE_AUTOMATON)
+    if (PAbility->hasAddType(xi::AbilityAddType::Automaton))
     {
-        if (!PChar->PPet || PChar->PPet->objtype != TYPE_PET || static_cast<CPetEntity*>(PChar->PPet)->getPetType() != PET_TYPE::AUTOMATON)
+        if (!PChar->PPet || PChar->PPet->objtype != TYPE_PET || static_cast<CPetEntity*>(PChar->PPet)->getPetType() != xi::PetType::Automaton)
         {
             return false;
         }
@@ -6595,17 +6558,7 @@ void ReloadParty(CCharEntity* PChar)
             }
         }
 
-        CBattleEntity* PSyncTarget = PChar->PParty->GetSyncTarget();
-        if (PSyncTarget && PChar->getZone() == PSyncTarget->getZone() && !(PChar->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::LevelSync)) &&
-            PSyncTarget->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::LevelSync) &&
-            PSyncTarget->StatusEffectContainer->GetStatusEffect(xi::StatusEffect::LevelSync)->GetDuration() == 0s)
-        {
-            PChar->pushPacket<GP_SERV_COMMAND_BATTLE_MESSAGE>(PChar, PChar, 0, PSyncTarget->GetMLevel(), xi::MsgBasic::LevelSyncActivated);
-            PChar->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::Dispelable);
-            PChar->health.tp = 0;
-            PChar->updatemask |= UPDATE_HP;
-            PChar->StatusEffectContainer->AddStatusEffectSilent(xi::StatusEffect::LevelSync, static_cast<uint16>(xi::StatusEffect::LevelSync), PSyncTarget->GetMLevel(), 0s, 0s);
-        }
+        PChar->PParty->SyncMember(PChar);
 
         if (allianceid != 0)
         {

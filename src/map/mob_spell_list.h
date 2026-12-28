@@ -25,10 +25,10 @@
 
 #include "common/cbasetypes.h"
 #include "common/types/maybe.h"
+#include "data/enums/mob_spell_list.h"
+#include "data/shared_types/mob_spells/dataset.h"
 
 #include "spell.h"
-
-#define MAX_MOBSPELLLIST_ID 5000
 
 struct MobSpell_t
 {
@@ -40,9 +40,9 @@ struct MobSpell_t
 class CMobSpellList
 {
 public:
-    CMobSpellList(Maybe<uint16> listId);
+    CMobSpellList(Maybe<xi::MobSpellList> listId);
 
-    auto getId() const -> Maybe<uint16>;
+    auto getId() const -> Maybe<xi::MobSpellList>;
 
     void AddSpell(xi::Spell spellId, uint16 minLvl, uint16 maxLvl);
     auto GetSpellMinLevel(xi::Spell spellId) const -> uint16;
@@ -51,7 +51,7 @@ public:
     std::vector<MobSpell_t> m_spellList;
 
 private:
-    Maybe<uint16> m_listId{};
+    Maybe<xi::MobSpellList> m_listId{};
 };
 
 namespace mobSpellList
@@ -59,6 +59,8 @@ namespace mobSpellList
 
 void LoadMobSpellList();
 
-auto GetMobSpellList(uint16 mobSpellListId) -> CMobSpellList*;
+auto GetMobSpellList(xi::MobSpellList mobSpellListId) -> CMobSpellList*;
+
+auto AddMobSpellList(const std::vector<xi::data::MobSpellData>& spells) -> CMobSpellList*;
 
 }; // namespace mobSpellList

@@ -1,0 +1,10 @@
+# Blue magic cast times and Triumphant Roar MP cost before the October 7, 2014 version update.
+# Source: https://forum.square-enix.com/ffxi/threads/44592
+# Old values: https://wiki.ffo.jp/html/3040.html, 3163.html, 3167.html, 8705.html, 17587.html
+
+spells:
+  metallic_body:   {cast_time: 7}
+  warm_up:         {cast_time: 7}
+  amplification:   {cast_time: 7}
+  zephyr_mantle:   {cast_time: 7}
+  triumphant_roar: {mp_cost: 36, cast_time: 1.75}

@@ -224,9 +224,9 @@ auto convertTransports(const std::optional<wire::TransportSchedule>& schedule) -
             places.emplace("dock", *dock);
         }
 
-        for (const auto& [place, at] : source.places.value_or(std::map<std::string, std::array<float, 3>>{}))
+        for (const auto& [place, at] : source.places.value_or(std::map<std::string, std::vector<float>>{}))
         {
-            places.emplace(place, position_t{ at[0], at[1], at[2], 0, 0 });
+            places.emplace(place, shared::toPosition(at, fmt::format("transport '{}' place '{}'", name, place)));
         }
 
         transports.emplace_back(TransportData{
@@ -280,6 +280,7 @@ auto Dataset::decode(const std::string_view text) -> Records
         .Type             = yaml::resolveFlags(document.type),
         .Misc             = yaml::resolveFlags(document.misc),
         .Music            = convertMusic(document.music),
+        .Weather          = yaml::resolveEnum(document.weather),
         .Tax              = document.tax.value_or(0.0f),
         .LevelRestriction = document.level_restriction.value_or(0),
         .ZoneLines        = convertZoneLines(document.zonelines),

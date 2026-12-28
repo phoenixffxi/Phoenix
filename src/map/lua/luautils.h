@@ -370,6 +370,8 @@ void SetTimeOffset(int32 offset); // Manipulate earth time forward or backward b
 void StartElevator(xi::Elevator elevatorID);
 auto GetElevatorState(xi::Elevator elevatorID) -> int16; // Reaches Lua as xi.elevatorState, or -1 when there is no such elevator.
 
+auto GetVoyageDeparture(xi::ZoneId zoneId) -> Maybe<uint32>; // When the leg under way left port. 0 between legs, nil if no leg crosses the zone.
+
 auto GetServerVariable(const std::string& name) -> int32;
 void SetServerVariable(const std::string& name, int32 value, const sol::object& expiry);
 auto GetVolatileServerVariable(const std::string& varName) -> int32;
@@ -509,7 +511,7 @@ auto OnFishingCheck(CCharEntity* PChar, uint8 areaId) -> std::vector<uint32>;
 
 auto OnCanUseSpell(CBattleEntity* PChar, CSpell* Spell) -> bool; // triggers when CanUseSpell is invoked on spell.cpp for PCs only
 
-auto GetCachedInstanceScript(uint16 instanceId) -> sol::table;
+auto GetCachedInstanceScript(xi::ZoneId zoneId, const std::string& name) -> sol::table;
 
 void OnInstanceZoneIn(CCharEntity* PChar, CInstance* PInstance);
 void AfterInstanceRegister(CBaseEntity* PChar);                                // triggers after a character is registered and zoned into an instance (the first time)

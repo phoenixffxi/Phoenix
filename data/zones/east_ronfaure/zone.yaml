@@ -7,6 +7,7 @@ music:
   night:        109
   battle_solo:  101
   battle_party: 103
+weather: base_01
 
 zonelines:
 
@@ -47,7 +48,7 @@ zonelines:
     scale: [1.000, 5.000]
 
 transport:
-  ship: 17191527
+  ship: 17191528
   runs:
     east_ronfaure_airship:
       dock:   [0.000, 200.000, 0.000]

@@ -1,18 +1,18 @@
 # Old-school Dynamis spawn layout for dynamis_qufim.
-# Regular mobs roll relic armor at very_rare.
-# The Sep 9 2008 update raised relic armor drop rates.
-# Source: http://www.playonline.com/pcd/verup/ff11us/detail/3668/detail.html
+# Regular mobs roll relic armor in two slots: the original jobs at rare, then BLU, COR and PUP at very_rare.
+# The rates aim for after the Sep 9 2008 update. They are estimates from player logs, with no retail capture.
+# TODO: Add DNC and SCH. One mob could drop both, so they did not share a slot.
+# Research, screenshots and sources: https://gist.github.com/KiplingFFXI/ec2c0c3d0f4f9f23866956b05cccd20b
 
 templates:
 
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
   Air_Elemental:
-    id:            71
-    species:       air_elemental
-    type:          [notorious]
-    spell_list_id: 12
-    skill_list_id: 99
+    id:         71
+    species:    air_elemental
+    type:       [notorious]
+    spell_list: elemental_air
     attributes:
       combat:
         skill: staff
@@ -57,11 +57,10 @@ templates:
           one_of: [lungo-nango_jadeshell, montiont_silverpiece, one_hundred_byne_bill]
 
   Dark_Elemental:
-    id:            913
-    species:       dark_elemental
-    type:          [notorious]
-    spell_list_id: 18
-    skill_list_id: 100
+    id:         913
+    species:    dark_elemental
+    type:       [notorious]
+    spell_list: elemental_dark
     attributes:
       combat:
         skill: club
@@ -98,11 +97,10 @@ templates:
           item:   dark_cluster
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    type:          [notorious]
-    spell_list_id: 13
-    skill_list_id: 101
+    id:         1160
+    species:    earth_elemental
+    type:       [notorious]
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -139,11 +137,10 @@ templates:
           item:   earth_cluster
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    type:          [notorious]
-    spell_list_id: 17
-    skill_list_id: 102
+    id:         1341
+    species:    fire_elemental
+    type:       [notorious]
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -180,11 +177,10 @@ templates:
           item:   fire_cluster
 
   Ice_Elemental:
-    id:            2043
-    species:       ice_elemental
-    type:          [notorious]
-    spell_list_id: 14
-    skill_list_id: 103
+    id:         2043
+    species:    ice_elemental
+    type:       [notorious]
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -221,11 +217,10 @@ templates:
           item:   ice_cluster
 
   Light_Elemental:
-    id:            2413
-    species:       light_elemental
-    type:          [notorious]
-    spell_list_id: 19
-    skill_list_id: 104
+    id:         2413
+    species:    light_elemental
+    type:       [notorious]
+    spell_list: elemental_light
     attributes:
       combat:
         skill: club
@@ -260,11 +255,10 @@ templates:
           item:   light_cluster
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    type:          [notorious]
-    spell_list_id: 16
-    skill_list_id: 105
+    id:         3912
+    species:    thunder_elemental
+    type:       [notorious]
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -301,11 +295,10 @@ templates:
           item:   lightning_cluster
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    type:          [notorious]
-    spell_list_id: 15
-    skill_list_id: 106
+    id:         4309
+    species:    water_elemental
+    type:       [notorious]
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff
@@ -672,7 +665,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -691,7 +684,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -710,7 +703,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -729,7 +722,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -748,7 +741,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -767,7 +760,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -786,7 +779,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -805,7 +798,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -824,7 +817,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -843,7 +836,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -862,7 +855,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -881,7 +874,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -900,7 +893,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -919,7 +912,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -938,7 +931,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -957,7 +950,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -976,7 +969,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -995,7 +988,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1014,7 +1007,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1033,7 +1026,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1052,7 +1045,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1071,7 +1064,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1090,7 +1083,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1109,7 +1102,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1128,7 +1121,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1147,7 +1140,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1166,7 +1159,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1185,7 +1178,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1204,7 +1197,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1223,7 +1216,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1242,7 +1235,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1261,7 +1254,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1280,7 +1273,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1299,7 +1292,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1318,7 +1311,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1337,7 +1330,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1356,7 +1349,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1375,7 +1368,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1394,7 +1387,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1413,7 +1406,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1432,7 +1425,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1451,7 +1444,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1470,7 +1463,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1489,7 +1482,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1508,7 +1501,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1527,7 +1520,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1546,7 +1539,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1565,7 +1558,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1584,7 +1577,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1603,7 +1596,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1622,7 +1615,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1641,7 +1634,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1660,7 +1653,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1679,7 +1672,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1698,7 +1691,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1717,7 +1710,7 @@ templates:
           item:   ordelle_bronzepiece
         - chance: uncommon
           item:   ordelle_bronzepiece
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1736,7 +1729,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1755,7 +1748,7 @@ templates:
           item:   one_byne_bill
         - chance: uncommon
           item:   one_byne_bill
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1774,7 +1767,7 @@ templates:
           item:   tukuku_whiteshell
         - chance: uncommon
           item:   tukuku_whiteshell
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]
@@ -1793,7 +1786,7 @@ templates:
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
         - chance: uncommon
           one_of: [tukuku_whiteshell, ordelle_bronzepiece, one_byne_bill]
-        - chance: very_rare
+        - chance: rare
           one_of: [warriors_mask, valor_coronet, scouts_beret, koga_hatsuburi, melee_gloves, bards_cuffs, saotome_kote, wyrm_finger_gauntlets, clerics_pantaloons, sorcerers_tonban, duelists_tights, abyss_flanchard, monster_trousers, assassins_poulaines, summoners_pigaches]
         - chance: very_rare
           one_of: [commodore_bottes, mirage_bazubands, pantin_dastanas]

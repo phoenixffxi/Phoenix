@@ -3,11 +3,11 @@
 templates:
 
   Aello:
-    id:            4720
-    species:       harpeia
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 471
+    id:         4720
+    species:    harpeia
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: harpeia
     attributes:
       combat:
         skill: great_axe
@@ -34,11 +34,11 @@ templates:
         mp: 9999
 
   Aellos_Handmaiden:
-    id:            4721
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 3
-    skill_list_id: 195
+    id:         4721
+    species:    pixie
+    type:       [notorious]
+    spell_list: beastmen_rdm
+    skill_list: pixie
     attributes:
       combat:
         skill: dagger
@@ -67,10 +67,9 @@ templates:
         mp: 9999
 
   Air_Elemental:
-    id:            71
-    species:       air_elemental
-    spell_list_id: 12
-    skill_list_id: 99
+    id:         71
+    species:    air_elemental
+    spell_list: elemental_air
     attributes:
       combat:
         skill: staff
@@ -99,11 +98,11 @@ templates:
           item:   wind_cluster
 
   Byakko:
-    id:            592
-    species:       legendary_tigers
-    type:          [notorious]
-    spell_list_id: 26
-    skill_list_id: 279
+    id:         592
+    species:    legendary_tigers
+    type:       [notorious]
+    spell_list: byakko
+    skill_list: byakko
     attributes:
       combat:
         skill:    scythe
@@ -163,10 +162,9 @@ templates:
             earthen_abjuration_feet:   23
 
   Dark_Elemental:
-    id:            913
-    species:       dark_elemental
-    spell_list_id: 18
-    skill_list_id: 100
+    id:         913
+    species:    dark_elemental
+    spell_list: elemental_dark
     attributes:
       combat:
         skill: club
@@ -195,10 +193,11 @@ templates:
           item:   dark_cluster
 
   Despot:
-    id:            1012
-    species:       doll
-    type:          [notorious]
-    skill_list_id: 368
+    id:      1012
+    species: doll
+    type:    [notorious]
+    skills:
+      - panzerfaust
     attributes:
       combat:
         skill: great_axe
@@ -230,10 +229,9 @@ templates:
           item:   scarecrow_scythe
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
-    skill_list_id: 101
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -262,9 +260,9 @@ templates:
           item:   earth_cluster
 
   Eraser:
-    id:            1249
-    species:       doll
-    skill_list_id: 85
+    id:         1249
+    species:    doll
+    skill_list: doll_3
     attributes:
       render:
         look:
@@ -279,10 +277,9 @@ templates:
         type: [scripted]
 
   Fire_Elemental:
-    id:            1341
-    species:       fire_elemental
-    spell_list_id: 17
-    skill_list_id: 102
+    id:         1341
+    species:    fire_elemental
+    spell_list: elemental_fire
     attributes:
       combat:
         skill: staff
@@ -311,9 +308,9 @@ templates:
           item:   fire_cluster
 
   Flamingo:
-    id:            1360
-    species:       bird
-    skill_list_id: 55
+    id:         1360
+    species:    bird
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -340,11 +337,11 @@ templates:
         bird_egg:     0
 
   Genbu:
-    id:            1491
-    species:       legendary_adamantoise
-    type:          [notorious]
-    spell_list_id: 24
-    skill_list_id: 277
+    id:         1491
+    species:    legendary_adamantoise
+    type:       [notorious]
+    spell_list: genbu
+    skill_list: genbu
     attributes:
       combat:
         skill:    scythe
@@ -407,10 +404,10 @@ templates:
             martial_abjuration_hands:  23
 
   Groundskeeper_1827:
-    id:            1827
-    display_name:  Groundskeeper
-    species:       doll
-    skill_list_id: 85
+    id:           1827
+    display_name: Groundskeeper
+    species:      doll
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -438,11 +435,11 @@ templates:
         doll_shard: 0
 
   Groundskeeper_5128:
-    id:            5128
-    display_name:  Groundskeeper
-    species:       doll
-    type:          [event]
-    skill_list_id: 85
+    id:           5128
+    display_name: Groundskeeper
+    species:      doll
+    type:         [event]
+    skill_list:   doll_3
     attributes:
       combat:
         skill: staff
@@ -470,10 +467,9 @@ templates:
         doll_shard: 0
 
   Ice_Elemental:
-    id:            2043
-    species:       ice_elemental
-    spell_list_id: 14
-    skill_list_id: 103
+    id:         2043
+    species:    ice_elemental
+    spell_list: elemental_ice
     attributes:
       combat:
         skill: staff
@@ -502,12 +498,12 @@ templates:
           item:   ice_cluster
 
   Kirin_Strange_Happenings:
-    id:            7359
-    display_name:  Kirin
-    species:       legendary_manticore
-    type:          [notorious]
-    spell_list_id: 23
-    skill_list_id: 281
+    id:           7359
+    display_name: Kirin
+    species:      legendary_manticore
+    type:         [notorious]
+    spells:       [stone_v, stonega_iv, quake, rasp, sleepga]
+    skill_list:   kirin
     attributes:
       combat:
         skill:    scythe
@@ -533,11 +529,11 @@ templates:
     content: tvr
 
   Kirins_Avatar_Strange_Happenings:
-    id:            7360
-    display_name:  Kirins_Avatar
-    species:       carbuncle
-    type:          [called]
-    skill_list_id: 34
+    id:           7360
+    display_name: Kirins_Avatar
+    species:      carbuncle
+    type:         [called]
+    skill_list:   avatar_carbuncle
     attributes:
       combat:
         skill: scythe
@@ -557,10 +553,9 @@ templates:
     content: tvr
 
   Light_Elemental:
-    id:            2413
-    species:       light_elemental
-    spell_list_id: 19
-    skill_list_id: 104
+    id:         2413
+    species:    light_elemental
+    spell_list: elemental_light
     attributes:
       combat:
         skill: club
@@ -587,10 +582,10 @@ templates:
           item:   light_cluster
 
   Mimic:
-    id:            2664
-    species:       mimic
-    type:          [notorious]
-    skill_list_id: 183
+    id:         2664
+    species:    mimic
+    type:       [notorious]
+    skill_list: mimic
     attributes:
       combat:
         skill: scythe
@@ -619,11 +614,11 @@ templates:
           item:   ruaun_coffer_key
 
   Seiryu:
-    id:            3540
-    species:       legendary_wyvern
-    type:          [notorious]
-    spell_list_id: 25
-    skill_list_id: 278
+    id:         3540
+    species:    legendary_wyvern
+    type:       [notorious]
+    spell_list: seiryu
+    skill_list: seiryu
     attributes:
       combat:
         skill:    scythe
@@ -685,10 +680,10 @@ templates:
             martial_abjuration_head:  23
 
   Sprinkler:
-    id:            3744
-    species:       magic_pot
-    spell_list_id: 36
-    skill_list_id: 175
+    id:         3744
+    species:    magic_pot
+    spell_list: magicpot
+    skill_list: magic_pot
     attributes:
       combat:
         skill: scythe
@@ -725,11 +720,11 @@ templates:
         magic_pot_shard: 0
 
   Suzaku:
-    id:            3816
-    species:       legendary_roc
-    type:          [notorious]
-    spell_list_id: 27
-    skill_list_id: 280
+    id:         3816
+    species:    legendary_roc
+    type:       [notorious]
+    spell_list: suzaku
+    skill_list: suzaku
     attributes:
       combat:
         skill:    sword
@@ -796,10 +791,9 @@ templates:
             earthen_abjuration_head:  23
 
   Thunder_Elemental:
-    id:            3912
-    species:       thunder_elemental
-    spell_list_id: 16
-    skill_list_id: 105
+    id:         3912
+    species:    thunder_elemental
+    spell_list: elemental_thunder
     attributes:
       combat:
         skill: staff
@@ -828,10 +822,9 @@ templates:
           item:   lightning_cluster
 
   Water_Elemental:
-    id:            4309
-    species:       water_elemental
-    spell_list_id: 15
-    skill_list_id: 106
+    id:         4309
+    species:    water_elemental
+    spell_list: elemental_water
     attributes:
       combat:
         skill: staff

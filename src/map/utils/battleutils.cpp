@@ -31,6 +31,7 @@
 #include <algorithm>
 #include <array>
 #include <cstring>
+#include <limits>
 #include <variant>
 
 #include "packets/char_status.h"
@@ -47,7 +48,9 @@
 #include "attackutils.h"
 #include "charutils.h"
 #include "data/datasets/animation_locks/dataset.h"
+#include "data/datasets/mob_skill_lists/dataset.h"
 #include "data/datasets/mob_skills/dataset.h"
+#include "data/datasets/pets/dataset.h"
 #include "data/datasets/skills/dataset.h"
 #include "data/datasets/weapon_skills/dataset.h"
 #include "data/enums/claim_type.h"
@@ -103,8 +106,22 @@ std::array<CMobSkill*, MAX_MOBSKILL_ID>       g_PMobSkillList;    // List of mob
 HashMap<uint32, CPetSkill*>                   g_PPetSkillList;    // List of pet skills
 
 std::array<std::list<CWeaponSkill*>, MAX_SKILLTYPE> g_PWeaponSkillsList;
-HashMap<uint16, std::vector<xi::MobSkill>>          g_PMobSkillLists; // List of mob skills defined from mob_skill_lists.sql
-xi::data::AnimationLocks                            g_AnimationLocks; // Caster lock per animation, for mob skills resolved when they finish
+HashMap<uint16, xi::data::MobSkillListData>         g_MobSkillLists;        // Mob skill lists from data/mob_skill_lists.yaml, then templates with their own skills
+uint16                                              g_NextMobSkillListId{}; // ID for the next template list, above every list in the file
+xi::data::AnimationLocks                            g_AnimationLocks;       // Caster lock per animation, for mob skills resolved when they finish
+
+auto findMobSkillList(const uint16 listId) -> const xi::data::MobSkillListData&
+{
+    static const xi::data::MobSkillListData empty{};
+
+    const auto it = g_MobSkillLists.find(listId);
+    if (it == g_MobSkillLists.end())
+    {
+        return empty;
+    }
+
+    return it->second;
+}
 
 } // namespace
 
@@ -165,7 +182,7 @@ void LoadWeaponSkillsList()
         PWeaponSkill->setSkillLevel(entry.Level);
         PWeaponSkill->setElement(std::to_underlying(entry.Element));
         PWeaponSkill->setAnimationId(entry.Animation);
-        PWeaponSkill->setAnimationTime(animationLocks.find(ActionCategory::SkillFinish, entry.Animation).value_or(std::chrono::milliseconds(2000)));
+        PWeaponSkill->setAnimationTime(animationLocks.find(xi::ActionCategory::SkillFinish, entry.Animation).value_or(std::chrono::milliseconds(2000)));
         PWeaponSkill->setRange(entry.Range);
 
         // TargetFind only knows target-centred spheres for weapon skills, so a cone reaches as far as one
@@ -280,44 +297,63 @@ void LoadMobSkillsList()
         luautils::LoadLuaObjectFromFile(filename);
     }
 
-    const auto rset = db::preparedStmt("SELECT skill_list_id, mob_skill_id FROM mob_skill_lists");
-    FOR_DB_MULTIPLE_RESULTS(rset)
+    for (auto& list : xi::data::loadDataset<xi::data::datasets::mob_skill_lists::Dataset>().Lists)
     {
-        const auto skillListId = rset->get<uint16>("skill_list_id");
-        const auto skillId     = rset->get<xi::MobSkill>("mob_skill_id");
-
-        g_PMobSkillLists[skillListId].emplace_back(skillId);
+        const auto listId = std::to_underlying(list.Id);
+        g_MobSkillLists.emplace(listId, std::move(list));
+        g_NextMobSkillListId = std::max<uint16>(g_NextMobSkillListId, listId + 1);
     }
 }
 
 void LoadPetSkillsList()
 {
-    // Load all pet skills
-    const auto rset = db::preparedStmt("SELECT pet_skill_id, pet_anim_id, pet_skill_name, "
-                                       "pet_skill_aoe, pet_skill_radius, pet_skill_distance, pet_anim_time, pet_prepare_time, "
-                                       "pet_valid_targets, pet_message, pet_skill_flag, pet_skill_param, pet_skill_finish_category, knockback, primary_sc, secondary_sc, tertiary_sc, mob_skill_id "
-                                       "FROM pet_skills");
-    FOR_DB_MULTIPLE_RESULTS(rset)
+    const auto pets = xi::data::loadDataset<xi::data::datasets::pets::Dataset>();
+    for (const auto& entry : pets.Skills)
     {
-        auto* PPetSkill = new CPetSkill(rset->get<uint16>("pet_skill_id"));
+        auto* PPetSkill = new CPetSkill(std::to_underlying(entry.Id));
 
-        PPetSkill->setAnimationID(rset->get<uint16>("pet_anim_id"));
-        PPetSkill->setName(rset->get<std::string>("pet_skill_name"));
-        PPetSkill->setAoe(rset->get<uint8>("pet_skill_aoe"));
-        PPetSkill->setRadius(rset->get<uint8>("pet_skill_radius"));
-        PPetSkill->setDistance(rset->get<float>("pet_skill_distance"));
-        PPetSkill->setAnimationTime(std::chrono::milliseconds(rset->get<uint32>("pet_anim_time")));
-        PPetSkill->setActivationTime(std::chrono::milliseconds(rset->get<uint32>("pet_prepare_time")));
-        PPetSkill->setValidTargets(rset->get<xi::TargetType>("pet_valid_targets"));
-        PPetSkill->setMsg(rset->get<xi::MsgBasic>("pet_message"));
-        PPetSkill->setFlag(rset->get<uint8>("pet_skill_flag"));
-        PPetSkill->setParam(rset->get<int16>("pet_skill_param"));
-        PPetSkill->setSkillFinishCategory(rset->get<uint8>("pet_skill_finish_category"));
-        PPetSkill->setKnockback(rset->get<uint8>("knockback"));
-        PPetSkill->setPrimarySkillchain(rset->get<uint8>("primary_sc"));
-        PPetSkill->setSecondarySkillchain(rset->get<uint8>("secondary_sc"));
-        PPetSkill->setTertiarySkillchain(rset->get<uint8>("tertiary_sc"));
-        PPetSkill->setMobSkillID(rset->get<uint16>("mob_skill_id"));
+        PPetSkill->setAnimationID(entry.Animation);
+        PPetSkill->setName(entry.Name);
+        PPetSkill->setRadius(entry.MasterRange);
+        if (const auto& aoe = entry.Aoe)
+        {
+            if (const auto* sphere = std::get_if<xi::data::AoeSphereData>(&aoe->Shape))
+            {
+                auto origin = AOE_RADIUS::TARGET;
+                if (sphere->Origin == xi::SphereOrigin::Caster)
+                {
+                    origin = AOE_RADIUS::ATTACKER;
+                }
+
+                PPetSkill->setAoe(static_cast<uint8>(origin));
+                PPetSkill->setRadius(static_cast<uint8>(sphere->Radius));
+            }
+            else
+            {
+                PPetSkill->setAoe(CONE);
+                PPetSkill->setRadius(static_cast<uint8>(std::get<xi::data::AoeConeData>(aoe->Shape).Distance));
+            }
+        }
+
+        PPetSkill->setDistance(entry.Range);
+        PPetSkill->setActivationTime(entry.PrepareTime);
+        PPetSkill->setValidTargets(entry.Target);
+        PPetSkill->setMsg(entry.Message);
+        PPetSkill->setFlag(entry.Flags);
+        PPetSkill->setParam(entry.Param);
+        PPetSkill->setSkillFinishCategory(std::to_underlying(entry.Category));
+        PPetSkill->setKnockback(std::to_underlying(entry.Knockback));
+
+        std::array<uint8, 3> skillchains{};
+        for (std::size_t index = 0; index < entry.Skillchain.size(); ++index)
+        {
+            skillchains[index] = std::to_underlying(entry.Skillchain[index]);
+        }
+
+        PPetSkill->setPrimarySkillchain(skillchains[0]);
+        PPetSkill->setSecondarySkillchain(skillchains[1]);
+        PPetSkill->setTertiarySkillchain(skillchains[2]);
+        PPetSkill->setMobSkillID(std::to_underlying(entry.MobSkill));
         g_PPetSkillList[PPetSkill->getID()] = PPetSkill;
 
         auto filename = fmt::format("./scripts/actions/abilities/pets/{}.lua", PPetSkill->getName());
@@ -519,10 +555,28 @@ auto GetPetSkill(uint16 SkillID) -> CPetSkill*
 
 auto GetMobSkillList(const uint16 listId) -> const std::vector<xi::MobSkill>&
 {
-    return g_PMobSkillLists[listId];
+    return findMobSkillList(listId).Skills;
 }
 
-auto GetAnimationLock(const ActionCategory category, const uint16 animation) -> Maybe<timer::duration>
+// Gives a template's own skills a list ID, so the SKILL_LIST mob mod can point at them.
+// Only the main thread may call this: the main thread also reads the lists.
+auto AddMobSkillList(std::vector<xi::MobSkill> skills) -> uint16
+{
+    if (g_NextMobSkillListId == std::numeric_limits<uint16>::max())
+    {
+        ShowCritical("AddMobSkillList: no mob skill list IDs are left");
+        std::exit(-1);
+    }
+
+    const auto listId = g_NextMobSkillListId++;
+    g_MobSkillLists.emplace(listId, xi::data::MobSkillListData{
+                                        .Id     = static_cast<xi::MobSkillList>(listId),
+                                        .Skills = std::move(skills),
+                                    });
+    return listId;
+}
+
+auto GetAnimationLock(const xi::ActionCategory category, const uint16 animation) -> Maybe<timer::duration>
 {
     return g_AnimationLocks.find(category, animation);
 }
@@ -832,6 +886,7 @@ auto CalculateEnspellDamage(CBattleEntity* PAttacker, CBattleEntity* PDefender, 
         damage = std::max(damage - PDefender->getMod(xi::Mod::PHALANX), 0);
         damage = HandleOneForAll(PDefender, damage);
         damage = HandleStoneskin(PDefender, damage);
+        damage = CheckAndApplyDamageCap(damage, PDefender);
     }
 
     damage = std::clamp(damage, -99999, 99999);
@@ -1424,6 +1479,19 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
         checkedPriorityWeaponAddEffect = true;
     }
 
+    bool         hasGrip    = false;
+    CItemWeapon* PSubWeapon = nullptr;
+
+    if (isFirstSwing && PChar)
+    {
+        PSubWeapon = dynamic_cast<CItemWeapon*>(PChar->getEquip(SLOT_SUB));
+
+        if (PSubWeapon && PSubWeapon->getSkillType() == xi::SkillType::None)
+        {
+            hasGrip = true;
+        }
+    }
+
     if ((PAttacker->getMod(xi::Mod::ENSPELL) > 0 && // Enspell overwrites weapon effects
          (PAttacker->getMod(xi::Mod::ENSPELL_CHANCE) == 0 || PAttacker->getMod(xi::Mod::ENSPELL_CHANCE) > xirand::GetRandomNumber(100))) ||
         PAttacker->StatusEffectContainer->GetActiveRuneCount() > 0) // Rune Enhancement means we deal enspell damage
@@ -1448,7 +1516,7 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
 
             // Increase HP Absorbed by 2% per JP
             int32 absorbed = Action->param;
-            if (auto* PChar = dynamic_cast<CCharEntity*>(PAttacker))
+            if (PChar)
             {
                 absorbed += (int32)floor(
                     absorbed * 0.02f * PChar->PJobPoints->GetJobPointValue(xi::JobPoint::BloodWeaponEffect));
@@ -1456,6 +1524,7 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
 
             Action->addEffectParam = PAttacker->addHP(absorbed);
 
+            // TODO: should this flag update also be on non-players?
             if (PChar != nullptr)
             {
                 PChar->updatemask |= UPDATE_HP;
@@ -1554,19 +1623,16 @@ void HandleEnspell(CBattleEntity* PAttacker, CBattleEntity* PDefender, action_re
         return; // Lambda handled the function
     }
     // check script for grip if main failed
-    else if (auto* PChar = dynamic_cast<CCharEntity*>(PAttacker); PChar && PChar->getEquip(SLOT_SUB) && weapon == PAttacker->m_Weapons[SLOT_MAIN])
+    else if (PChar &&
+             hasGrip &&
+             PSubWeapon &&
+             GetScaledItemModifier(PAttacker, PSubWeapon, xi::Mod::ITEM_ADDEFFECT_TYPE) > 0 &&
+             luautils::additionalEffectAttack(PAttacker, PDefender, PSubWeapon, Action, finaldamage) == 0 &&
+             Action->hasAdditionalEffect())
     {
-        if (auto* PSubWeapon = dynamic_cast<CItemWeapon*>(PChar->getEquip(SLOT_SUB));
-            PSubWeapon &&
-            PSubWeapon->getSkillType() == xi::SkillType::None &&
-            GetScaledItemModifier(PAttacker, PSubWeapon, xi::Mod::ITEM_ADDEFFECT_TYPE) > 0 &&
-            luautils::additionalEffectAttack(PAttacker, PDefender, PSubWeapon, Action, finaldamage) == 0 &&
-            Action->hasAdditionalEffect())
+        if (Action->addEffectMessage == xi::MsgBasic::AddEffectDamage && Action->addEffectParam < 0)
         {
-            if (Action->addEffectMessage == xi::MsgBasic::AddEffectDamage && Action->addEffectParam < 0)
-            {
-                Action->addEffectMessage = xi::MsgBasic::AddEffectRecoversHp;
-            }
+            Action->addEffectMessage = xi::MsgBasic::AddEffectRecoversHp;
         }
     }
     else if ((PAttacker->objtype == TYPE_MOB || PAttacker->objtype == TYPE_PET) && static_cast<CMobEntity*>(PAttacker)->getMobMod(xi::MobMod::AddEffect) > 0)
@@ -3580,7 +3646,7 @@ void MakeEntityStandUp(CBattleEntity* PEntity)
             PPlayer->updatemask |= UPDATE_HP;
 
             CPetEntity* PPet = dynamic_cast<CPetEntity*>(PPlayer->PPet);
-            if (PPet && (PPet->getPetType() == PET_TYPE::WYVERN || PPet->getPetType() == PET_TYPE::AUTOMATON))
+            if (PPet && (PPet->getPetType() == xi::PetType::Wyvern || PPet->getPetType() == xi::PetType::Automaton))
             {
                 PPet->animation = xi::Animation::None;
                 PPet->updatemask |= UPDATE_HP;

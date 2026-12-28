@@ -3,7 +3,6 @@
 -- Item: Dream Mittens +1
 -- Enchantment: Invisible
 -- Duration: 3 Mins 20 Secs
--- TODO: Enhances duration of Invisible Effect
 -----------------------------------
 ---@type TItem
 local itemObject = {}
@@ -14,7 +13,14 @@ end
 
 itemObject.onItemUse = function(target, user)
     if not target:hasStatusEffect(xi.effect.INVISIBLE) then
-        target:addStatusEffect(xi.effect.INVISIBLE, { duration = math.floor(200 * xi.settings.main.SNEAK_INVIS_DURATION_MULTIPLIER), origin = user, tick = 10 })
+        target:addStatusEffect(xi.effect.INVISIBLE,
+        {
+            duration        = math.floor(200 * xi.settings.main.SNEAK_INVIS_DURATION_MULTIPLIER),
+            origin          = user,
+            tick            = 10,
+            sourceType      = xi.effectSourceType.USED_ITEM,
+            sourceTypeParam = xi.item.DREAM_MITTENS_P1,
+        })
     end
 end
 

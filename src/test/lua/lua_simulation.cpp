@@ -81,6 +81,12 @@ auto durationToVanaTime = [](const uint8 vanaHour, const uint8 vanaMinute) -> ea
     return std::chrono::duration_cast<earth_time::duration>(vanaTarget - vanaNow);
 };
 
+// Players in an instanced zone belong to its instances, so the zone itself looks empty.
+auto needsTick(CZone* PZone) -> bool
+{
+    return !PZone->GetZoneEntities()->CharListEmpty() || (PZone->GetTypeMask() & xi::ZoneType::Instanced) != xi::ZoneType::Unknown;
+}
+
 } // namespace
 
 CLuaSimulation::CLuaSimulation(MapEngine* _mapServer, const std::shared_ptr<InMemorySink>& _sink)
@@ -329,6 +335,44 @@ void CLuaSimulation::skipVanaDays(const uint32 days) const
 }
 
 /************************************************************************
+ *  Function: disembarkAll()
+ *  Purpose : Puts everyone in a voyage zone ashore.
+ *  Example : sim:disembarkAll(xi.zone.KAZHAM_JEUNO_AIRSHIP, 'jeuno_kazham_airship')
+ *  Notes   : The ship handler doesn't tick in tests.
+ ************************************************************************/
+
+void CLuaSimulation::disembarkAll(const xi::ZoneId zoneId, const std::string& transport) const
+{
+    auto* PZone = zoneutils::GetZone(zoneId);
+    if (!PZone)
+    {
+        TestError("Zone {} is not loaded.", zoneId);
+        return;
+    }
+
+    PZone->DisembarkAll(transport);
+}
+
+/************************************************************************
+ *  Function: transportDepart()
+ *  Purpose : Collects everyone in a port's boarding area as the ship leaves.
+ *  Example : sim:transportDepart(xi.zone.MHAURA, 493, xi.zone.SHIP_BOUND_FOR_SELBINA, '')
+ *  Notes   : The ship handler doesn't tick in tests.
+ ************************************************************************/
+
+void CLuaSimulation::transportDepart(const xi::ZoneId zoneId, const uint16 boundary, const xi::ZoneId prevZoneId, const std::string& transport) const
+{
+    auto* PZone = zoneutils::GetZone(zoneId);
+    if (!PZone)
+    {
+        TestError("Zone {} is not loaded.", zoneId);
+        return;
+    }
+
+    PZone->TransportDepart(boundary, prevZoneId, transport);
+}
+
+/************************************************************************
  *  Function: setRegionOwner()
  *  Purpose : Sets a specific region to be controlled by given nation.
  *  Example : sim:setRegionOwner(xi.region.XXX, xi.nation.YYY)
@@ -474,11 +518,11 @@ void CLuaSimulation::tick(const Maybe<TickType> boundary) const
     const auto timerAdjustedUtcTime = timer::to_utc();
     const auto adjustedVanaTime     = vanadiel_time::from_earth_time(timerAdjustedUtcTime);
 
-    const auto nextJstHourlyUpdate = std::chrono::ceil<std::chrono::hours>(timerAdjustedUtcTime);
-    const auto nextJstDailyUpdate  = earth_time::jst::get_next_midnight(timerAdjustedUtcTime);
+    const auto nextJstHourlyUpdate = std::chrono::floor<std::chrono::hours>(timerAdjustedUtcTime) + 1h;
+    const auto nextJstDailyUpdate  = earth_time::jst::get_next_midnight(timerAdjustedUtcTime + earth_time::clock::duration{ 1 });
 
-    const auto nextVHourlyUpdate = std::chrono::ceil<xi::vanadiel_clock::hours>(adjustedVanaTime);
-    const auto nextVDailyUpdate  = std::chrono::ceil<xi::vanadiel_clock::days>(adjustedVanaTime);
+    const auto nextVHourlyUpdate = std::chrono::floor<xi::vanadiel_clock::hours>(adjustedVanaTime) + xi::vanadiel_clock::hours(1);
+    const auto nextVDailyUpdate  = std::chrono::floor<xi::vanadiel_clock::days>(adjustedVanaTime) + xi::vanadiel_clock::days(1);
 
     // Default to ZoneTick if no type specified
     switch (boundary.value_or(TickType::ZoneTick))
@@ -490,7 +534,7 @@ void CLuaSimulation::tick(const Maybe<TickType> boundary) const
             const auto timePoint = timer::now() + 1ms;
             for (auto* PZone : g_PZoneList | std::views::values)
             {
-                if (!PZone->GetZoneEntities()->CharListEmpty()) // Only tick zones with players
+                if (needsTick(PZone))
                 {
                     // We cannot co_await within a Lua binding - the suspension will obliterate the Lua stack.
                     engine_->scheduler().blockOnMainThread(PZone->ZoneServer(timePoint));
@@ -505,7 +549,7 @@ void CLuaSimulation::tick(const Maybe<TickType> boundary) const
             const auto timePoint = timer::now() + 1ms;
             for (auto* PZone : g_PZoneList | std::views::values)
             {
-                if (!PZone->GetZoneEntities()->CharListEmpty())
+                if (needsTick(PZone))
                 {
                     // CheckTriggerAreas _only_ adds a trigger area to the player list.
                     // ZoneServer processes the actual events.
@@ -782,6 +826,8 @@ void CLuaSimulation::Register()
     SOL_REGISTER("skipToNextVanaDay", CLuaSimulation::skipToNextVanaDay);
     SOL_REGISTER("skipVanaDays", CLuaSimulation::skipVanaDays);
     SOL_REGISTER("setRegionOwner", CLuaSimulation::setRegionOwner);
+    SOL_REGISTER("disembarkAll", CLuaSimulation::disembarkAll);
+    SOL_REGISTER("transportDepart", CLuaSimulation::transportDepart);
     SOL_REGISTER("setSeed", CLuaSimulation::setSeed);
     SOL_REGISTER("getSetting", CLuaSimulation::getSetting);
     SOL_REGISTER("setSetting", CLuaSimulation::setSetting);

@@ -3,9 +3,9 @@
 templates:
 
   Abenzio:
-    id:            18
-    species:       goobbue
-    skill_list_id: 136
+    id:         18
+    species:    goobbue
+    skill_list: goobbue
     attributes:
       combat:
         skill: staff
@@ -19,9 +19,8 @@ templates:
         type: [scripted]
 
   Achtelle:
-    id:            37
-    species:       elvaan
-    skill_list_id: 145
+    id:      37
+    species: elvaan
     attributes:
       combat:
         skill: polearm
@@ -45,11 +44,10 @@ templates:
         type: [scripted]
 
   Aither:
-    id:            7021
-    species:       air_elemental
-    type:          [notorious]
-    spell_list_id: 443
-    skill_list_id: 99
+    id:      7021
+    species: air_elemental
+    type:    [notorious]
+    spells:  [silence, enaero, aero_iv, aeroga_iii, tornado, gravity, choke]
     attributes:
       combat:
         skill: staff
@@ -65,9 +63,9 @@ templates:
         hp: 4400
 
   Alfons:
-    id:            84
-    species:       humes
-    skill_list_id: 149
+    id:         84
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         delay: 0
@@ -121,9 +119,9 @@ templates:
         type: [scripted]
 
   Allied_Mantelet:
-    id:            91
-    species:       belfrys
-    skill_list_id: 239
+    id:         91
+    species:    belfrys
+    skill_list: thunderclaw_thuban
     attributes:
       combat:
         delay: 0
@@ -137,9 +135,9 @@ templates:
         type: [scripted]
 
   Ancient_Royal_Knight:
-    id:            126
-    species:       skeleton
-    skill_list_id: 227
+    id:         126
+    species:    skeleton
+    skill_list: skeleton
     attributes:
       combat:
         skill: great_sword
@@ -157,9 +155,8 @@ templates:
         type: [scripted]
 
   Aquarian_Caster:
-    id:            205
-    species:       tarutaru
-    skill_list_id: 153
+    id:      205
+    species: tarutaru
     attributes:
       combat:
         delay: 0
@@ -183,10 +180,9 @@ templates:
         type: [scripted]
 
   Areuhat:
-    id:            227
-    species:       elvaan
-    spell_list_id: 4
-    skill_list_id: 145
+    id:         227
+    species:    elvaan
+    spell_list: beastmen_pld
     attributes:
       combat:
         skill: sword
@@ -211,9 +207,9 @@ templates:
         type: [scripted]
 
   Auroral_Alicorn:
-    id:            291
-    species:       monoceros
-    skill_list_id: 39
+    id:         291
+    species:    monoceros
+    skill_list: ixion_melee
     attributes:
       combat:
         skill: polearm
@@ -229,10 +225,10 @@ templates:
         type: [scripted]
 
   Azima:
-    id:            311
-    species:       humes
-    spell_list_id: 21
-    skill_list_id: 149
+    id:         311
+    species:    humes
+    spell_list: beastmen_blm
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: staff
@@ -256,9 +252,9 @@ templates:
         type: [scripted]
 
   Azo:
-    id:            312
-    species:       spider
-    skill_list_id: 236
+    id:         312
+    species:    spider
+    skill_list: spider
     attributes:
       combat:
         delay: 0
@@ -272,9 +268,9 @@ templates:
         type: [scripted]
 
   Babban_Ny_Mheillea:
-    id:            320
-    species:       mandragora
-    skill_list_id: 178
+    id:         320
+    species:    mandragora
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -288,10 +284,10 @@ templates:
         type: [scripted]
 
   Balam-Quitz:
-    id:            329
-    species:       coeurl
-    type:          [notorious]
-    skill_list_id: 71
+    id:         329
+    species:    coeurl
+    type:       [notorious]
+    skill_list: coeurl
     attributes:
       combat:
         skill: dagger
@@ -314,11 +310,23 @@ templates:
           item:   slice_of_lynx_meat
 
   Beorht:
-    id:            7024
-    species:       light_elemental
-    type:          [notorious]
-    spell_list_id: 446
-    skill_list_id: 104
+    id:      7024
+    species: light_elemental
+    type:    [notorious]
+    spells:
+      - holy
+      - dia_ii
+      - banish_iii
+      - diaga_ii
+      - banishga_iii
+      - protect_iv
+      - shell_iv
+      - blink
+      - stoneskin
+      - aquaveil
+      - haste
+      - regen
+      - flash
     attributes:
       combat:
         skill: staff
@@ -336,10 +344,10 @@ templates:
         hp: 4400
 
   Boodlix:
-    id:            502
-    species:       goblin_s
-    type:          [event]
-    skill_list_id: 133
+    id:         502
+    species:    goblin_s
+    type:       [event]
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -359,10 +367,10 @@ templates:
         type: [scripted]
 
   Bravo_NV24:
-    id:            526
-    display_name:  Bravo
-    species:       wyvern
-    skill_list_id: 266
+    id:           526
+    display_name: Bravo
+    species:      wyvern
+    skill_list:   wyvern
     attributes:
       combat:
         delay: 0
@@ -377,9 +385,9 @@ templates:
         type: [scripted]
 
   Bryher:
-    id:            549
-    species:       morbol
-    skill_list_id: 186
+    id:         549
+    species:    morbol
+    skill_list: morbol
     attributes:
       combat:
         delay: 0
@@ -394,9 +402,9 @@ templates:
         type: [scripted]
 
   Camlin:
-    id:            616
-    species:       sabotender
-    skill_list_id: 212
+    id:         616
+    species:    sabotender
+    skill_list: sabotender
     attributes:
       combat:
         delay: 0
@@ -409,10 +417,10 @@ templates:
         type: [scripted]
 
   Cardian_Prototype:
-    id:            637
-    species:       batons
-    spell_list_id: 21
-    skill_list_id: 61
+    id:         637
+    species:    batons
+    spell_list: beastmen_blm
+    skill_list: cardian
     attributes:
       combat:
         skill: staff
@@ -430,10 +438,9 @@ templates:
         type: [scripted]
 
   Chigoe_past:
-    id:            6312
-    species:       chigoe
-    roam:          [stealth]
-    skill_list_id: 64
+    id:      6312
+    species: chigoe
+    roam:    [stealth]
     attributes:
       combat:
         skill: dagger
@@ -453,9 +460,9 @@ templates:
         type: [scripted]
 
   Choh_Moui:
-    id:            725
-    species:       mithra
-    skill_list_id: 151
+    id:         725
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -478,10 +485,10 @@ templates:
         type: [scripted]
 
   Cinderwing:
-    id:            727
-    species:       bird
-    type:          [notorious]
-    skill_list_id: 55
+    id:         727
+    species:    bird
+    type:       [notorious]
+    skill_list: bird
     attributes:
       combat:
         skill: axe
@@ -496,9 +503,8 @@ templates:
         type: [scripted]
 
   Combat_Salvemixer:
-    id:            772
-    species:       tarutaru
-    skill_list_id: 153
+    id:      772
+    species: tarutaru
     attributes:
       combat:
         delay: 0
@@ -539,9 +545,9 @@ templates:
         type: [scripted]
 
   Confederate_Mantelet:
-    id:            776
-    species:       fortifications
-    skill_list_id: 239
+    id:         776
+    species:    fortifications
+    skill_list: thunderclaw_thuban
     attributes:
       combat:
         delay: 0
@@ -555,10 +561,10 @@ templates:
         type: [scripted]
 
   Coquecigrue:
-    id:            792
-    species:       cockatrice
-    type:          [notorious]
-    spell_list_id: 207
+    id:         792
+    species:    cockatrice
+    type:       [notorious]
+    spell_list: earthspirit
     attributes:
       combat:
         skill: staff
@@ -584,9 +590,9 @@ templates:
           item:   coquecigrue_skin
 
   Crocodile_Mercenary:
-    id:            842
-    species:       mithra
-    skill_list_id: 151
+    id:         842
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -610,9 +616,9 @@ templates:
         type: [scripted]
 
   Dalzakk:
-    id:            896
-    species:       galks
-    skill_list_id: 146
+    id:         896
+    species:    galks
+    skill_list: gowam
     attributes:
       combat:
         skill: hand_to_hand
@@ -635,9 +641,9 @@ templates:
         type: [scripted]
 
   Darach:
-    id:            903
-    species:       treant
-    skill_list_id: 245
+    id:         903
+    species:    treant
+    skill_list: treant
     attributes:
       combat:
         delay: 0
@@ -650,9 +656,9 @@ templates:
         type: [scripted]
 
   Dee_Xalmo_the_Grim:
-    id:            953
-    species:       yagudo_s
-    skill_list_id: 360
+    id:         953
+    species:    yagudo_s
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: hand_to_hand
@@ -674,9 +680,9 @@ templates:
         type: [scripted]
 
   Degenhard:
-    id:            960
-    species:       humes
-    skill_list_id: 149
+    id:         960
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: hand_to_hand
@@ -692,11 +698,20 @@ templates:
         type: [scripted]
 
   Deorc:
-    id:            7023
-    species:       dark_elemental
-    type:          [notorious]
-    spell_list_id: 445
-    skill_list_id: 100
+    id:      7023
+    species: dark_elemental
+    type:    [notorious]
+    spells:
+      - bio_iii
+      - drain
+      - aspir
+      - stun
+      - dispel
+      - absorb_agi
+      - absorb_int
+      - absorb_mnd
+      - absorb_chr
+      - sleepga_ii
     attributes:
       combat:
         skill: staff
@@ -712,9 +727,9 @@ templates:
         hp: 4400
 
   Divine_Ascetic:
-    id:            1055
-    species:       yagudo_s
-    skill_list_id: 360
+    id:         1055
+    species:    yagudo_s
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: hand_to_hand
@@ -734,10 +749,10 @@ templates:
         type: [scripted]
 
   Divine_Assassin:
-    id:            1056
-    species:       yagudo_s
-    spell_list_id: 7
-    skill_list_id: 360
+    id:         1056
+    species:    yagudo_s
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -755,9 +770,9 @@ templates:
         type: [scripted]
 
   Divine_Disseminator:
-    id:            1057
-    species:       yagudo_s
-    skill_list_id: 270
+    id:         1057
+    species:    yagudo_s
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_katana
@@ -776,10 +791,10 @@ templates:
         type: [scripted]
 
   Divine_Liturgist:
-    id:            1060
-    species:       yagudo_s
-    spell_list_id: 21
-    skill_list_id: 270
+    id:         1060
+    species:    yagudo_s
+    spell_list: beastmen_blm
+    skill_list: yagudo
     attributes:
       combat:
         skill: katana
@@ -798,9 +813,9 @@ templates:
         type: [scripted]
 
   Divine_Pilgrim:
-    id:            1062
-    species:       yagudo_s
-    skill_list_id: 270
+    id:         1062
+    species:    yagudo_s
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -820,9 +835,9 @@ templates:
         type: [scripted]
 
   Divine_Templar:
-    id:            1064
-    species:       yagudo_s
-    skill_list_id: 270
+    id:         1064
+    species:    yagudo_s
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_axe
@@ -841,9 +856,9 @@ templates:
         type: [scripted]
 
   Diving_Beetle_past:
-    id:            6310
-    species:       beetle
-    skill_list_id: 49
+    id:         6310
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -870,10 +885,10 @@ templates:
         beetle_jaw:   0
 
   Dusk_Raider:
-    id:            1143
-    species:       humes
-    spell_list_id: 5
-    skill_list_id: 149
+    id:         1143
+    species:    humes
+    spell_list: beastmen_drk
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -897,10 +912,10 @@ templates:
         type: [scripted]
 
   Duskraven:
-    id:            1141
-    species:       humes
-    spell_list_id: 5
-    skill_list_id: 149
+    id:         1141
+    species:    humes
+    spell_list: beastmen_drk
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: great_sword
@@ -924,10 +939,9 @@ templates:
         type: [scripted]
 
   Earth_Elemental:
-    id:            1160
-    species:       earth_elemental
-    spell_list_id: 13
-    skill_list_id: 101
+    id:         1160
+    species:    earth_elemental
+    spell_list: elemental_earth
     attributes:
       combat:
         skill: staff
@@ -957,11 +971,10 @@ templates:
           item:   earth_cluster
 
   Earth_Elemental_Small:
-    id:            7170
-    display_name:  Earth_Elemental
-    species:       earth_elemental
-    spell_list_id: 13
-    skill_list_id: 101
+    id:           7170
+    display_name: Earth_Elemental
+    species:      earth_elemental
+    spell_list:   elemental_earth
     attributes:
       combat:
         skill: staff
@@ -990,11 +1003,10 @@ templates:
           item:   earth_cluster
 
   Eorthe:
-    id:            7025
-    species:       earth_elemental
-    type:          [notorious]
-    spell_list_id: 447
-    skill_list_id: 101
+    id:      7025
+    species: earth_elemental
+    type:    [notorious]
+    spells:  [stoneskin, enstone, stone_iv, stonega_iii, quake, rasp]
     attributes:
       combat:
         skill: staff
@@ -1010,10 +1022,10 @@ templates:
         hp: 4400
 
   Eurytos:
-    id:            1262
-    species:       gigas
-    type:          [notorious]
-    skill_list_id: 127
+    id:         1262
+    species:    gigas
+    type:       [notorious]
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: axe
@@ -1033,9 +1045,9 @@ templates:
         type: [scripted]
 
   Faerie:
-    id:            1279
-    species:       pixie
-    skill_list_id: 195
+    id:         1279
+    species:    pixie
+    skill_list: pixie
     attributes:
       render:
         look:
@@ -1047,9 +1059,9 @@ templates:
         type: [scripted]
 
   Federation_Dispenser:
-    id:            1314
-    species:       mithra
-    skill_list_id: 151
+    id:         1314
+    species:    mithra
+    skill_list: gears2
     attributes:
       render:
         look:
@@ -1071,10 +1083,10 @@ templates:
         type: [scripted]
 
   Ferreous_Coffin:
-    id:            1324
-    species:       galks
-    spell_list_id: 20
-    skill_list_id: 146
+    id:         1324
+    species:    galks
+    spell_list: beastmen_whm
+    skill_list: gowam
     attributes:
       combat:
         skill: club
@@ -1099,9 +1111,9 @@ templates:
         type: [scripted]
 
   Fiendish_Leechkeeper:
-    id:            1333
-    species:       imp
-    skill_list_id: 165
+    id:         1333
+    species:    imp
+    skill_list: imp
     attributes:
       combat:
         skill: great_sword
@@ -1121,9 +1133,9 @@ templates:
         type: [scripted]
 
   Flame_Giant:
-    id:            1358
-    species:       ifrit
-    skill_list_id: 38
+    id:         1358
+    species:    ifrit
+    skill_list: avatar_ifrit_misc
     attributes:
       combat:
         skill: axe
@@ -1158,9 +1170,8 @@ templates:
         type: [scripted]
 
   Gariri:
-    id:            1470
-    species:       tarutaru
-    skill_list_id: 153
+    id:      1470
+    species: tarutaru
     attributes:
       render:
         look:
@@ -1184,9 +1195,9 @@ templates:
         type: [scripted]
 
   Gigas_Mercenary:
-    id:            1574
-    species:       gigas
-    skill_list_id: 126
+    id:         1574
+    species:    gigas
+    skill_list: gigas_armed_lightning
     attributes:
       combat:
         skill: club
@@ -1205,9 +1216,9 @@ templates:
         type: [scripted]
 
   Gnat:
-    id:            1628
-    species:       gnat
-    skill_list_id: 131
+    id:         1628
+    species:    gnat
+    skill_list: gnat
     attributes:
       combat:
         skill: dagger
@@ -1232,10 +1243,10 @@ templates:
         gnat_wing: 0
 
   Goblin_Flagman:
-    id:            1660
-    species:       goblin_s
-    spell_list_id: 3
-    skill_list_id: 133
+    id:         1660
+    species:    goblin_s
+    spell_list: beastmen_rdm
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -1266,10 +1277,10 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Grenadier:
-    id:            1669
-    species:       goblin_s
-    spell_list_id: 5
-    skill_list_id: 133
+    id:         1669
+    species:    goblin_s
+    spell_list: beastmen_drk
+    skill_list: goblin
     attributes:
       combat:
         skill: sword
@@ -1302,9 +1313,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Guerrilla:
-    id:            1671
-    species:       goblin_s
-    skill_list_id: 133
+    id:         1671
+    species:    goblin_s
+    skill_list: goblin
     attributes:
       combat:
         skill: axe
@@ -1337,9 +1348,9 @@ templates:
         goblin_mushpot:            0
 
   Goblin_Lansquenet:
-    id:            1681
-    species:       goblin_s
-    skill_list_id: 133
+    id:         1681
+    species:    goblin_s
+    skill_list: goblin
     attributes:
       combat:
         skill: great_sword
@@ -1378,9 +1389,9 @@ templates:
         type: [scripted]
 
   Goblin_Toxophilite:
-    id:            1740
-    species:       goblin_s
-    skill_list_id: 133
+    id:         1740
+    species:    goblin_s
+    skill_list: goblin
     attributes:
       combat:
         skill: dagger
@@ -1411,9 +1422,9 @@ templates:
         goblin_mushpot:            0
 
   Goblins_Beetle:
-    id:            1723
-    species:       beetle
-    skill_list_id: 49
+    id:         1723
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: club
@@ -1431,10 +1442,10 @@ templates:
         type: [scripted]
 
   Gorebeak:
-    id:            1764
-    species:       bird
-    type:          [notorious]
-    skill_list_id: 55
+    id:         1764
+    species:    bird
+    type:       [notorious]
+    skill_list: bird
     attributes:
       combat:
         skill: axe
@@ -1449,9 +1460,9 @@ templates:
         type: [scripted]
 
   Gouger_Beetle:
-    id:            5343
-    species:       beetle
-    skill_list_id: 49
+    id:         5343
+    species:    beetle
+    skill_list: beetle
     attributes:
       combat:
         skill: polearm
@@ -1481,10 +1492,10 @@ templates:
     content: abyssea
 
   Gugalanna:
-    id:            5150
-    species:       taurus
-    type:          [notorious]
-    skill_list_id: 240
+    id:         5150
+    species:    taurus
+    type:       [notorious]
+    skill_list: tauri
     attributes:
       combat:
         skill: staff
@@ -1508,9 +1519,9 @@ templates:
         type: [scripted]
 
   Haja_Zhwan:
-    id:            1875
-    species:       mithra
-    skill_list_id: 151
+    id:         1875
+    species:    mithra
+    skill_list: gears2
     attributes:
       render:
         look:
@@ -1534,10 +1545,10 @@ templates:
         type: [scripted]
 
   Herensugue:
-    id:            5151
-    species:       raptor
-    type:          [notorious]
-    skill_list_id: 239
+    id:         5151
+    species:    raptor
+    type:       [notorious]
+    skill_list: thunderclaw_thuban
     attributes:
       combat:
         skill: scythe
@@ -1564,9 +1575,9 @@ templates:
           item:   herensugue_skin
 
   Hill_Lizard_past:
-    id:            5641
-    species:       hill_lizard
-    skill_list_id: 174
+    id:         5641
+    species:    hill_lizard
+    skill_list: lizard
     attributes:
       combat:
         skill: scythe
@@ -1594,10 +1605,10 @@ templates:
         lizard_egg:  0
 
   Hyakinthos:
-    id:            5725
-    species:       mandragora
-    type:          [notorious]
-    skill_list_id: 767
+    id:         5725
+    species:    mandragora
+    type:       [notorious]
+    skill_list: lamina_hyakinthos
     attributes:
       combat:
         skill: hand_to_hand
@@ -1622,10 +1633,9 @@ templates:
           item:   lavas_ring
 
   Ice_Fiend:
-    id:            2044
-    species:       ice_elemental
-    spell_list_id: 21
-    skill_list_id: 103
+    id:         2044
+    species:    ice_elemental
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -1643,11 +1653,11 @@ templates:
         type: [scripted]
 
   Iqi-Balam:
-    id:            2087
-    species:       coeurl
-    type:          [notorious]
-    spell_list_id: 21
-    skill_list_id: 71
+    id:         2087
+    species:    coeurl
+    type:       [notorious]
+    spell_list: beastmen_blm
+    skill_list: coeurl
     attributes:
       combat:
         skill: staff
@@ -1680,9 +1690,9 @@ templates:
         type: [scripted]
 
   Jajaro:
-    id:            2137
-    species:       buffalo
-    skill_list_id: 57
+    id:         2137
+    species:    buffalo
+    skill_list: buffalo
     attributes:
       combat:
         skill: axe
@@ -1699,10 +1709,10 @@ templates:
         type: [scripted]
 
   Kagetora:
-    id:            2179
-    species:       humes
-    spell_list_id: 7
-    skill_list_id: 149
+    id:         2179
+    species:    humes
+    spell_list: beastmen_nin
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: katana
@@ -1726,12 +1736,12 @@ templates:
         type: [scripted]
 
   Kaiser_Behemoth_S:
-    id:            2180
-    display_name:  Kaiser_Behemoth
-    species:       behemoth
-    type:          [notorious, battlefield]
-    spell_list_id: 126
-    skill_list_id: 479
+    id:           2180
+    display_name: Kaiser_Behemoth
+    species:      behemoth
+    type:         [notorious, battlefield]
+    spells:       [meteor]
+    skill_list:   king_behemoth
     attributes:
       combat:
         skill: great_axe
@@ -1755,9 +1765,8 @@ templates:
         type: [scripted]
 
   Kayeel-Payeel:
-    id:            2197
-    species:       tarutaru
-    skill_list_id: 153
+    id:      2197
+    species: tarutaru
     attributes:
       combat:
         delay: 0
@@ -1782,10 +1791,10 @@ templates:
         type: [scripted]
 
   Kazan_the_Peerless:
-    id:            2198
-    species:       yagudo_s
-    spell_list_id: 7
-    skill_list_id: 360
+    id:         2198
+    species:    yagudo_s
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -1805,10 +1814,10 @@ templates:
         type: [scripted]
 
   Kilhwch:
-    id:            2226
-    species:       humes
-    spell_list_id: 4
-    skill_list_id: 149
+    id:         2226
+    species:    humes
+    spell_list: beastmen_pld
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: sword
@@ -1833,9 +1842,9 @@ templates:
         type: [scripted]
 
   Kyo:
-    id:            2306
-    species:       roc
-    skill_list_id: 125
+    id:         2306
+    species:    roc
+    skill_list: giant_bird
     attributes:
       combat:
         skill: staff
@@ -1854,9 +1863,9 @@ templates:
         type: [scripted]
 
   Laa_Heha_the_Falconer:
-    id:            2307
-    species:       yagudo_s
-    skill_list_id: 360
+    id:         2307
+    species:    yagudo_s
+    skill_list: yagudo_nm
     attributes:
       combat:
         delay: 0
@@ -1868,11 +1877,10 @@ templates:
         type: [scripted]
 
   Lacus:
-    id:            7029
-    species:       water_elemental
-    type:          [notorious]
-    spell_list_id: 450
-    skill_list_id: 106
+    id:      7029
+    species: water_elemental
+    type:    [notorious]
+    spells:  [aquaveil, enwater, water_iv, waterga_iii, flood, poisonga_ii]
     attributes:
       combat:
         skill: staff
@@ -1888,9 +1896,9 @@ templates:
         hp: 4400
 
   Lerren:
-    id:            2391
-    species:       tiger
-    skill_list_id: 242
+    id:         2391
+    species:    tiger
+    skill_list: tiger
     attributes:
       render:
         look:
@@ -1903,10 +1911,10 @@ templates:
         type: [scripted]
 
   Lewenhart:
-    id:            2403
-    species:       humes
-    spell_list_id: 6
-    skill_list_id: 149
+    id:         2403
+    species:    humes
+    spell_list: beastmen_brd
+    skill_list: humanoid_hume
     attributes:
       combat:
         skill: club
@@ -1930,9 +1938,9 @@ templates:
         type: [scripted]
 
   Lhu_Mhakaracca:
-    id:            2405
-    species:       mithra
-    skill_list_id: 151
+    id:         2405
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -1958,9 +1966,8 @@ templates:
         type: [scripted]
 
   Libran_Caster:
-    id:            2406
-    species:       tarutaru
-    skill_list_id: 153
+    id:      2406
+    species: tarutaru
     attributes:
       combat:
         delay: 0
@@ -1984,9 +1991,9 @@ templates:
         type: [scripted]
 
   Lycopodium:
-    id:            2456
-    species:       lycopodium
-    skill_list_id: 178
+    id:         2456
+    species:    lycopodium
+    skill_list: mandragora
     attributes:
       combat:
         skill: hand_to_hand
@@ -2012,9 +2019,9 @@ templates:
         ball_of_saruta_cotton:   0
 
   Lynx_SCS:
-    id:            5348
-    species:       coeurl
-    skill_list_id: 162
+    id:         5348
+    species:    coeurl
+    skill_list: coeurl_wotg
     attributes:
       combat:
         skill: dagger
@@ -2039,11 +2046,11 @@ templates:
         slice_of_coeurl_meat: 0
 
   Maat_campaign:
-    id:            6823
-    display_name:  Maat
-    species:       humes
-    type:          [notorious, battlefield]
-    skill_list_id: 335
+    id:           6823
+    display_name: Maat
+    species:      humes
+    type:         [notorious, battlefield]
+    skill_list:   maat
     attributes:
       combat:
         skill:    hand_to_hand
@@ -2061,9 +2068,9 @@ templates:
         type: [scripted]
 
   Midnight_Wings_SCS:
-    id:            6431
-    species:       flock_bat
-    skill_list_id: 2015
+    id:         6431
+    species:    flock_bat
+    skill_list: bats_cop
     attributes:
       combat:
         skill: club
@@ -2090,9 +2097,9 @@ templates:
         bat_wing: 0
 
   Momowa:
-    id:            2730
-    species:       bird
-    skill_list_id: 55
+    id:         2730
+    species:    bird
+    skill_list: bird
     attributes:
       combat:
         skill: dagger
@@ -2107,11 +2114,11 @@ templates:
         type: [scripted]
 
   Moo_Ouzi_the_SwiftbladeS:
-    id:            1247
-    display_name:  Moo_Ouzi_the_Swiftblade
-    species:       whitehead_yagudo_s
-    type:          [notorious]
-    skill_list_id: 360
+    id:           1247
+    display_name: Moo_Ouzi_the_Swiftblade
+    species:      whitehead_yagudo_s
+    type:         [notorious]
+    skill_list:   yagudo_nm
     attributes:
       combat:
         skill: great_katana
@@ -2131,10 +2138,10 @@ templates:
         type: [scripted]
 
   Moon_Bat_Sauromugue_Champaign_S:
-    id:            6466
-    display_name:  Moon_Bat
-    species:       bat
-    skill_list_id: 224
+    id:           6466
+    display_name: Moon_Bat
+    species:      bat
+    skill_list:   bat_cop
     attributes:
       combat:
         skill: club
@@ -2164,10 +2171,10 @@ templates:
         bat_wing: 0
 
   Muu_Buxu_the_Elusive:
-    id:            2776
-    species:       yagudo_s
-    spell_list_id: 7
-    skill_list_id: 360
+    id:         2776
+    species:    yagudo_s
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -2204,9 +2211,9 @@ templates:
         type: [scripted]
 
   Odzmanouk:
-    id:            2946
-    species:       black_wyrm
-    skill_list_id: 260
+    id:         2946
+    species:    black_wyrm
+    skill_list: fafnir_wyrm
     attributes:
       render:
         look:
@@ -2220,9 +2227,9 @@ templates:
         type: [scripted]
 
   Oggbi:
-    id:            2949
-    species:       galks
-    skill_list_id: 146
+    id:         2949
+    species:    galks
+    skill_list: gowam
     attributes:
       combat:
         skill: hand_to_hand
@@ -2247,9 +2254,9 @@ templates:
         type: [scripted]
 
   Papako:
-    id:            3096
-    species:       manticore
-    skill_list_id: 179
+    id:         3096
+    species:    manticore
+    skill_list: manticore
     attributes:
       combat:
         delay: 0
@@ -2265,9 +2272,8 @@ templates:
         type: [scripted]
 
   Piscean_Caster:
-    id:            3139
-    species:       tarutaru
-    skill_list_id: 153
+    id:      3139
+    species: tarutaru
     attributes:
       combat:
         delay: 0
@@ -2291,10 +2297,10 @@ templates:
         type: [scripted]
 
   Plenilune_Ronin:
-    id:            3158
-    species:       yagudo_s
-    spell_list_id: 7
-    skill_list_id: 360
+    id:         3158
+    species:    yagudo_s
+    spell_list: beastmen_nin
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: dagger
@@ -2312,10 +2318,10 @@ templates:
         type: [scripted]
 
   Popochu:
-    id:            3176
-    species:       dhalmel
-    spell_list_id: 20
-    skill_list_id: 80
+    id:         3176
+    species:    dhalmel
+    spell_list: beastmen_whm
+    skill_list: dhalmel
     attributes:
       combat:
         skill: club
@@ -2332,9 +2338,9 @@ templates:
         type: [scripted]
 
   Poroggo_Prince:
-    id:            3184
-    species:       green_poroggo
-    skill_list_id: 196
+    id:         3184
+    species:    green_poroggo
+    skill_list: poroggo
     attributes:
       render:
         look:
@@ -2345,9 +2351,9 @@ templates:
         type: [scripted]
 
   Poroggo_Servant:
-    id:            3186
-    species:       toad
-    skill_list_id: 196
+    id:         3186
+    species:    toad
+    skill_list: poroggo
     attributes:
       render:
         look:
@@ -2358,11 +2364,10 @@ templates:
         type: [scripted]
 
   Pruina:
-    id:            7022
-    species:       ice_elemental
-    type:          [notorious]
-    spell_list_id: 444
-    skill_list_id: 103
+    id:      7022
+    species: ice_elemental
+    type:    [notorious]
+    spells:  [paralyze, blizzard_iv, blizzaga_iii, freeze, frost, ice_spikes, bind, enblizzard_ii]
     attributes:
       combat:
         skill: staff
@@ -2380,11 +2385,10 @@ templates:
         hp: 4400
 
   Puretos:
-    id:            7028
-    species:       fire_elemental
-    type:          [notorious]
-    spell_list_id: 449
-    skill_list_id: 102
+    id:      7028
+    species: fire_elemental
+    type:    [notorious]
+    spells:  [enfire, fire_iv, firaga_iii, flare, burn, blaze_spikes]
     attributes:
       combat:
         skill: staff
@@ -2400,9 +2404,9 @@ templates:
         hp: 4400
 
   Pya:
-    id:            3239
-    species:       roc
-    skill_list_id: 125
+    id:         3239
+    species:    roc
+    skill_list: giant_bird
     attributes:
       combat:
         skill: club
@@ -2423,9 +2427,9 @@ templates:
         type: [scripted]
 
   Python_Mercenary:
-    id:            3243
-    species:       mithra
-    skill_list_id: 151
+    id:         3243
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -2450,9 +2454,9 @@ templates:
         type: [scripted]
 
   Raid_Raptor:
-    id:            3309
-    species:       raptor
-    skill_list_id: 210
+    id:         3309
+    species:    raptor
+    skill_list: raptor_1
     attributes:
       combat:
         skill: scythe
@@ -2472,10 +2476,10 @@ templates:
         type: [scripted]
 
   Raigegue_R_dOraguille:
-    id:            3310
-    species:       corse
-    spell_list_id: 21
-    skill_list_id: 74
+    id:         3310
+    species:    corse
+    spell_list: beastmen_blm
+    skill_list: corse
     attributes:
       combat:
         skill: club
@@ -2497,10 +2501,9 @@ templates:
         type: [scripted]
 
   Rainemard:
-    id:            3312
-    species:       elvaan
-    spell_list_id: 3
-    skill_list_id: 145
+    id:         3312
+    species:    elvaan
+    spell_list: beastmen_rdm
     attributes:
       combat:
         skill: sword
@@ -2523,9 +2526,9 @@ templates:
         type: [scripted]
 
   Rikoh_Wahcondalo:
-    id:            3366
-    species:       mithra
-    skill_list_id: 151
+    id:         3366
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -2538,9 +2541,8 @@ templates:
         type: [scripted]
 
   Rongo-Nango:
-    id:            3391
-    species:       tarutaru
-    skill_list_id: 153
+    id:      3391
+    species: tarutaru
     attributes:
       combat:
         delay: 0
@@ -2563,11 +2565,11 @@ templates:
         type: [scripted]
 
   Sandworm:
-    id:            3448
-    species:       sandworm
-    type:          [notorious]
-    skill_list_id: 215
-    title:         sandworm_wrangler
+    id:         3448
+    species:    sandworm
+    type:       [notorious]
+    skill_list: sandworm_2
+    title:      sandworm_wrangler
     attributes:
       combat:
         skill:    scythe
@@ -2585,9 +2587,9 @@ templates:
         respawn: 86400
 
   Sauromugue_Skink_past:
-    id:            5646
-    species:       raptor
-    skill_list_id: 376
+    id:         5646
+    species:    raptor
+    skill_list: raptor_2
     attributes:
       combat:
         skill: scythe
@@ -2611,9 +2613,9 @@ templates:
         raptor_skin: 0
 
   Scavenging_Hound_past:
-    id:            6529
-    species:       hound
-    skill_list_id: 143
+    id:         6529
+    species:    hound
+    skill_list: hound_2
     attributes:
       combat:
         skill: sword
@@ -2639,9 +2641,8 @@ templates:
         revival_tree_root: 0
 
   Scorpion_Caster:
-    id:            3504
-    species:       tarutaru
-    skill_list_id: 153
+    id:      3504
+    species: tarutaru
     attributes:
       combat:
         delay: 0
@@ -2665,10 +2666,10 @@ templates:
         type: [scripted]
 
   Shadoweye:
-    id:            6608
-    species:       ahriman
-    spell_list_id: 11
-    skill_list_id: 4
+    id:         6608
+    species:    ahriman
+    spell_list: ahriman
+    skill_list: ahriman
     attributes:
       combat:
         skill: staff
@@ -2689,9 +2690,9 @@ templates:
         type: [scripted]
 
   Shadoweye_Gnat:
-    id:            3562
-    species:       gnat
-    skill_list_id: 131
+    id:         3562
+    species:    gnat
+    skill_list: gnat
     attributes:
       combat:
         skill: dagger
@@ -2711,10 +2712,10 @@ templates:
         type: [scripted]
 
   Shadowfang:
-    id:            3563
-    species:       kindred
-    type:          [event]
-    skill_list_id: 358
+    id:         3563
+    species:    kindred
+    type:       [event]
+    skill_list: kindred_2
     attributes:
       combat:
         skill: axe
@@ -2735,10 +2736,9 @@ templates:
         type: [scripted]
 
   Shadowfang_Void:
-    id:            3564
-    species:       dark_elemental
-    spell_list_id: 5
-    skill_list_id: 100
+    id:         3564
+    species:    dark_elemental
+    spell_list: beastmen_drk
     attributes:
       combat:
         skill: club
@@ -2758,10 +2758,10 @@ templates:
         type: [scripted]
 
   Shadowhand:
-    id:            3565
-    species:       fomor
-    type:          [event]
-    skill_list_id: 115
+    id:         3565
+    species:    fomor
+    type:       [event]
+    skill_list: fomor_1
     attributes:
       combat:
         skill: staff
@@ -2790,9 +2790,9 @@ templates:
         type: [scripted]
 
   Shadowhand_Cuirassier:
-    id:            3566
-    species:       fomor
-    skill_list_id: 115
+    id:         3566
+    species:    fomor
+    skill_list: fomor_1
     attributes:
       combat:
         skill: sword
@@ -2819,10 +2819,10 @@ templates:
         type: [scripted]
 
   Shadowhorn:
-    id:            3569
-    species:       taurus
-    type:          [event]
-    skill_list_id: 240
+    id:         3569
+    species:    taurus
+    type:       [event]
+    skill_list: tauri
     attributes:
       combat:
         skill: scythe
@@ -2844,9 +2844,9 @@ templates:
         type: [scripted]
 
   Shadowhorn_Stormer:
-    id:            3570
-    species:       gigas
-    skill_list_id: 127
+    id:         3570
+    species:    gigas
+    skill_list: gigas_unarmed_lightning
     attributes:
       combat:
         skill: hand_to_hand
@@ -2866,11 +2866,28 @@ templates:
         type: [scripted]
 
   Skuld:
-    id:            7030
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 451
-    skill_list_id: 195
+    id:      7030
+    species: pixie
+    type:    [notorious]
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - paralyga
+      - slowga
+      - dispelga
+      - bindga
+      - graviga
+    skill_list: pixie
     attributes:
       combat:
         skill: staff
@@ -2898,10 +2915,10 @@ templates:
           item:   veela_cape
 
   Sprite:
-    id:            3745
-    species:       pixie
-    spell_list_id: 20
-    skill_list_id: 195
+    id:         3745
+    species:    pixie
+    spell_list: beastmen_whm
+    skill_list: pixie
     attributes:
       combat:
         skill: scythe
@@ -2922,9 +2939,9 @@ templates:
           item:   pinch_of_stygian_ash
 
   Tabar_Beak_past:
-    id:            4949
-    species:       cockatrice
-    skill_list_id: 70
+    id:         4949
+    species:    cockatrice
+    skill_list: cockatrice
     attributes:
       combat:
         skill: club
@@ -2950,10 +2967,9 @@ templates:
         giant_bird_feather: 0
 
   Thunder_Fiend:
-    id:            3913
-    species:       thunder_elemental
-    spell_list_id: 21
-    skill_list_id: 105
+    id:         3913
+    species:    thunder_elemental
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -2971,11 +2987,10 @@ templates:
         type: [scripted]
 
   Thunor:
-    id:            7027
-    species:       thunder_elemental
-    type:          [notorious]
-    spell_list_id: 448
-    skill_list_id: 105
+    id:      7027
+    species: thunder_elemental
+    type:    [notorious]
+    spells:  [enthunder, thunder_iv, thundaga_iii, burst, shock, shock_spikes]
     attributes:
       combat:
         skill: staff
@@ -2991,10 +3006,10 @@ templates:
         hp: 4400
 
   Time_Bomb:
-    id:            3920
-    species:       bomb
-    type:          [notorious, battlefield]
-    skill_list_id: 56
+    id:         3920
+    species:    bomb
+    type:       [notorious, battlefield]
+    skill_list: bomb
     attributes:
       combat:
         skill: axe
@@ -3013,9 +3028,9 @@ templates:
         type: [scripted]
 
   Titania:
-    id:            3926
-    species:       pixie
-    skill_list_id: 195
+    id:         3926
+    species:    pixie
+    skill_list: pixie
     attributes:
       render:
         look:
@@ -3026,9 +3041,9 @@ templates:
         type: [scripted]
 
   Ulla:
-    id:            4081
-    species:       humes
-    skill_list_id: 149
+    id:         4081
+    species:    humes
+    skill_list: humanoid_hume
     attributes:
       combat:
         delay: 0
@@ -3053,11 +3068,11 @@ templates:
         type: [scripted]
 
   Urd:
-    id:            7031
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 452
-    skill_list_id: 195
+    id:         7031
+    species:    pixie
+    type:       [notorious]
+    spells:     [cure_iv, protect_iv, shell_iv, stoneskin, regen]
+    skill_list: pixie
     attributes:
       combat:
         skill: staff
@@ -3083,9 +3098,9 @@ templates:
           item:   choreia_earring
 
   Vahi:
-    id:            4118
-    species:       scorpion
-    skill_list_id: 217
+    id:         4118
+    species:    scorpion
+    skill_list: scorpion
     attributes:
       combat:
         delay: 0
@@ -3100,9 +3115,9 @@ templates:
         type: [scripted]
 
   Vee_Qiqa_the_Decreer:
-    id:            4212
-    species:       manifest
-    skill_list_id: 360
+    id:         4212
+    species:    manifest
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: great_sword
@@ -3123,11 +3138,10 @@ templates:
         type: [scripted]
 
   Vee_Qiqas_Elemental:
-    id:            4211
-    species:       air_elemental
-    type:          [battlefield]
-    spell_list_id: 21
-    skill_list_id: 99
+    id:         4211
+    species:    air_elemental
+    type:       [battlefield]
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -3149,12 +3163,12 @@ templates:
         type: [scripted]
 
   Verthandi:
-    id:            7032
-    species:       pixie
-    type:          [notorious]
-    spell_list_id: 453
-    skill_list_id: 195
-    title:         verthandi_ensnarer
+    id:         7032
+    species:    pixie
+    type:       [notorious]
+    spells:     [holy_ii, protect_v, shell_v, stoneskin, regen]
+    skill_list: pixie
+    title:      verthandi_ensnarer
     attributes:
       combat:
         skill: staff
@@ -3302,9 +3316,9 @@ templates:
             wyvern_skin:              0.5
 
   Vhino_Delkahngo:
-    id:            4227
-    species:       mithra
-    skill_list_id: 151
+    id:         4227
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -3330,9 +3344,9 @@ templates:
         type: [scripted]
 
   War_Lynx:
-    id:            4298
-    species:       coeurl
-    skill_list_id: 162
+    id:         4298
+    species:    coeurl
+    skill_list: coeurl_wotg
     attributes:
       combat:
         skill: dagger
@@ -3350,10 +3364,10 @@ templates:
         type: [scripted]
 
   War_Lynx_Small:
-    id:            7261
-    display_name:  War_Lynx
-    species:       coeurl
-    skill_list_id: 162
+    id:           7261
+    display_name: War_Lynx
+    species:      coeurl
+    skill_list:   coeurl_wotg
     attributes:
       combat:
         skill: dagger
@@ -3370,9 +3384,9 @@ templates:
         type: [scripted]
 
   Wildcat_Vanguard:
-    id:            4338
-    species:       mithra
-    skill_list_id: 151
+    id:         4338
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -3396,9 +3410,9 @@ templates:
         type: [scripted]
 
   Wildcat_Volunteer:
-    id:            4339
-    species:       mithra
-    skill_list_id: 151
+    id:         4339
+    species:    mithra
+    skill_list: gears2
     attributes:
       combat:
         delay: 0
@@ -3423,10 +3437,10 @@ templates:
         type: [scripted]
 
   Yaa_Haqa_the_Pious:
-    id:            4401
-    species:       yagudo_s
-    spell_list_id: 21
-    skill_list_id: 360
+    id:         4401
+    species:    yagudo_s
+    spell_list: beastmen_blm
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: axe
@@ -3447,10 +3461,10 @@ templates:
         type: [scripted]
 
   Yagudo_Abbot_outdoor_S:
-    id:            6264
-    species:       yagudo_s
-    spell_list_id: 20
-    skill_list_id: 360
+    id:         6264
+    species:    yagudo_s
+    spell_list: beastmen_whm
+    skill_list: yagudo_nm
     attributes:
       combat:
         skill: sword
@@ -3482,10 +3496,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Genja:
-    id:            4420
-    species:       whitehead_yagudo_s
-    spell_list_id: 7
-    skill_list_id: 270
+    id:         4420
+    species:    whitehead_yagudo_s
+    spell_list: beastmen_nin
+    skill_list: yagudo
     attributes:
       combat:
         skill: dagger
@@ -3505,9 +3519,9 @@ templates:
         type: [scripted]
 
   Yagudo_Guard:
-    id:            4421
-    species:       yagudo_s
-    skill_list_id: 270
+    id:         4421
+    species:    yagudo_s
+    skill_list: yagudo
     attributes:
       speed:           72
       animation_speed: 40
@@ -3528,9 +3542,9 @@ templates:
         type: [scripted]
 
   Yagudo_Inquisitor_past:
-    id:            5485
-    species:       yagudo_s
-    skill_list_id: 270
+    id:         5485
+    species:    yagudo_s
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_katana
@@ -3560,10 +3574,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Lutenist_past:
-    id:            5492
-    species:       yagudo_s
-    spell_list_id: 6
-    skill_list_id: 270
+    id:         5492
+    species:    yagudo_s
+    spell_list: beastmen_brd
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -3597,10 +3611,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Missionary:
-    id:            4433
-    species:       yagudo_s
-    spell_list_id: 7
-    skill_list_id: 270
+    id:         4433
+    species:    yagudo_s
+    spell_list: beastmen_nin
+    skill_list: yagudo
     attributes:
       combat:
         skill: dagger
@@ -3630,10 +3644,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Prior_past:
-    id:            5491
-    species:       yagudo_s
-    spell_list_id: 21
-    skill_list_id: 270
+    id:         5491
+    species:    yagudo_s
+    spell_list: beastmen_blm
+    skill_list: yagudo
     attributes:
       combat:
         skill: axe
@@ -3671,10 +3685,10 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Pythoness:
-    id:            4447
-    species:       yagudo_s
-    spell_list_id: 30
-    skill_list_id: 270
+    id:         4447
+    species:    yagudo_s
+    spells:     [fire_spirit, air_spirit, earth_spirit]
+    skill_list: yagudo
     attributes:
       combat:
         skill: great_axe
@@ -3705,9 +3719,9 @@ templates:
         boiled_tuna_head: 0
 
   Yagudo_Transporter:
-    id:            4457
-    species:       yagudo_s
-    skill_list_id: 270
+    id:         4457
+    species:    yagudo_s
+    skill_list: yagudo
     attributes:
       speed:           72
       animation_speed: 40
@@ -3729,9 +3743,9 @@ templates:
         type: [scripted]
 
   Yagudo_Turret:
-    id:            4458
-    species:       yagudo_turret
-    skill_list_id: 250
+    id:         4458
+    species:    yagudo_turret
+    skill_list: uragnite_shell
     attributes:
       combat:
         skill: scythe
@@ -3750,9 +3764,9 @@ templates:
         type: [scripted]
 
   Yagudo_Zealot_past:
-    id:            5482
-    species:       yagudo_s
-    skill_list_id: 270
+    id:         5482
+    species:    yagudo_s
+    skill_list: yagudo
     attributes:
       combat:
         skill: hand_to_hand
@@ -3785,10 +3799,9 @@ templates:
         boiled_tuna_head: 0
 
   Yagudos_Elemental:
-    id:            4454
-    species:       air_elemental
-    spell_list_id: 21
-    skill_list_id: 99
+    id:         4454
+    species:    air_elemental
+    spell_list: beastmen_blm
     attributes:
       combat:
         skill: staff
@@ -3807,12 +3820,23 @@ templates:
         type: [scripted]
 
   Yilbegan:
-    id:            6999
-    species:       zilant
-    type:          [notorious]
-    spell_list_id: 454
-    skill_list_id: 470
-    title:         yilbegan_hideflayer
+    id:      6999
+    species: zilant
+    type:    [notorious]
+    spells:
+      firaga_iii:   {min_level: 91, max_level: 91}
+      blizzaga_iii: {min_level: 90, max_level: 90}
+      aeroga_iii:   {min_level: 91, max_level: 91}
+      stonega_iii:  {min_level: 90, max_level: 90}
+      thundaga_iii: {min_level: 91, max_level: 91}
+      waterga_iii:  {min_level: 90, max_level: 90}
+      paralyga:     {min_level: 90, max_level: 90}
+      slowga:       {min_level: 90, max_level: 90}
+      silencega:    {min_level: 91, max_level: 91}
+      bindga:       {min_level: 90, max_level: 90}
+      graviga:      {min_level: 91, max_level: 91}
+    skill_list: yilbegan
+    title:      yilbegan_hideflayer
     attributes:
       combat:
         skill: scythe
@@ -3958,9 +3982,8 @@ templates:
             wyvern_skin:              0.5
 
   Zolku-Azolku:
-    id:            4515
-    species:       tarutaru
-    skill_list_id: 153
+    id:      4515
+    species: tarutaru
     attributes:
       combat:
         delay: 0

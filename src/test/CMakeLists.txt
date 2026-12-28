@@ -54,18 +54,26 @@ xi_add_executable(xi_test testserver.rc
     ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/bitset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/char_points_queries_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/abilities_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/data_binding_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/database_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/ecosystems_tree_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/experience_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/job_points_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/merits_dataset_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/mob_spell_lists_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/msg_basic_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/pets_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/skills_dataset_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/mob_skill_lists_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/mob_skills_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/spells_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/weapon_skills_dataset_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/weather_dataset_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/traits_dataset_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/trusts_dataset_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/zones/allies_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/zones/instances_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/zones/mobs_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/zones/npcs_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/data/zones/regions_tests.cpp
@@ -80,6 +88,7 @@ xi_add_executable(xi_test testserver.rc
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/roam_region_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/scheduler_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/transport_voyage_tests.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/weather_container_tests.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tests/ximesh_query_tests.cpp
 )
 add_dependencies(xi_test data_schema_generate)

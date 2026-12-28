@@ -95,6 +95,7 @@ protected:
     Maybe<TargetLOSCache> targetLosCache_;
 
     auto CanSeeTargetCached() -> bool;
+    auto CanMoveToTarget() -> bool;
     auto IsSpecialSkillReady(float currentDistance) const -> bool;
     auto IsSpellReady(const float& currentDistance, const float& meleeRange) const -> bool;
 
@@ -146,6 +147,9 @@ private:
     bool              m_firstSpell{ true };
     timer::time_point m_LastRoamScript{ timer::time_point::min() };
     uint16_t          m_tpThreshold{ 1000 };
+
+    // Set when a fight ends, so the next idle decision checks whether the mob is off its region's surface.
+    bool regionSurfaceCheckDue_{ false };
 
     // TryLink()'s party-link scan is hot; run it only every other combat tick.
     bool linkScanThisTick_{ false };

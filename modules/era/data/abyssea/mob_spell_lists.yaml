@@ -1,0 +1,175 @@
+# Spell lists as they were before the level 99 updates: spells added for level 99 content removed,
+# and level ranges that were later split for higher tiers restored.
+# Any monsters that use the removed spells should be given unique spell lists instead.
+
+mob_spell_lists:
+  beastmen_rdm:
+    spells:
+      dia_ii:       {max_level: 74}
+      dia_iii:      {min_level: 75}
+      diaga_ii:     {max_level: null}
+      protect_iv:   {max_level: null}
+      shell_iv:     {max_level: null}
+      regen:        {max_level: null}
+      fire_iii:     {max_level: null}
+      blizzard_iii: {max_level: null}
+      aero_iii:     {max_level: null}
+      stone_iii:    {max_level: null}
+      thunder_iii:  {max_level: null}
+      water_iii:    {max_level: null}
+      bio_ii:       {max_level: 74}
+      bio_iii:      {min_level: 75}
+      diaga_iii:    null
+      protect_v:    null
+      shell_v:      null
+      regen_ii:     null
+      fire_iv:      null
+      blizzard_iv:  null
+      aero_iv:      null
+      stone_iv:     null
+      thunder_iv:   null
+      water_iv:     null
+
+  beastmen_pld:
+    spells:
+      protect_iv: {max_level: 99}
+      shell_iii:  {max_level: 99}
+      protect_v:  null
+      shell_iv:   null
+
+  beastmen_drk:
+    spells:
+      fire_ii:      {max_level: 99}
+      blizzard_ii:  {max_level: 99}
+      aero_ii:      {max_level: 99}
+      stone_ii:     {max_level: 99}
+      thunder_ii:   {max_level: 99}
+      water_ii:     {max_level: 99}
+      fire_iii:     null
+      blizzard_iii: null
+      aero_iii:     null
+      stone_iii:    null
+      thunder_iii:  null
+      water_iii:    null
+
+  beastmen_brd:
+    spells:
+      foe_requiem_vi:   {max_level: null}
+      horde_lullaby:    {max_level: null}
+      armys_paeon_v:    {max_level: null}
+      foe_requiem_vii:  null
+      horde_lullaby_ii: null
+      armys_paeon_vi:   null
+
+  beastmen_nin:
+    spells:
+      katon_ni:     {max_level: null}
+      hyoton_ni:    {max_level: null}
+      huton_ni:     {max_level: null}
+      doton_ni:     {max_level: null}
+      raiton_ni:    {max_level: null}
+      suiton_ni:    {max_level: null}
+      utsusemi_ni:  {max_level: null}
+      hojo_ni:      {max_level: null}
+      dokumori_ni:  {max_level: null}
+      katon_san:    null
+      hyoton_san:   null
+      huton_san:    null
+      doton_san:    null
+      raiton_san:   null
+      suiton_san:   null
+      utsusemi_san: null
+      hojo_san:     null
+      kurayami_san: null
+      dokumori_san: null
+
+  worm:
+    spells:
+      stone_iv: {max_level: null}
+
+  hecteyes:
+    spells:
+      fire_iv:    {max_level: null}
+      aero_iv:    {max_level: null}
+      thunder_iv: {max_level: null}
+      water_iv:   {max_level: null}
+      fire_v:     null
+      aero_v:     null
+      thunder_v:  null
+      water_v:    null
+
+  ahriman:
+    spells:
+      fire_iv:    {max_level: null}
+      aero_iv:    {max_level: null}
+      thunder_iv: {max_level: null}
+      fire_v:     null
+      aero_v:     null
+      thunder_v:  null
+
+  beastmen_whm:
+    spells:
+      cure_v:     {max_level: null}
+      holy:       {max_level: null}
+      dia_ii:     {max_level: null}
+      banish_iii: {max_level: null}
+      diaga_ii:   {max_level: null}
+      protect_iv: {max_level: null}
+      shell_iv:   {max_level: null}
+      cure_vi:    null
+      holy_ii:    null
+      dia_iii:    null
+      banish_iv:  null
+      diaga_iii:  null
+      protect_v:  null
+      shell_v:    null
+      regen_iv:   null
+
+  beastmen_blm:
+    spells:
+      fire_iv:     {max_level: null}
+      blizzard_iv: {max_level: null}
+      aero_iv:     {max_level: null}
+      stone_iv:    {max_level: null}
+      thunder_iv:  {max_level: null}
+      water_iv:    {max_level: null}
+      aspir:       {max_level: null}
+      fire_v:      null
+      blizzard_v:  null
+      aero_v:      null
+      stone_v:     null
+      thunder_v:   null
+      water_v:     null
+      aspir_ii:    null
+
+  undead:
+    spells:
+      fire_iv:     {max_level: null}
+      blizzard_iv: {max_level: null}
+      aero_iv:     {max_level: null}
+      stone_iv:    {max_level: null}
+      thunder_iv:  {max_level: null}
+      water_iv:    {max_level: null}
+      fire_v:      null
+      blizzard_v:  null
+      aero_v:      null
+      stone_v:     null
+      thunder_v:   null
+      water_v:     null
+
+  magicpot:
+    spells:
+      fire_iv:     {max_level: null}
+      blizzard_iv: {max_level: null}
+      aero_iv:     {max_level: null}
+      stone_iv:    {max_level: null}
+      thunder_iv:  {max_level: null}
+      water_iv:    {max_level: null}
+      aspir:       {max_level: null}
+      fire_v:      null
+      blizzard_v:  null
+      aero_v:      null
+      stone_v:     null
+      thunder_v:   null
+      water_v:     null
+      aspir_ii:    null

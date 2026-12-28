@@ -7,6 +7,7 @@ music:
   night:        105
   battle_solo:  105
   battle_party: 105
+weather: base_16
 
 zonelines:
 
@@ -39,9 +40,9 @@ transport:
             - to:    dock
               after: 20
         - state:     docked
-          seconds:   192
+          seconds:   191
         - state:     closing
-          seconds:   1
+          seconds:   2
         - state:     departing
           hide:      38
           animation: animation_19
@@ -67,9 +68,9 @@ transport:
             - to:    dock
               after: 20
         - state:     docked
-          seconds:   192
+          seconds:   191
         - state:     closing
-          seconds:   1
+          seconds:   2
         - state:     departing
           hide:      38
           animation: animation_19

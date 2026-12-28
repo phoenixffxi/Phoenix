@@ -259,7 +259,11 @@ describe('Normal pet summon placement', function()
         local blocked      = true
         local queries      = 0
         stub('GetFurthestValidPosition', function(mob, distance, angle)
-            queries = queries + 1
+            -- Other Pathfinders in the zone summon their own pets.
+            if mob:getID() == owner:getID() then
+                queries = queries + 1
+            end
+
             if blocked then
                 return nil
             end
@@ -339,9 +343,13 @@ describe('Normal pet summon placement', function()
         assert(pet:isAlive(), 'distance from the summon point must not despawn a following pet')
         assert(pet:checkDistance(owner) < 5, 'the pet must stay with the owner instead of heading home')
 
+        player:gotoZone(xi.zone.GM_HOME)
+        assert(pet:isAlive(), 'the observer leaving the zone must not despawn the pet')
+
         -- Turning the home check back on should despawn the pet at this distance.
         pet:setMobMod(xi.mobMod.DONT_ROAM_HOME, 0)
         pet:clearPath()
+        xi.test.world:tickEntity(pet)
         for _ = 1, 10 do
             xi.test.world:skipTime(1)
             xi.test.world:tickEntity(pet)
@@ -522,7 +530,7 @@ describe('Regular elemental pet stats', function()
 
         owner:spawn()
         oldOwner:spawn()
-        assert(owner:getSpellListId() == 0)
+        assert(owner:getSpellListId() == xi.mobSpellList.NONE)
         pet:spawn()
 
         for petId = xi.petId.FIRE_SPIRIT, xi.petId.DARK_SPIRIT do
@@ -595,7 +603,7 @@ describe('Regular elemental pet stats', function()
 
         owner:spawn()
         pet:despawn()
-        assert(owner:getSpellListId() == 31)
+        assert(owner:getSpellListId() == xi.mobSpellList.KINDRED_SMN)
         owner:triggerListener('TICK', owner, 60000)
         assert(owner:getLocalVar('[Pet]Counting') == 0)
         assert(owner:actionQueueEmpty())
@@ -605,7 +613,7 @@ describe('Regular elemental pet stats', function()
         assert(pet:getMobMod(xi.mobMod.DONT_ROAM_HOME) == 0)
         assert(pet:getName() == 'IceSpirit')
         assert(pet:getMainJob() == xi.job.BLM)
-        assert(pet:getSpellListId() == 205)
+        assert(pet:getSpellListId() == xi.mobSpellList.ICESPIRIT)
     end)
 
     it('keeps the existing SMN pet death rule', function()

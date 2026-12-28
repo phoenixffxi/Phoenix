@@ -125,6 +125,8 @@ auto CMobController::Disengage() -> bool
     PMob->m_neutral  = true;
     m_NeutralTime    = m_Tick;
 
+    regionSurfaceCheckDue_ = true;
+
     rePathCooldownEnd_ = timer::time_point::min();
     lastRePathTarget_  = {};
     lastRePathMobPos_  = {};
@@ -229,6 +231,7 @@ void CMobController::Reset()
 
     setTarget(nullptr);
     ClearFollowTarget();
+    regionSurfaceCheckDue_ = false;
 
     // Clear pathing state so a respawned mob doesn't inherit stale re-path / direct-probe caches.
     rePathCooldownEnd_ = timer::time_point::min();
@@ -442,6 +445,13 @@ auto CMobController::TryCastSpell() -> bool
         return false; // Target out of range.
     }
 
+    // Only the start of a cast checks sight, and only when the mob could close in instead.
+    const bool canSeeOrCannotMove = CanSeeTargetCached() || !CanMoveToTarget();
+    if (PCastTarget && PCastTarget == PTarget && !canSeeOrCannotMove)
+    {
+        return false;
+    }
+
     // Perform cast. If there is a valid target override, cast at that target, otherwise cast normally.
     // We need this because CastSpell has its own targetfind and PCastTarget is not used for it.
     if (maybeTargetOverride.has_value() && PCastTarget)
@@ -521,14 +531,17 @@ auto CMobController::TrySpecialSkill() -> bool
         return false;
     }
 
-    // Ability target: self-targeted skills hit the mob, otherwise PTarget must be in range.
+    // Ability target: self-targeted skills hit the mob, otherwise PTarget must be in range,
+    // and in sight when the mob could close in instead.
     CBattleEntity* const PAbilityTarget = [&]() -> CBattleEntity*
     {
         if ((PSpecialSkill->getValidTargets() & xi::TargetType::Self) != xi::TargetType::None)
         {
             return PMob;
         }
-        if (PTarget != nullptr && distance(PMob->loc.p, PTarget->loc.p) <= PSpecialSkill->getDistance())
+
+        const bool canSeeOrCannotMove = CanSeeTargetCached() || !CanMoveToTarget();
+        if (PTarget != nullptr && distance(PMob->loc.p, PTarget->loc.p) <= PSpecialSkill->getDistance() && canSeeOrCannotMove)
         {
             return PTarget;
         }
@@ -725,12 +738,14 @@ auto CMobController::ShouldCloseToTarget(const float currentDistance) -> bool
         return false;
     }
 
-    // HP/MP-threshold standback: a healthy caster mob prefers to stay back and cast.
+    // HP/MP-threshold standback: a healthy caster mob prefers to stay back and cast,
+    // but only while it has line of sight to the target.
     const bool wantsHealthStandback = isInsideStandbackRange &&
                                       standbackHpThreshold > 0 &&
                                       PMob->getMobMod(xi::MobMod::NoStandback) == 0 &&
                                       PMob->GetHPP() >= standbackHpThreshold &&
-                                      (PMob->GetMaxMP() == 0 || PMob->GetMPP() >= standbackHpThreshold);
+                                      (PMob->GetMaxMP() == 0 || PMob->GetMPP() >= standbackHpThreshold) &&
+                                      CanSeeTargetCached();
     if (wantsHealthStandback)
     {
         // Excluding NINs, mobs should not stand back if they can't actually cast something useful.
@@ -773,6 +788,15 @@ auto CMobController::CanSeeTargetCached() -> bool
         {
             return PMob->CanSeeTarget(PTarget);
         });
+}
+
+// Worms, rooted and bound mobs cannot walk around whatever blocks their sight.
+auto CMobController::CanMoveToTarget() -> bool
+{
+    return PMob->GetSpeed() != 0 &&
+           PMob->getMobMod(xi::MobMod::NoMove) == 0 &&
+           (PMob->m_roamFlags & xi::RoamFlag::Worm) == xi::RoamFlag::None &&
+           !PMob->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Bind);
 }
 
 auto CMobController::TryDeaggro() -> bool
@@ -854,10 +878,7 @@ void CMobController::TryLink()
         }
 
         const auto* PPetEntity         = static_cast<CPetEntity*>(PTarget->PPet);
-        const bool  isProtectiveAvatar = PPetEntity->getPetType() == PET_TYPE::AVATAR &&
-                                         PPetEntity->petID() != PETID_ALEXANDER &&
-                                         PPetEntity->petID() != PETID_ODIN &&
-                                         PPetEntity->petID() != PETID_ATOMOS;
+        const bool  isProtectiveAvatar = PPetEntity->getPetType() == xi::PetType::Avatar && !PPetEntity->isTemporaryAvatar();
         if (!isProtectiveAvatar)
         {
             return;
@@ -1809,8 +1830,8 @@ auto CMobController::DoRoamTick(timer::time_point tick) -> Task<void>
         if (!noDespawn && PMob->GetDespawnTime() == timer::time_point::min() && !PMob->PAI->PathFind->NearValidPosition(PMob->loc.p))
         {
             PMob->SetDespawnTime(200ms);
+            co_return;
         }
-        co_return;
     }
 
     if (PFollowTarget != nullptr && m_followType == FollowType::Roam)
@@ -1900,7 +1921,10 @@ auto CMobController::DoRoamTick(timer::time_point tick) -> Task<void>
 
         PMob->m_IsPathingHome = false;
 
-        const bool wantsToHeadHome = !PMob->getMobMod(xi::MobMod::DontRoamHome) && PMob->IsFarFromHome();
+        // a fight can drag a mob off its region's surface, so the first idle decision after one checks for it
+        const bool offRegionSurface = std::exchange(regionSurfaceCheckDue_, false) && PMob->roamRegion() && PMob->roamRegion()->isOffRegionSurface(PMob->loc.p);
+
+        const bool wantsToHeadHome = !PMob->getMobMod(xi::MobMod::DontRoamHome) && (PMob->IsFarFromHome() || offRegionSurface);
         const bool noDespawn       = PMob->getMobMod(xi::MobMod::NoDespawn) != 0;
 
         // Walk home or despawn after wandering too far.
@@ -1911,9 +1935,10 @@ auto CMobController::DoRoamTick(timer::time_point tick) -> Task<void>
                 PMob->m_IsPathingHome = true;
 
                 // heading home means the nearest edge of the region, not the spot it happened to spawn on
+                // a mob off its region's surface has no edge to head for, so it walks back to where it spawned
                 const auto homePoint = [&]
                 {
-                    if (PMob->roamRegion())
+                    if (PMob->roamRegion() && !offRegionSurface)
                     {
                         return PMob->roamRegion()->closestPoint(PMob->loc.p);
                     }
@@ -1927,7 +1952,12 @@ auto CMobController::DoRoamTick(timer::time_point tick) -> Task<void>
                 }
 
                 // Cap the path so we re-evaluate every few seconds instead of bee-lining home.
-                PMob->PAI->PathFind->LimitDistance(kRoamHomeStepDistance);
+                // a mob off its region's surface is only checked once, so it walks the whole way back
+                if (!offRegionSurface)
+                {
+                    PMob->PAI->PathFind->LimitDistance(kRoamHomeStepDistance);
+                }
+
                 FollowRoamPath();
 
                 // Re-trigger the "head home" pulse roughly every 5 seconds.

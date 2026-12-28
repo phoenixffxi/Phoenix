@@ -166,7 +166,6 @@
 #include "utils/guildutils.h"
 #include "utils/instanceutils.h"
 #include "utils/itemutils.h"
-#include "utils/jailutils.h"
 #include "utils/mobutils.h"
 #include "utils/mountutils.h"
 #include "utils/petutils.h"
@@ -1020,7 +1019,7 @@ void CLuaBaseEntity::injectActionPacket(const uint32 inTargetID, uint16 inCatego
 {
     auto info       = static_cast<ActionInfo>(inInfo);
     auto reaction   = static_cast<ActionResolution>(inReaction);
-    auto actiontype = static_cast<ActionCategory>(inCategory);
+    auto actiontype = static_cast<xi::ActionCategory>(inCategory);
 
     action_t Action{
         .actorId    = m_PBaseEntity->id,
@@ -6898,7 +6897,7 @@ auto CLuaBaseEntity::isJailed() -> bool
         return false;
     }
 
-    return jailutils::InPrison(static_cast<CCharEntity*>(m_PBaseEntity));
+    return static_cast<CCharEntity*>(m_PBaseEntity)->isJailed();
 }
 
 /************************************************************************
@@ -6915,7 +6914,7 @@ void CLuaBaseEntity::jail()
         return;
     }
 
-    jailutils::Add(static_cast<CCharEntity*>(m_PBaseEntity));
+    m_PBaseEntity->PAI->SetController(nullptr);
 }
 
 /************************************************************************
@@ -7234,6 +7233,7 @@ void CLuaBaseEntity::changeJob(uint8 newJob)
                 break;
         }
 
+        destroy(PMob->m_Weapons[SLOT_MAIN]);
         PMob->m_Weapons[SLOT_MAIN] = PWeapon;
         mobutils::CalculateMobStats(PMob);
     }
@@ -7586,7 +7586,7 @@ auto CLuaBaseEntity::levelRestriction(const sol::object& level) -> uint8
 
         if (PChar->GetMLevel() != NewMLevel)
         {
-            if (PChar->PPet && PChar->PPet->objtype == TYPE_PET && static_cast<CPetEntity*>(PChar->PPet)->getPetType() == PET_TYPE::AUTOMATON)
+            if (PChar->PPet && PChar->PPet->objtype == TYPE_PET && static_cast<CPetEntity*>(PChar->PPet)->getPetType() == xi::PetType::Automaton)
             {
                 // Call each attachment onUnequip handler and zero out localVars tracking applied buffs
                 puppetutils::PreLevelRestriction(PChar);
@@ -7648,16 +7648,16 @@ auto CLuaBaseEntity::levelRestriction(const sol::object& level) -> uint8
 
                 switch (PPet->getPetType())
                 {
-                    case PET_TYPE::AVATAR:
+                    case xi::PetType::Avatar:
                         petutils::CalculateAvatarStats(PChar, PPet);
                         break;
-                    case PET_TYPE::WYVERN:
+                    case xi::PetType::Wyvern:
                         petutils::CalculateWyvernStats(PChar, PPet);
                         break;
-                    case PET_TYPE::JUG_PET:
+                    case xi::PetType::JugPet:
                         petutils::CalculateJugPetStats(PChar, PPet);
                         break;
-                    case PET_TYPE::AUTOMATON:
+                    case xi::PetType::Automaton:
                         if (isExceedingElementalCapacity())
                         {
                             // Reset Activate if Automaton is full HP
@@ -7675,7 +7675,7 @@ auto CLuaBaseEntity::levelRestriction(const sol::object& level) -> uint8
                         // Call each attachment onEquip handler and replay maneuvers against the new stats
                         puppetutils::PostLevelRestriction(PChar);
                         break;
-                    case PET_TYPE::LUOPAN:
+                    case xi::PetType::Luopan:
                         petutils::CalculateLuopanStats(PChar, PPet);
                         break;
                     default:
@@ -7711,7 +7711,7 @@ void CLuaBaseEntity::addWyvernJobTraits(uint8 jobID, uint8 level)
     auto* PPet = dynamic_cast<CPetEntity*>(m_PBaseEntity);
 
     // Under no circumstances should this be called for anything but a dragoon pet wyvern
-    if (PPet && PPet->getPetType() == PET_TYPE::WYVERN)
+    if (PPet && PPet->getPetType() == xi::PetType::Wyvern)
     {
         battleutils::AddTraits(PPet, traits::GetTraits(static_cast<xi::Job>(jobID)), level);
     }
@@ -9960,7 +9960,7 @@ void CLuaBaseEntity::setGil(int32 amount)
  *  Function: delGil()
  *  Purpose : Takes a specified amount of gil from the player
  *  Example : player:delGil(100)
- *  Notes   : Returns bool on success/fail
+ *  Notes   : Returns false and takes nothing if the player cannot afford it
  ************************************************************************/
 
 auto CLuaBaseEntity::delGil(int32 gil) -> bool
@@ -9977,23 +9977,23 @@ auto CLuaBaseEntity::delGil(int32 gil) -> bool
         return false;
     }
 
-    bool result = false;
+    auto*  PChar = static_cast<CCharEntity*>(m_PBaseEntity);
+    CItem* PItem = PChar->getStorage(xi::Container::Inventory)->GetItem(0);
 
-    CItem* PItem = static_cast<CCharEntity*>(m_PBaseEntity)->getStorage(xi::Container::Inventory)->GetItem(0);
-
-    if (PItem != nullptr && PItem->isType(ITEM_CURRENCY) && (int32)PItem->getQuantity() >= gil)
+    if (PItem == nullptr || !PItem->isType(ITEM_CURRENCY))
     {
-        auto* PChar = static_cast<CCharEntity*>(m_PBaseEntity);
-
-        auto transaction = ItemClaimTransaction::start(PChar);
-        result           = transaction && transaction->pay(gil) && transaction->commit();
-    }
-    else
-    {
-        ShowCritical("lua::delGil : Not enough Gil in currency slot");
+        ShowCritical("lua::delGil : No Gil in currency slot");
+        return false;
     }
 
-    return result;
+    if (static_cast<int32>(PItem->getQuantity()) < gil)
+    {
+        return false;
+    }
+
+    auto transaction = ItemClaimTransaction::start(PChar);
+
+    return transaction && transaction->pay(gil) && transaction->commit();
 }
 
 /************************************************************************
@@ -11739,9 +11739,7 @@ void CLuaBaseEntity::recalculateAbilitiesTable()
 
     if (PChar->PPet != nullptr && PChar->PPet->objtype == TYPE_PET)
     {
-        auto* PPetEntity = static_cast<CPetEntity*>(PChar->PPet);
-
-        charutils::BuildingCharPetAbilityTable(PChar, PPetEntity, PPetEntity->petID());
+        charutils::BuildingCharPetAbilityTable(PChar, static_cast<CPetEntity*>(PChar->PPet));
     }
 
     PChar->pushPacket<GP_SERV_COMMAND_COMMAND_DATA>(PChar);
@@ -12483,11 +12481,11 @@ void CLuaBaseEntity::setInstance(CLuaInstance* PLuaInstance)
 /************************************************************************
  *  Function: createInstance()
  *  Purpose : Creates a new instance for a PC
- *  Example : player:createInstance(player:getCurrentAssault())
+ *  Example : player:createInstance(xi.zone.PERIQIA, 'requiem')
  *  Notes   :
  ************************************************************************/
 
-void CLuaBaseEntity::createInstance(uint16 instanceID)
+void CLuaBaseEntity::createInstance(const xi::ZoneId zoneId, const std::string& name)
 {
     if (m_PBaseEntity->objtype != TYPE_PC)
     {
@@ -12495,13 +12493,7 @@ void CLuaBaseEntity::createInstance(uint16 instanceID)
         return;
     }
 
-    if (!instanceutils::IsValidInstanceID(instanceID))
-    {
-        ShowError("CLuaBaseEntity::createInstance: Invalid instanceID: %d", instanceID);
-        return;
-    }
-
-    instanceutils::LoadInstance(instanceID, static_cast<CCharEntity*>(m_PBaseEntity));
+    instanceutils::RequestInstance(zoneId, name, static_cast<CCharEntity*>(m_PBaseEntity));
 }
 
 /************************************************************************
@@ -15341,7 +15333,7 @@ auto CLuaBaseEntity::isTandemActive() -> bool
 
 auto CLuaBaseEntity::addBurden(uint8 element, uint8 burden) -> uint8
 {
-    if (static_cast<CBattleEntity*>(m_PBaseEntity)->PPet && static_cast<CPetEntity*>(static_cast<CBattleEntity*>(m_PBaseEntity)->PPet)->getPetType() == PET_TYPE::AUTOMATON)
+    if (static_cast<CBattleEntity*>(m_PBaseEntity)->PPet && static_cast<CPetEntity*>(static_cast<CBattleEntity*>(m_PBaseEntity)->PPet)->getPetType() == xi::PetType::Automaton)
     {
         return (static_cast<CAutomatonEntity*>(static_cast<CBattleEntity*>(m_PBaseEntity)->PPet))->addBurden(element, burden);
     }
@@ -15358,7 +15350,7 @@ auto CLuaBaseEntity::addBurden(uint8 element, uint8 burden) -> uint8
  ************************************************************************/
 auto CLuaBaseEntity::getOverloadChance(uint8 element) -> uint8
 {
-    if (static_cast<CBattleEntity*>(m_PBaseEntity)->PPet && static_cast<CPetEntity*>(static_cast<CBattleEntity*>(m_PBaseEntity)->PPet)->getPetType() == PET_TYPE::AUTOMATON)
+    if (static_cast<CBattleEntity*>(m_PBaseEntity)->PPet && static_cast<CPetEntity*>(static_cast<CBattleEntity*>(m_PBaseEntity)->PPet)->getPetType() == xi::PetType::Automaton)
     {
         return (static_cast<CAutomatonEntity*>(static_cast<CBattleEntity*>(m_PBaseEntity)->PPet))->overloadChance(element);
     }
@@ -16196,17 +16188,9 @@ void CLuaBaseEntity::spawnPet(const sol::object& arg0)
 
     if (m_PBaseEntity->objtype == TYPE_PC)
     {
-        auto* PChar = static_cast<CCharEntity*>(m_PBaseEntity);
         if ((arg0 != sol::lua_nil) && arg0.is<int>())
         {
-            uint32 petId = arg0.as<uint32>();
-            if (petId == PETID_HARLEQUINFRAME)
-            {
-                petId = static_cast<uint32>(PETID_HARLEQUINFRAME) + static_cast<uint32>(PChar->getAutomatonFrame()) - 0x20;
-            }
-
-            // Note: arg1 of SpawnPet below was arg0 and not petId
-            petutils::SpawnPet(static_cast<CBattleEntity*>(m_PBaseEntity), petId, false);
+            petutils::SpawnPet(static_cast<CBattleEntity*>(m_PBaseEntity), arg0.as<xi::PetId>(), false);
         }
         else
         {
@@ -16228,7 +16212,7 @@ void CLuaBaseEntity::spawnPet(const sol::object& arg0)
         // if a number is given its an avatar or elemental spawn
         if ((arg0 != sol::lua_nil) && arg0.is<int>())
         {
-            petutils::SpawnMobPet(PMob, arg0.as<uint32>());
+            petutils::SpawnMobPet(PMob, arg0.as<xi::PetId>());
         }
 
         // always spawn on master
@@ -16246,10 +16230,10 @@ void CLuaBaseEntity::spawnPet(const sol::object& arg0)
  *  Notes   : Called from the pet's onMobSpawn
  ************************************************************************/
 
-void CLuaBaseEntity::setPetStats(uint8 petId)
+void CLuaBaseEntity::setPetStats(xi::PetId petId)
 {
     auto* PMob = dynamic_cast<CMobEntity*>(m_PBaseEntity);
-    if (!PMob || !PMob->PMaster || PMob->PMaster->PPet != PMob || petId > PETID_DARKSPIRIT)
+    if (!PMob || !PMob->PMaster || PMob->PMaster->PPet != PMob || petId > xi::PetId::DarkSpirit)
     {
         ShowError("setPetStats: expected a linked mob pet and a spirit ID.");
         return;
@@ -16313,6 +16297,23 @@ auto CLuaBaseEntity::getTrustID() -> uint32
 }
 
 /************************************************************************
+ *  Function: getTrustMessagePage()
+ *  Purpose : Returns the page of client messages that holds this trust's lines
+ *  Example : trust:getTrustMessagePage()
+ ************************************************************************/
+
+auto CLuaBaseEntity::getTrustMessagePage() -> std::optional<uint8>
+{
+    if (m_PBaseEntity->objtype != TYPE_TRUST)
+    {
+        ShowWarning("Invalid Entity calling function (%s).", m_PBaseEntity->getName());
+        return std::nullopt;
+    }
+
+    return trustutils::GetMessagePage(static_cast<CTrustEntity*>(m_PBaseEntity)->trustID());
+}
+
+/************************************************************************
  *  Function: trustPartyMessage()
  *  Purpose :
  *  Example : mob:trustPartyMessage(message_id)
@@ -16350,7 +16351,7 @@ void CLuaBaseEntity::trustPartyMessage(uint32 message_id) const
  *            }, { ai.r.MA, ai.s.HIGHEST, xi.magic.spellFamily.REFRESH })
  *            trust:addGambit(ai.t.SELF, { ai.c.NOT_STATUS, xi.effect.HASTE }, { ai.r.MA, ai.s.HIGHEST, xi.magic.spellFamily.HASTE })
  *            trust:addGambit(ai.t.TARGET, { ai.c.NOT_STATUS, xi.effect.FLASH }, {
- *                  { ai.r.JA, ai.s.SPECIFIC, xi.ja.DIVINE_EMBLEM },
+ *                  { ai.r.JA, ai.s.SPECIFIC, xi.jobAbility.DIVINE_EMBLEM },
  *                  { ai.r.MA, ai.s.SPECIFIC, xi.magic.spellFamily.FLASH } })
  *  Notes   : Adds a behavior to the gambit system
  ************************************************************************/
@@ -16577,7 +16578,7 @@ void CLuaBaseEntity::setJugRemainingTime(uint32 remainingSeconds)
 {
     auto* PPetEntity = dynamic_cast<CPetEntity*>(m_PBaseEntity);
 
-    if (!PPetEntity || PPetEntity->getPetType() != PET_TYPE::JUG_PET)
+    if (!PPetEntity || PPetEntity->getPetType() != xi::PetType::JugPet)
     {
         ShowWarning("Invalid Entity (NPC: %s) calling function.", m_PBaseEntity->getName());
         return;
@@ -16627,7 +16628,7 @@ auto CLuaBaseEntity::hasJugPet() -> bool
 
     if (auto* PPet = dynamic_cast<CPetEntity*>(PBattle->PPet); PPet && PPet->status != xi::Status::Disappear)
     {
-        return PPet->getPetType() == PET_TYPE::JUG_PET;
+        return PPet->getPetType() == xi::PetType::JugPet;
     }
 
     return false;
@@ -16663,7 +16664,7 @@ auto CLuaBaseEntity::getPetID() -> uint32
 {
     if (m_PBaseEntity->objtype == TYPE_PET)
     {
-        return static_cast<CPetEntity*>(m_PBaseEntity)->petID();
+        return std::to_underlying(static_cast<CPetEntity*>(m_PBaseEntity)->petID());
     }
 
     return 0;
@@ -16680,11 +16681,7 @@ auto CLuaBaseEntity::isAutomaton() -> bool
 {
     if (m_PBaseEntity->objtype == TYPE_PET)
     {
-        uint32 petID = static_cast<CPetEntity*>(m_PBaseEntity)->petID();
-        if (petID >= PETID_HARLEQUINFRAME && petID <= PETID_STORMWAKERFRAME)
-        {
-            return true;
-        }
+        return static_cast<CPetEntity*>(m_PBaseEntity)->getPetType() == xi::PetType::Automaton;
     }
 
     return false;
@@ -16701,11 +16698,7 @@ auto CLuaBaseEntity::isAvatar() -> bool
 {
     if (m_PBaseEntity->objtype == TYPE_PET)
     {
-        uint32 petID = static_cast<CPetEntity*>(m_PBaseEntity)->petID();
-        if ((petID >= PETID_CARBUNCLE && petID <= PETID_CAIT_SITH) || petID == PETID_SIREN)
-        {
-            return true;
-        }
+        return static_cast<CPetEntity*>(m_PBaseEntity)->isAvatar();
     }
 
     return false;
@@ -16722,12 +16715,7 @@ auto CLuaBaseEntity::isJugPet() -> bool
 {
     if (m_PBaseEntity->objtype == TYPE_PET)
     {
-        uint32 petID = static_cast<CPetEntity*>(m_PBaseEntity)->petID();
-        if ((petID >= PETID_SHEEP_FAMILIAR && petID <= PETID_TURBID_TOLOI) ||
-            (petID >= PETID_SWEET_CAROLINE && petID <= PETID_ENERGIZED_SEFINA))
-        {
-            return true;
-        }
+        return static_cast<CPetEntity*>(m_PBaseEntity)->getPetType() == xi::PetType::JugPet;
     }
 
     return false;
@@ -16868,12 +16856,12 @@ auto CLuaBaseEntity::getPetName() -> std::string
 
 /************************************************************************
  *  Function: setPetName()
- *  Purpose : Passes a string to name a new pet
- *  Example : player:setPetName(xi.petType.WYVERN, xi.petName.ROVER)
- *  Notes   : Updates char_pet.sql
+ *  Purpose : Names the player's wyvern or automaton
+ *  Example : player:setPetName(xi.petType.WYVERN, 7)
+ *  Notes   : Only takes the name ids in data/pets.yaml
  ************************************************************************/
 
-void CLuaBaseEntity::setPetName(uint8 pType, uint16 value, const sol::object& arg2)
+void CLuaBaseEntity::setPetName(xi::PetType petType, uint16 nameId)
 {
     if (m_PBaseEntity->objtype != TYPE_PC)
     {
@@ -16881,31 +16869,18 @@ void CLuaBaseEntity::setPetName(uint8 pType, uint16 value, const sol::object& ar
         return;
     }
 
-    PET_TYPE petType = static_cast<PET_TYPE>(pType);
-
-    if (arg2 == sol::lua_nil)
+    if (petType == xi::PetType::Wyvern && !petutils::GetPetName(xi::PetId::Wyvern, nameId).empty())
     {
-        if (petType == PET_TYPE::WYVERN)
-        {
-            db::preparedStmt("INSERT INTO char_pet SET charid = ?, wyvernid = ? ON DUPLICATE KEY UPDATE wyvernid = ?", m_PBaseEntity->id, value, value);
-        }
-        else if (petType == PET_TYPE::AUTOMATON)
-        {
-            db::preparedStmt("INSERT INTO char_pet SET charid = ?, automatonid = ? ON DUPLICATE KEY UPDATE automatonid = ?", m_PBaseEntity->id, value, value);
-            puppetutils::LoadAutomaton(static_cast<CCharEntity*>(m_PBaseEntity));
-        }
+        db::preparedStmt("INSERT INTO char_pet SET charid = ?, wyvernid = ? ON DUPLICATE KEY UPDATE wyvernid = ?", m_PBaseEntity->id, nameId, nameId);
     }
-    else if (arg2.is<int>())
+    else if (petType == xi::PetType::Automaton && !petutils::GetPetName(xi::PetId::HarlequinFrame, nameId).empty())
     {
-        if (petType == PET_TYPE::CHOCOBO)
-        {
-            uint32 chocoboname1 = value & 0x0000FFFF;
-            uint32 chocoboname2 = arg2.as<uint32>() << 16;
-
-            uint32 nameValue = chocoboname1 + chocoboname2;
-
-            db::preparedStmt("INSERT INTO char_pet SET charid = ?, chocoboid = ? ON DUPLICATE KEY UPDATE chocoboid = ?", m_PBaseEntity->id, nameValue, nameValue);
-        }
+        db::preparedStmt("INSERT INTO char_pet SET charid = ?, automatonid = ? ON DUPLICATE KEY UPDATE automatonid = ?", m_PBaseEntity->id, nameId, nameId);
+        puppetutils::LoadAutomaton(static_cast<CCharEntity*>(m_PBaseEntity));
+    }
+    else
+    {
+        ShowWarning("Invalid pet type %u or name %u (%s).", std::to_underlying(petType), nameId, m_PBaseEntity->getName());
     }
 }
 
@@ -17231,7 +17206,7 @@ auto CLuaBaseEntity::hasAttachmentSet(const uint16 itemID) const -> bool
         return false;
     }
 
-    if (static_cast<CPetEntity*>(m_PBaseEntity)->getPetType() == PET_TYPE::AUTOMATON)
+    if (static_cast<CPetEntity*>(m_PBaseEntity)->getPetType() == xi::PetType::Automaton)
     {
         return static_cast<CAutomatonEntity*>(m_PBaseEntity)->hasAttachment(itemID - 0x2100);
     }
@@ -17254,14 +17229,11 @@ auto CLuaBaseEntity::getAutomatonName() const -> std::string
         return {};
     }
 
-    const auto rset = db::preparedStmt("SELECT name FROM "
-                                       "char_pet LEFT JOIN pet_name ON automatonid = id "
-                                       "WHERE charid = ? LIMIT 1",
-                                       m_PBaseEntity->id);
+    const auto rset = db::preparedStmt("SELECT automatonid FROM char_pet WHERE charid = ? LIMIT 1", m_PBaseEntity->id);
 
     if (rset && rset->rowsCount() && rset->next())
     {
-        return rset->get<std::string>("name");
+        return petutils::GetPetName(xi::PetId::HarlequinFrame, rset->get<uint16>("automatonid"));
     }
 
     return "";
@@ -17287,7 +17259,7 @@ auto CLuaBaseEntity::getAutomatonFrame() const -> Maybe<xi::AutomatonFrame>
         return std::nullopt;
     }
 
-    if (m_PBaseEntity->objtype == TYPE_PET && static_cast<CPetEntity*>(m_PBaseEntity)->getPetType() == PET_TYPE::AUTOMATON)
+    if (m_PBaseEntity->objtype == TYPE_PET && static_cast<CPetEntity*>(m_PBaseEntity)->getPetType() == xi::PetType::Automaton)
     {
         return static_cast<CAutomatonEntity*>(m_PBaseEntity)->frame();
     }
@@ -17338,7 +17310,7 @@ auto CLuaBaseEntity::getAutomatonHead() const -> Maybe<xi::AutomatonHead>
         return std::nullopt;
     }
 
-    if (m_PBaseEntity->objtype == TYPE_PET && static_cast<CPetEntity*>(m_PBaseEntity)->getPetType() == PET_TYPE::AUTOMATON)
+    if (m_PBaseEntity->objtype == TYPE_PET && static_cast<CPetEntity*>(m_PBaseEntity)->getPetType() == xi::PetType::Automaton)
     {
         return static_cast<CAutomatonEntity*>(m_PBaseEntity)->head();
     }
@@ -18446,28 +18418,6 @@ auto CLuaBaseEntity::getSpawnSlotMobs() -> sol::table
 }
 
 /************************************************************************
- *  Function: instantiateMob()
- *  Purpose : Used for spawning a new mob - is this for Monstrosity prep?
- *  Example : None available
- *  Notes   : Not currently implemented
- ************************************************************************/
-
-void CLuaBaseEntity::instantiateMob(uint32 groupID)
-{
-    if (m_PBaseEntity->objtype != TYPE_PC)
-    {
-        ShowWarning("Invalid entity type calling function (%s).", m_PBaseEntity->getName());
-        return;
-    }
-
-    CMobEntity* newMob = mobutils::InstantiateAlly(groupID, m_PBaseEntity->getZone());
-
-    newMob->loc.p        = m_PBaseEntity->loc.p;
-    newMob->m_SpawnPoint = newMob->loc.p;
-    newMob->Spawn();
-}
-
-/************************************************************************
  *  Function: hasTrait()
  *  Purpose : Returns true if a battle entity has an active trait
  *  Example : if target:hasTrait(xi.trait.DOUBLE_ATTACK) then
@@ -18758,7 +18708,7 @@ auto CLuaBaseEntity::setDamage(uint16 damage, uint8 slot) -> void
  *  Example : local spellListId = mob:getSpellListId()
  ************************************************************************/
 
-auto CLuaBaseEntity::getSpellListId() const -> uint16
+auto CLuaBaseEntity::getSpellListId() const -> xi::MobSpellList
 {
     if (const auto* PMob = dynamic_cast<CMobEntity*>(m_PBaseEntity))
     {
@@ -18768,7 +18718,7 @@ auto CLuaBaseEntity::getSpellListId() const -> uint16
             if (!listId)
             {
                 ShowErrorFmt("CLuaBaseEntity::getSpellListId: {} names its own spells and has no list id", PMob->getName());
-                return 0;
+                return xi::MobSpellList::None;
             }
 
             return *listId;
@@ -18776,7 +18726,7 @@ auto CLuaBaseEntity::getSpellListId() const -> uint16
     }
 
     ShowError("function call on invalid entity! (name: %s type: %d)", m_PBaseEntity->name, m_PBaseEntity->objtype);
-    return 0;
+    return xi::MobSpellList::None;
 }
 
 /************************************************************************
@@ -18803,7 +18753,7 @@ auto CLuaBaseEntity::hasSpellList() const -> bool
  *  Notes   :
  ************************************************************************/
 
-void CLuaBaseEntity::setSpellList(const uint16 spellListId) const
+void CLuaBaseEntity::setSpellList(const xi::MobSpellList spellListId) const
 {
     if (auto* PMob = dynamic_cast<CMobEntity*>(m_PBaseEntity))
     {
@@ -18906,11 +18856,11 @@ void CLuaBaseEntity::setMobAbilityEnabled(bool state)
 /************************************************************************
  *  Function: setMobSkillAttack()
  *  Purpose : Used mainly so Mobs don't respawn in flight?
- *  Example : mob:setMobSkillAttack(0)
+ *  Example : mob:setMobSkillAttack(xi.mobSkillList.NONE)
  *  Notes   : Used in Ouryu, Jormungand, Tiamat, etc
  ************************************************************************/
 
-void CLuaBaseEntity::setMobSkillAttack(int16 listId)
+void CLuaBaseEntity::setMobSkillAttack(const xi::MobSkillList listId)
 {
     if (m_PBaseEntity->objtype & TYPE_NPC || m_PBaseEntity->objtype & TYPE_PC)
     {
@@ -18918,7 +18868,7 @@ void CLuaBaseEntity::setMobSkillAttack(int16 listId)
         return;
     }
 
-    static_cast<CMobEntity*>(m_PBaseEntity)->setMobMod(xi::MobMod::AttackSkillList, listId);
+    static_cast<CMobEntity*>(m_PBaseEntity)->setMobMod(xi::MobMod::AttackSkillList, std::to_underlying(listId));
 }
 
 /************************************************************************
@@ -19763,7 +19713,7 @@ void CLuaBaseEntity::restoreFromChest(CLuaBaseEntity* PLuaBaseEntity, uint32 res
 
             auto Action = action_t{
                 .actorId    = PTarget->id,
-                .actiontype = ActionCategory::MobSkillFinish,
+                .actiontype = xi::ActionCategory::MobSkillFinish,
                 .targets    = {
                     {
                         .actorId = PChar->id,
@@ -19862,46 +19812,6 @@ auto CLuaBaseEntity::getPool() -> uint32
 }
 
 /************************************************************************
- *  Function: getDropID()
- *  Purpose : Returns the integer Drop ID assigned to a Mob
- *  Example : local DropID = mob:getDropID()
- ************************************************************************/
-
-auto CLuaBaseEntity::getDropID() -> uint32
-{
-    if (m_PBaseEntity->objtype != TYPE_MOB)
-    {
-        ShowWarning("Attempting to get drop id for invalid entity type (%s).", m_PBaseEntity->getName());
-        return 0;
-    }
-
-    return static_cast<CMobEntity*>(m_PBaseEntity)->m_DropID;
-}
-
-/************************************************************************
- *  DEPRECATED: Use target:addListener("ITEM_DROPS", ...) instead.
- *  Function: setDropID()
- *  Purpose : Permanently changes the Drop ID assigned to a Mob
- *  Example : target:setDropID(2408)
- *  Notes   : Useful for situations where drops only occur from conditions
- ************************************************************************/
-
-void CLuaBaseEntity::setDropID(uint32 dropID)
-{
-    if (m_PBaseEntity->objtype != TYPE_MOB)
-    {
-        ShowWarning("Attempting to set drop id for invalid entity type (%s).", m_PBaseEntity->getName());
-        return;
-    }
-
-    auto* PMob = static_cast<CMobEntity*>(m_PBaseEntity);
-
-    // A numbered list replaces whatever the mob's own data gave it.
-    PMob->m_DropID   = dropID;
-    PMob->m_DropList = nullptr;
-}
-
-/************************************************************************
  *  Function: addTreasure()
  *  Purpose : Manually adds treasure to a party's treasure pool
  *  Example : targ:addTreasure(itemId, dropper)
@@ -19981,7 +19891,7 @@ auto CLuaBaseEntity::getStealItem() -> uint16
     {
         const DropList_t* PDropList = PMob->dropList();
 
-        if (PDropList && !PMob->m_ItemStolen)
+        if (!PMob->m_ItemStolen)
         {
             // Steal item randomly selected from steal drop table
             std::vector<uint16> items;
@@ -20022,7 +19932,7 @@ auto CLuaBaseEntity::getDespoilItem() -> uint16
 
     const DropList_t* PDropList = PMob->dropList();
 
-    if (PDropList && !PMob->m_ItemDespoiled)
+    if (!PMob->m_ItemDespoiled)
     {
         std::vector<DropItem_t> despoilableItems;
 
@@ -21483,6 +21393,7 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("spawnTrust", CLuaBaseEntity::spawnTrust);
     SOL_REGISTER("clearTrusts", CLuaBaseEntity::clearTrusts);
     SOL_REGISTER("getTrustID", CLuaBaseEntity::getTrustID);
+    SOL_REGISTER("getTrustMessagePage", CLuaBaseEntity::getTrustMessagePage);
     SOL_REGISTER("trustPartyMessage", CLuaBaseEntity::trustPartyMessage);
     SOL_REGISTER("addGambit", CLuaBaseEntity::addGambit);
     SOL_REGISTER("removeGambit", CLuaBaseEntity::removeGambit);
@@ -21517,8 +21428,6 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("getRespawnTime", CLuaBaseEntity::getRespawnTime);
     SOL_REGISTER("setRespawnTime", CLuaBaseEntity::setRespawnTime);
     SOL_REGISTER("getSpawnSlotMobs", CLuaBaseEntity::getSpawnSlotMobs);
-
-    SOL_REGISTER("instantiateMob", CLuaBaseEntity::instantiateMob);
 
     SOL_REGISTER("hasTrait", CLuaBaseEntity::hasTrait);
     SOL_REGISTER("hasImmunity", CLuaBaseEntity::hasImmunity);
@@ -21589,8 +21498,6 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("tryHitInterrupt", CLuaBaseEntity::tryHitInterrupt);
 
     SOL_REGISTER("getPool", CLuaBaseEntity::getPool);
-    SOL_REGISTER("getDropID", CLuaBaseEntity::getDropID);
-    SOL_REGISTER("setDropID", CLuaBaseEntity::setDropID);
     SOL_REGISTER("addTreasure", CLuaBaseEntity::addTreasure);
     SOL_REGISTER("getTreasurePool", CLuaBaseEntity::getTreasurePool);
     SOL_REGISTER("getStealItem", CLuaBaseEntity::getStealItem);

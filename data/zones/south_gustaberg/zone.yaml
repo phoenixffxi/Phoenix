@@ -7,6 +7,7 @@ music:
   night:        116
   battle_solo:  101
   battle_party: 103
+weather: base_05
 
 zonelines:
 
@@ -41,7 +42,7 @@ zonelines:
     scale: [1.000, 10.000]
 
 transport:
-  ship: 17216175
+  ship: 17216176
   runs:
     south_gustaberg_airship:
       dock:   [0.000, 200.000, 0.000]

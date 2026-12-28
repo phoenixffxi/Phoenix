@@ -30,12 +30,15 @@
 #include <common/types/hash_map.h>
 
 #include "common/enum_traits.h"
+#include "data/datasets/pets/dataset.h"
+#include "data/datasets/trusts/dataset.h"
 #include "data/datasets/zones/mobs/dataset.h"
 #include "data/datasets/zones/npcs/dataset.h"
 #include "data/datasets/zones/settings/dataset.h"
 #include "data/enums/zone.h"
 #include "data/enums/zone_type.h"
 #include "data/loader.h"
+#include "utils/dataset_loader.h"
 
 #include <algorithm>
 #include <array>
@@ -195,34 +198,38 @@ auto comparableName(const std::string_view name) -> std::string
 
 // Every name the client can see on an npc or a mob, read once.
 // Zone entities come from the zone files.
-// Trusts, pets and instance-only entities are still rows in the SQL tables.
+// Pet and trust names come from data/pets.yaml and data/trusts.yaml.
 auto entityNames() -> const std::unordered_set<std::string>&
 {
     static const auto names = []
     {
         std::unordered_set<std::string> collected;
 
-        const auto poolNames = db::preparedStmt("SELECT packet_name FROM mob_pools WHERE packet_name != ''");
-        FOR_DB_MULTIPLE_RESULTS(poolNames)
+        const auto pets = xi::data::loadDataset<xi::data::datasets::pets::Dataset>();
+        for (const auto& pet : pets.List)
         {
-            collected.emplace(comparableName(poolNames->get<std::string>("packet_name")));
+            collected.emplace(comparableName(pet.Name));
         }
 
-        const auto npcNames = db::preparedStmt("SELECT polutils_name FROM npc_list WHERE polutils_name != ''");
-        FOR_DB_MULTIPLE_RESULTS(npcNames)
+        for (const auto& trust : xi::data::loadDataset<xi::data::datasets::trusts::Dataset>())
         {
-            collected.emplace(comparableName(npcNames->get<std::string>("polutils_name")));
+            collected.emplace(comparableName(trust.DisplayName));
         }
 
         for (const auto& [key, zoneId] : xi::data::EnumTraits<xi::ZoneId>::kEntries)
         {
-            if (const auto npcs = xi::data::loadZoneFile<xi::data::datasets::zones::npcs::Dataset>(zoneId))
+            auto overlays = xi::data::zoneOverlays(zoneId);
+            overlays.emplace_back(xi::ZoneOverlay::None);
+            for (const auto overlay : overlays)
             {
-                for (const auto& npc : *npcs)
+                if (const auto npcs = xi::data::loadZoneFile<xi::data::datasets::zones::npcs::Dataset>(zoneId, overlay))
                 {
-                    if (!npc.DisplayName.empty())
+                    for (const auto& npc : *npcs)
                     {
-                        collected.emplace(comparableName(npc.DisplayName));
+                        if (!npc.DisplayName.empty())
+                        {
+                            collected.emplace(comparableName(npc.DisplayName));
+                        }
                     }
                 }
             }

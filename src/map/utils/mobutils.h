@@ -27,22 +27,16 @@
 #include <common/types/hash_map.h>
 
 #include "data/datasets/ecosystems/dataset.h"
+#include "data/datasets/zones/mobs/dataset.h"
 #include "data/enums/ecosystem.h"
 #include "data/enums/family.h"
+#include "data/enums/mob_spell_list.h"
 #include "entities/mob_entity.h"
 #include "modifier.h"
 
-struct ModsList_t
-{
-    uint32                  id;
-    std::vector<CModifier*> mods;
-    std::vector<CModifier*> mobMods;
-
-    ModsList_t()
-    : id(0)
-    {
-    }
-};
+class CInstance;
+class CMobSpellList;
+struct DropList_t;
 
 enum class WeaknessType
 {
@@ -52,10 +46,11 @@ enum class WeaknessType
     WHITE  = 3
 };
 
-using ModsMap_t = HashMap<uint32, ModsList_t*>;
-
 namespace mobutils
 {
+
+constexpr uint16 kDefaultMobDelay            = 240;
+constexpr uint16 kDefaultMobDamageMultiplier = 100;
 
 // A species with the attributes of its family and ecosystem already folded in.
 struct SpeciesInfo
@@ -63,6 +58,14 @@ struct SpeciesInfo
     xi::Ecosystem               Ecosystem{};
     xi::Family                  Family{};
     xi::data::MobAttributesData MobAttributes{};
+};
+
+// A template from a zone's mobs.yaml, with its loot and its own spells built.
+struct MobTemplate
+{
+    xi::data::MobTemplateData Data;
+    const DropList_t*         Loot{ nullptr };
+    CMobSpellList*            Spells{ nullptr };
 };
 
 template <class T>
@@ -82,8 +85,8 @@ void ApplyStatRanks(T& out, const xi::data::StatRanksData& stats)
 }
 
 void LoadSpeciesData();
+auto FindSpeciesData(uint16 speciesId) -> const SpeciesInfo*;
 auto GetSpeciesData(uint16 speciesId) -> const SpeciesInfo&;
-void ApplySpecies(CMobEntity* PMob);
 void ApplySpecies(CMobEntity* PMob, const xi::data::MobAttributesData& attributes);
 void CalculateMobStats(CMobEntity* PMob, bool recover = true);
 void SetupJob(CMobEntity* PMob);
@@ -105,18 +108,15 @@ auto GetSubJobStats(uint8 rank, uint16 level, uint16 stat) -> uint16;
 auto MonipulatorBaseHP(xi::Job mjob, xi::Job sjob, uint8 level) -> uint32;
 void GetAvailableSpells(CMobEntity* PMob);
 void InitializeMob(CMobEntity* PMob);
-void LoadSqlModifiers();
-void Cleanup();
 
-// get modifiers for pool / spawn
-auto GetMobPoolMods(uint32 poolId, bool create = false) -> ModsList_t*;
-auto GetMobSpawnMods(uint32 mobId, bool create = false) -> ModsList_t*;
-
-void AddSqlModifiers(CMobEntity* PMob);
-
-void SetSpellList(CMobEntity*, uint16);
-auto InstantiateAlly(uint32 groupid, xi::ZoneId zoneID, CInstance* = nullptr) -> CMobEntity*;
-auto InstantiateDynamicMob(uint32 groupid, xi::ZoneId groupZoneId, xi::ZoneId targetZoneId) -> CMobEntity*;
+void SetSpellList(CMobEntity*, xi::MobSpellList);
+void SetSpellList(CMobEntity*, CMobSpellList*);
+void LoadTemplates(xi::ZoneId zoneId, HashMap<std::string, xi::data::MobTemplateData> zoneTemplates);
+auto GetTemplates(xi::ZoneId zoneId) -> const HashMap<std::string, MobTemplate>&;
+auto GetTemplate(xi::ZoneId zoneId, const std::string& name) -> const MobTemplate*;                                                 // nullptr when the zone has no such template
+void ApplyTemplate(CMobEntity* PMob, const MobTemplate& mobTemplate, const xi::data::MobAttributesOverrides& spawnAttributes = {}); // every mob is built here
+void RunInitScripts(CMobEntity* PMob);                                                                                              // call once the mob is in its zone or instance
+auto InstantiateAlly(xi::ZoneId zoneId, const std::string& name, CInstance* = nullptr) -> CMobEntity*;
 void WeaknessTrigger(CBaseEntity* PTarget, WeaknessType level);
 
 }; // namespace mobutils

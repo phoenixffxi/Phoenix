@@ -69,7 +69,7 @@ auto CWeaponSkillState::init() -> StateErrorOr<void>
 
     action_t action{
         .actorId    = m_PEntity->id,
-        .actiontype = ActionCategory::SkillStart,
+        .actiontype = xi::ActionCategory::SkillStart,
         .actionid   = static_cast<uint32_t>(FourCC::SkillUse),
         .targets    = {
             {
@@ -161,16 +161,18 @@ auto CWeaponSkillState::Update(const timer::time_point tick) -> bool
                 m_PEntity->delModifier(xi::Mod::ALL_WSDMG_FIRST_HIT, WSBonus);
             }
 
-            if (action.actiontype == ActionCategory::SkillFinish) // category changes upon being out of range. This does not count for RoE and delay is not increased beyond the normal delay.
+            if (action.actiontype == xi::ActionCategory::SkillFinish) // category changes upon being out of range. This does not count for RoE and delay is not increased beyond the normal delay.
             {
                 // only send lua the WS events if we are in range
                 const uint32 weaponskillVar    = PTarget->GetLocalVar("weaponskillHit");
                 uint32       weaponskillDamage = weaponskillVar & 0xFFFFFF;
 
                 m_PEntity->PAI->EventHandler.triggerListener("WEAPONSKILL_USE", m_PEntity, PTarget, m_PSkill.get(), m_spent, &action, weaponskillDamage);
-                for (const auto& actionTarget : action.targets)
+                // Listeners can add targets to the action, which reallocates the list.
+                const auto targetCount = action.targets.size();
+                for (size_t i = 0; i < targetCount; ++i)
                 {
-                    auto* PActionTarget = dynamic_cast<CBattleEntity*>(zoneutils::GetEntity(actionTarget.actorId));
+                    auto* PActionTarget = dynamic_cast<CBattleEntity*>(zoneutils::GetEntity(action.targets[i].actorId));
                     if (PActionTarget)
                     {
                         PActionTarget->PAI->EventHandler.triggerListener("WEAPONSKILL_TAKE", m_PEntity, PActionTarget, m_PSkill.get(), m_spent, &action);

@@ -24,6 +24,7 @@
 #include "common/cbasetypes.h"
 #include "data/enums/animation.h"
 #include "data/enums/transport_state.h"
+#include "data/enums/weather_pool.h"
 #include "data/enums/zone.h"
 #include "data/enums/zone_misc.h"
 #include "data/enums/zone_type.h"
@@ -47,7 +48,7 @@ using Animation = std::optional<yaml::EnumToken<xi::Animation>>;
 using Seconds   = std::optional<uint32>;
 using Zone      = std::optional<yaml::EnumToken<xi::ZoneId>>;
 using Zones     = std::optional<std::vector<yaml::EnumToken<xi::ZoneId>>>;
-using Places    = std::optional<std::map<std::string, std::array<float, 3>>>;
+using Places    = std::optional<std::map<std::string, std::vector<float>>>;
 
 struct Music
 {
@@ -122,14 +123,15 @@ struct NavMesh
 
 struct Document
 {
-    ZoneType                                       type;
-    ZoneMisc                                       misc;
-    std::optional<Music>                           music;
-    std::optional<float>                           tax;
-    std::optional<uint8>                           level_restriction;
-    std::optional<std::map<std::string, ZoneLine>> zonelines;
-    std::optional<TransportSchedule>               transport;
-    std::optional<NavMesh>                         navmesh;
+    ZoneType                                        type;
+    ZoneMisc                                        misc;
+    std::optional<Music>                            music;
+    std::optional<yaml::EnumToken<xi::WeatherPool>> weather;
+    std::optional<float>                            tax;
+    std::optional<uint8>                            level_restriction;
+    std::optional<std::map<std::string, ZoneLine>>  zonelines;
+    std::optional<TransportSchedule>                transport;
+    std::optional<NavMesh>                          navmesh;
 };
 
 } // namespace xi::data::datasets::zones::settings::wire
@@ -174,7 +176,7 @@ struct glz::json_schema<xi::data::datasets::zones::settings::wire::Transport>
 {
     glz::schema door{ .description = "Client name of the boarding door, as it appears in npcs.yaml. Omitted means the run has none." };
     glz::schema dock{ .description = "Where the ship sits while docked, as x, y, z and optionally a facing of 0-255. Omitted leaves it wherever the zone put it." };
-    glz::schema places{ .description = "Named spots the run's moves refer to, as x, y, z. The dock is always available under that name." };
+    glz::schema places{ .description = "Named spots the run's moves refer to, as x, y, z and optionally a facing of 0-255. The dock is always available under that name." };
     glz::schema boundary{ .description = "Boarding area passengers stand in. They ride along when the ship departs." };
     glz::schema reverse{ .description = "Whether the client plays the voyage zone's scenery path backwards for this run. Defaults to false." };
     glz::schema voyage{ .description = "Zones the passengers may travel through. A ship whose destination is chosen at boarding time names each one. Omitted means the run carries nobody." };
@@ -215,6 +217,7 @@ struct glz::json_schema<xi::data::datasets::zones::settings::wire::Document>
         .uniqueItems = true,
     };
     glz::schema music{ .description = "Background and battle music. Omitted slots default to 0." };
+    glz::schema weather{ .description = "The zone's weather pool in data/weather.yaml. Leave out if it has no weather." };
     glz::schema tax{
         .description = "Percent added to bazaar purchases in this zone. Defaults to 0, and every zone reads 0 today.",
         .minimum     = 0.0,

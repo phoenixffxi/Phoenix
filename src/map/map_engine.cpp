@@ -97,7 +97,6 @@ MapEngine::~MapEngine()
     battleutils::FreePetSkillList();
     fishingutils::CleanupFishing();
     guildutils::Cleanup();
-    mobutils::Cleanup();
     traits::ClearTraitsList();
 
     petutils::FreePetList();
@@ -183,16 +182,16 @@ auto MapEngine::init() -> Task<void>
     ShowInfo("do_init: loading plants");
     gardenutils::Initialize();
 
+    traits::LoadTraitsList();
+
     ShowInfo("do_init: loading spells");
     spell::LoadSpellList();
     mobSpellList::LoadMobSpellList();
-    automaton::LoadAutomatonSpellList();
-    automaton::LoadAutomatonAbilities();
+    automaton::LoadAutomatonData();
 
     guildutils::Initialize();
     charutils::LoadExpTable();
     charutils::CheckCharPointsQueries();
-    traits::LoadTraitsList();
     effects::LoadEffectsParameters();
     grade::LoadGrades();
     mobutils::LoadSpeciesData();
@@ -204,7 +203,6 @@ auto MapEngine::init() -> Task<void>
     battleutils::LoadPetSkillsList();
     petutils::LoadPetList();
     trustutils::LoadTrustList();
-    mobutils::LoadSqlModifiers();
     jobpointutils::LoadGifts();
     daily::LoadDailyItems();
     roeutils::UpdateUnityRankings();
@@ -213,7 +211,6 @@ auto MapEngine::init() -> Task<void>
     CItemEquipment::LoadAugmentData(); // TODO: Move to itemutils
 
     co_await zoneutils::Initialize(scheduler_, config_);
-    instanceutils::Initialize(config_);
 
     if (!config_.lazyZones)
     {

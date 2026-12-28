@@ -7,6 +7,7 @@ music:
   night:        158
   battle_solo:  101
   battle_party: 103
+weather: base_12
 
 zonelines:
 
@@ -41,7 +42,7 @@ zonelines:
     scale: [1.000, 4.000]
 
 transport:
-  ship: 17269226
+  ship: 17269227
   runs:
     sauromugue_airship:
       dock:   [0.000, 200.000, 0.000]

@@ -21,12 +21,14 @@
 
 #include "data/datasets/zones/mobs/dataset.h"
 #include "data/datasets/zones/mobs/yaml.h"
+#include "data/shared_types/mob_spells/yaml.h"
 #include "data/shared_types/position.h"
 #include "data/yaml/enum_token.h"
 #include "data/yaml/read.h"
 
 #include <fmt/format.h>
 
+#include <algorithm>
 #include <array>
 #include <map>
 #include <optional>
@@ -180,14 +182,58 @@ auto convertTemplate(const std::string& key, const wire::Template& source) -> Mo
         throw std::runtime_error(fmt::format("template '{}' declares reserved pool id 0", key));
     }
 
-    if (source.spells && source.spell_list_id)
+    if (source.spells && source.spell_list)
     {
-        throw std::runtime_error(fmt::format("template '{}' names its own spells and a spell_list_id", key));
+        throw std::runtime_error(fmt::format("template '{}' sets both spells and spell_list", key));
     }
 
-    if (source.spells && source.spells->empty())
+    const auto spells = [&]
     {
-        throw std::runtime_error(fmt::format("template '{}' has a spells list that names nothing", key));
+        if (!source.spells)
+        {
+            return std::vector<MobSpellData>{};
+        }
+
+        auto converted = shared::toMobSpells(*source.spells, fmt::format("template '{}'", key));
+        if (converted.empty())
+        {
+            throw std::runtime_error(fmt::format("template '{}' has a spells list that names nothing", key));
+        }
+
+        return converted;
+    }();
+
+    if (source.skills && source.skill_list)
+    {
+        throw std::runtime_error(fmt::format("template '{}' names its own skills and a skill_list", key));
+    }
+
+    if (source.skills && source.skills->empty())
+    {
+        throw std::runtime_error(fmt::format("template '{}' has a skills list that names nothing", key));
+    }
+
+    const auto level = source.level.value_or(std::array<uint8, 2>{});
+    if (source.level && level[0] == 0)
+    {
+        throw std::runtime_error(fmt::format("template '{}' has a level of 0", key));
+    }
+
+    if (level[0] > level[1])
+    {
+        throw std::runtime_error(fmt::format("template '{}' has a minimum level above its maximum", key));
+    }
+
+    std::vector<xi::MobSkill> skills;
+    for (const auto& token : source.skills.value_or(std::vector<yaml::EnumToken<xi::MobSkill>>{}))
+    {
+        const auto skill = yaml::resolveEnum(token);
+        if (std::ranges::contains(skills, skill))
+        {
+            throw std::runtime_error(fmt::format("template '{}' lists mob skill {} twice", key, token.Value));
+        }
+
+        skills.emplace_back(skill);
     }
 
     return {
@@ -197,9 +243,12 @@ auto convertTemplate(const std::string& key, const wire::Template& source) -> Mo
         .Species     = yaml::resolveEnum(source.species),
         .Type        = yaml::resolveFlags(source.type),
         .RoamFlags   = yaml::resolveFlags(source.roam),
-        .SpellList   = source.spell_list_id.value_or(0),
-        .SkillList   = source.skill_list_id.value_or(0),
-        .Spells      = source.spells.value_or(std::vector<std::string>{}),
+        .SpellList   = yaml::resolveEnum(source.spell_list),
+        .SkillList   = std::to_underlying(yaml::resolveEnum(source.skill_list)),
+        .MinLevel    = level[0],
+        .MaxLevel    = level[1],
+        .Spells      = spells,
+        .Skills      = std::move(skills),
         .Attributes  = convertAttributes(source.attributes, key),
         .Loot        = convertLoot(source.loot, key),
         .Allegiance  = yaml::resolveEnum(source.allegiance),

@@ -477,7 +477,7 @@ auto CBattleEntity::GetWeaponDelay(bool tp) -> uint32
 
     if (auto* weapon = dynamic_cast<CItemWeapon*>(m_Weapons[SLOT_MAIN]))
     {
-        bool isJugPet = objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::JUG_PET;
+        bool isJugPet = objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::JugPet;
 
         const auto* PMonipulator = monstrosity::AsMonipulator(this);
 
@@ -675,7 +675,7 @@ auto CBattleEntity::GetMainWeaponDmg() -> uint16
     {
         auto* PPetEntity = static_cast<CPetEntity*>(this);
 
-        if (PPetEntity->getPetType() == PET_TYPE::AUTOMATON)
+        if (PPetEntity->getPetType() == xi::PetType::Automaton)
         {
             return std::floor((GetSkill(xi::SkillType::AutomatonMelee) / 8.7f) * 2.0f + 3.0f) + getMod(xi::Mod::MAIN_DMG_RATING);
         }
@@ -744,7 +744,7 @@ auto CBattleEntity::GetSubWeaponDmg() -> uint16
 
     if (objtype == TYPE_MOB ||
         (objtype == TYPE_PET &&
-         static_cast<CPetEntity*>(this)->getPetType() != PET_TYPE::AUTOMATON))
+         static_cast<CPetEntity*>(this)->getPetType() != xi::PetType::Automaton))
     {
         auto* weapon = dynamic_cast<CItemWeapon*>(m_Weapons[SLOT_SUB]);
 
@@ -847,7 +847,7 @@ auto CBattleEntity::GetRangedWeaponDmg() -> uint16
     {
         auto* PPetEntity = static_cast<CPetEntity*>(this);
 
-        if (PPetEntity->getPetType() == PET_TYPE::AUTOMATON)
+        if (PPetEntity->getPetType() == xi::PetType::Automaton)
         {
             return std::floor((GetSkill(xi::SkillType::AutomatonRanged) / 8.7f) * 2.0f + 3.0f) + getMod(xi::Mod::RANGED_DMG_RATING);
         }
@@ -1236,7 +1236,7 @@ auto CBattleEntity::ATT(SLOTTYPE slot) -> uint16
             }
         }
     }
-    else if (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AUTOMATON)
+    else if (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Automaton)
     {
         ATT += this->GetSkill(xi::SkillType::AutomatonMelee);
     }
@@ -1310,7 +1310,7 @@ auto CBattleEntity::RATT(uint16 bonusAtt) -> uint16
             return 0;
         }
     }
-    else if (objtype & TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AUTOMATON)
+    else if (objtype & TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Automaton)
     {
         skillLevel = this->GetSkill(xi::SkillType::AutomatonRanged);
     }
@@ -1413,7 +1413,7 @@ auto CBattleEntity::RACC(uint16 bonusAcc) -> uint16
         RACC += battleutils::GetRangedAccuracyBonuses(this);
         RACC += std::floor(AGI() * settings::get<float>("main.RANGED_AGI_ACCURACY_MULTIPLIER"));
     }
-    else if (objtype & TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AUTOMATON)
+    else if (objtype & TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Automaton)
     {
         uint16 skillLevel = this->GetSkill(xi::SkillType::AutomatonRanged);
 
@@ -1578,7 +1578,7 @@ auto CBattleEntity::ACC(uint8 attackNumber, uint16 offsetAccuracy) -> uint16
         ACC = ACC + std::min<int16>((ACC * getMod(xi::Mod::FOOD_ACCP) / 100.f), getMod(xi::Mod::FOOD_ACC_CAP));
         return std::max<int16>(0, ACC);
     }
-    else if (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AUTOMATON)
+    else if (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Automaton)
     {
         int32 skillLevel = this->GetSkill(xi::SkillType::AutomatonMelee);
 
@@ -1714,7 +1714,7 @@ auto CBattleEntity::DEF() -> uint16
 
 auto CBattleEntity::EVA() -> uint16
 {
-    const bool isAutomaton = this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AUTOMATON;
+    const bool isAutomaton = this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Automaton;
 
     int32 evasion = 1;
 
@@ -2279,7 +2279,7 @@ auto CBattleEntity::ValidTarget(CBattleEntity* PInitiator, xi::TargetType target
 
     return ((targetFlags & xi::TargetType::Self) != xi::TargetType::None) &&
            (this == PInitiator ||
-            (PInitiator->objtype == TYPE_PET && static_cast<CPetEntity*>(PInitiator)->getPetType() == PET_TYPE::AUTOMATON && this == PInitiator->PMaster));
+            (PInitiator->objtype == TYPE_PET && static_cast<CPetEntity*>(PInitiator)->getPetType() == xi::PetType::Automaton && this == PInitiator->PMaster));
 }
 
 auto CBattleEntity::CanUseSpell(CSpell* PSpell) -> bool
@@ -2372,10 +2372,10 @@ void CBattleEntity::processActionEffectFlags(const action_t& action) const
         this->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::OnAttack);
 
         // ATTACK drops on physical hostile actions: melee/WS confirmed; mobskill/petskill unverified
-        if (action.actiontype == ActionCategory::BasicAttack ||
-            action.actiontype == ActionCategory::SkillFinish ||
-            action.actiontype == ActionCategory::MobSkillFinish ||
-            action.actiontype == ActionCategory::PetSkillFinish)
+        if (action.actiontype == xi::ActionCategory::BasicAttack ||
+            action.actiontype == xi::ActionCategory::SkillFinish ||
+            action.actiontype == xi::ActionCategory::MobSkillFinish ||
+            action.actiontype == xi::ActionCategory::PetSkillFinish)
         {
             this->StatusEffectContainer->DelStatusEffectsByFlag(xi::StatusEffectFlag::Attack);
         }
@@ -2466,7 +2466,7 @@ void CBattleEntity::OnCastFinished(CMagicState& state, action_t& action)
     PSpell->setPrimaryTargetID(PActionTarget->id);
 
     action.actorId    = id;
-    action.actiontype = ActionCategory::MagicFinish;
+    action.actiontype = xi::ActionCategory::MagicFinish;
     action.actionid   = static_cast<uint16>(PSpell->getID());
     action.recast     = state.GetRecast();
     action.spellgroup = PSpell->getSpellGroup();
@@ -2655,7 +2655,7 @@ void CBattleEntity::OnCastFinished(CMagicState& state, action_t& action)
 
         bool isTargetValidMob = (PActionTarget->objtype == TYPE_MOB && PActionTarget->allegiance != this->allegiance);
         bool isNotSummoning   = (PSpell->getSkillType() != xi::SkillType::SummoningMagic);
-        bool isAutomaton      = (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AUTOMATON);
+        bool isAutomaton      = (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Automaton);
         bool isMob            = (this->objtype == TYPE_MOB);
 
         if (isTargetValidMob && !isMob && isNotSummoning && !isAutomaton)
@@ -2746,7 +2746,7 @@ void CBattleEntity::OnAbility(CAbilityState& state, action_t& action)
 
         action.actorId    = this->id;
         action.actiontype = PAbility->getActionType();
-        action.actionid   = PAbility->getID();
+        action.actionid   = std::to_underlying(PAbility->getID());
         action.recast     = PAbility->getRecastTime();
 
         if (PAbility->isAoE())
@@ -2830,7 +2830,7 @@ void CBattleEntity::OnWeaponSkillFinished(CWeaponSkillState& state, action_t& ac
     auto* PWeaponskill = state.GetSkill();
 
     action.actorId    = id;
-    action.actiontype = ActionCategory::SkillFinish;
+    action.actiontype = xi::ActionCategory::SkillFinish;
     action.actionid   = PWeaponskill->getID();
 }
 
@@ -2875,17 +2875,17 @@ void CBattleEntity::OnMobSkillFinished(CMobSkillState& state, action_t& action)
     }
 
     action.actorId = id;
-    if (objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AVATAR)
+    if (objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Avatar)
     {
-        action.actiontype = ActionCategory::PetSkillFinish;
+        action.actiontype = xi::ActionCategory::PetSkillFinish;
     }
     else if (std::to_underlying(PSkill->getID()) < 256)
     {
-        action.actiontype = ActionCategory::SkillFinish;
+        action.actiontype = xi::ActionCategory::SkillFinish;
     }
     else
     {
-        action.actiontype = ActionCategory::MobSkillFinish;
+        action.actiontype = xi::ActionCategory::MobSkillFinish;
     }
     action.actionid = std::to_underlying(PSkill->getID());
 
@@ -2999,11 +2999,11 @@ void CBattleEntity::OnMobSkillFinished(CMobSkillState& state, action_t& action)
         // reset the skill's message back to default
         PSkill->setMsg(defaultMessage);
         int32 damage = 0;
-        if (objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() != PET_TYPE::JUG_PET)
+        if (objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() != xi::PetType::JugPet)
         {
-            PET_TYPE petType = static_cast<CPetEntity*>(this)->getPetType();
+            xi::PetType petType = static_cast<CPetEntity*>(this)->getPetType();
 
-            if (petType == PET_TYPE::AUTOMATON)
+            if (petType == xi::PetType::Automaton)
             {
                 damage = luautils::OnAutomatonAbility(PTargetFound, this, PSkill, PMaster, &action);
             }
@@ -3127,7 +3127,7 @@ void CBattleEntity::OnMobSkillFinished(CMobSkillState& state, action_t& action)
     {
         if (PTarget->objtype == TYPE_MOB && this->allegiance == xi::Allegiance::Player)
         {
-            bool isAvatar   = (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == PET_TYPE::AVATAR); // this is here to prevent other pet types from calling ClaimMob.
+            bool isAvatar   = (this->objtype == TYPE_PET && static_cast<CPetEntity*>(this)->getPetType() == xi::PetType::Avatar); // this is here to prevent other pet types from calling ClaimMob.
             bool isKillShot = PTarget->isDead();
 
             if (isAvatar || isKillShot)
@@ -3181,7 +3181,7 @@ void CBattleEntity::OnRangedAttack(CRangeState& state, action_t& action)
     int32 totalDamage = 0;
 
     action.actorId                = id;
-    action.actiontype             = ActionCategory::RangedFinish;
+    action.actiontype             = xi::ActionCategory::RangedFinish;
     action.actionid               = static_cast<uint32_t>(FourCC::RangedFinish);
     action_target_t& actionTarget = action.addTarget(PTarget->id);
     action_result_t& actionResult = actionTarget.addResult();
@@ -3222,6 +3222,7 @@ void CBattleEntity::OnRangedAttack(CRangeState& state, action_t& action)
     bool  wasCritical  = false; // Track if the hit was critical
     bool  isBarrage    = StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Barrage, 0);
     bool  isSange      = isChar && StatusEffectContainer->HasStatusEffect(xi::StatusEffect::Sange) && getMod(xi::Mod::SANGE_MULTI_HIT) > 0; // Pre-SoA Sange logic check, applied in SoA module
+    bool  anticipated  = false;
 
     // Player Barrage check. Mobs and trusts have barrage.
     if ((isChar && !ammoThrowing && !rangedThrowing && isBarrage) || (!isChar && isBarrage))
@@ -3249,6 +3250,27 @@ void CBattleEntity::OnRangedAttack(CRangeState& state, action_t& action)
         hitCount = 2;
     }
 
+    // Third Eye can anticipate ranged attacks. Mob ranged skills check this in mobskills.lua,
+    // but entities using this auto ranged attack (players, trusts, Fomors, etc.) need it checked here.
+    auto checkThirdEye = [&]() -> bool
+    {
+        if (!PTarget->StatusEffectContainer->HasStatusEffect(xi::StatusEffect::ThirdEye))
+        {
+            return false;
+        }
+
+        auto checkAnticipated = lua["xi"]["combat"]["physicalHitRate"]["checkAnticipated"];
+        auto result           = checkAnticipated(this, PTarget);
+        if (!result.valid())
+        {
+            sol::error err = result;
+            ShowError("battleentity::OnRangedAttack: %s", err.what());
+            return false;
+        }
+
+        return result.get_type() == sol::type::boolean && result.get<bool>(0);
+    };
+
     // Loop for barrage hits. Once there is a miss the loop ends
     for (uint8 i = 1; i <= hitCount; ++i)
     {
@@ -3259,6 +3281,12 @@ void CBattleEntity::OnRangedAttack(CRangeState& state, action_t& action)
             if (battleutils::IsAbsorbByShadow(PTarget, this))
             {
                 shadowsTaken++;
+            }
+            // Anticipated by Third Eye. Blocks the remainder of the attack (Barrage, multi-shot, etc.)
+            else if (checkThirdEye())
+            {
+                anticipated = true;
+                hitCount    = i;
             }
             else
             {
@@ -3317,9 +3345,6 @@ void CBattleEntity::OnRangedAttack(CRangeState& state, action_t& action)
                     StatusEffectContainer->DelStatusEffect(xi::StatusEffect::UnlimitedShot);
                 }
             }
-
-            StatusEffectContainer->DelStatusEffect(xi::StatusEffect::FlashyShot);
-            StatusEffectContainer->DelStatusEffect(xi::StatusEffect::StealthShot);
 
             if (PAmmo != nullptr)
             {
@@ -3462,6 +3487,13 @@ void CBattleEntity::OnRangedAttack(CRangeState& state, action_t& action)
             }
         }
     }
+    else if (anticipated)
+    {
+        // Third Eye anticipated the attack
+        actionResult.messageID  = xi::MsgBasic::TargetAnticipates;
+        actionResult.resolution = ActionResolution::Miss;
+        actionResult.param      = 0;
+    }
     else if (shadowsTaken > 0)
     {
         // shadows took damage
@@ -3498,6 +3530,9 @@ void CBattleEntity::OnRangedAttack(CRangeState& state, action_t& action)
 
     if (isChar)
     {
+        StatusEffectContainer->DelStatusEffect(xi::StatusEffect::FlashyShot);
+        StatusEffectContainer->DelStatusEffect(xi::StatusEffect::StealthShot);
+
         battleutils::RemoveAmmo(PChar, ammoConsumed);
 
         if (getMod(xi::Mod::RETAIN_CAMOUFLAGE) > 0)
@@ -3637,7 +3672,7 @@ auto CBattleEntity::OnAttack(CBattleEntity* PTarget, action_t& action) -> bool
     // Create a new attack round.
     CAttackRound attackRound(this, PTarget);
 
-    action.actiontype                = ActionCategory::BasicAttack;
+    action.actiontype                = xi::ActionCategory::BasicAttack;
     action.actorId                   = this->id;
     action_target_t& list            = action.addTarget(PTarget->id);
     CBattleEntity*   POriginalTarget = PTarget;
@@ -3775,7 +3810,7 @@ auto CBattleEntity::OnAttack(CBattleEntity* PTarget, action_t& action) -> bool
                             charutils::TrySkillUP(PChar, skilltype, GetMLevel());
                         } // In case the Automaton can counter
                         else if (PTarget->objtype == TYPE_PET && PTarget->PMaster && dynamic_cast<const CCharEntity*>(PTarget->PMaster) != nullptr &&
-                                 static_cast<CPetEntity*>(PTarget)->getPetType() == PET_TYPE::AUTOMATON)
+                                 static_cast<CPetEntity*>(PTarget)->getPetType() == xi::PetType::Automaton)
                         {
                             puppetutils::TrySkillUP(static_cast<CAutomatonEntity*>(PTarget), xi::SkillType::AutomatonMelee, GetMLevel());
                         }
@@ -3913,9 +3948,12 @@ auto CBattleEntity::OnAttack(CBattleEntity* PTarget, action_t& action) -> bool
             battleutils::HandleParrySpikesDamage(this, PTarget, &actionResult, attack.GetDamage());
         }
 
+        // AddAttackSwing can reallocate the swing list and leave attack dangling.
         const auto currentAttackType = attack.GetAttackType();
+        const auto isFirstSwing      = attack.IsFirstSwing();
+
         // try zanshin only on single swing attack rounds - it is last priority in the multi-hit order
-        if (attack.IsFirstSwing() && attackRound.GetAttackSwingCount() == 1)
+        if (isFirstSwing && attackRound.GetAttackSwingCount() == 1)
         {
             uint16 zanshinChance = this->getMod(xi::Mod::ZANSHIN) + battleutils::GetMeritValue(this, xi::Merit::ZanshinAttackRate);
             zanshinChance        = std::clamp<uint16>(zanshinChance, 0, 100);
@@ -3951,7 +3989,7 @@ auto CBattleEntity::OnAttack(CBattleEntity* PTarget, action_t& action) -> bool
             }
         }
 
-        if (attack.IsFirstSwing())
+        if (isFirstSwing)
         {
             StatusEffectContainer->DelStatusEffectSilent(xi::StatusEffect::SneakAttack);
             StatusEffectContainer->DelStatusEffectSilent(xi::StatusEffect::TrickAttack);

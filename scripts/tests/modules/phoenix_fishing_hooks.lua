@@ -1,6 +1,7 @@
 -----------------------------------
 -- Sends real fishing packets through modules/phoenix/cpp/fishing_hooks.cpp
--- xi_test only links C++ modules added to src/test/CMakeLists.txt, this skips itself otherwise
+-- Covers: modules/phoenix/cpp/fishing_hooks.cpp
+-- Covers: modules/phoenix/cpp/fishing_history.cpp
 -----------------------------------
 ---@diagnostic disable: undefined-field, undefined-global
 -- luacheck: globals GetFishingHistory GetFishingRecords GetFishingAttempts
@@ -96,8 +97,9 @@ local function releaseLine(player)
     waitForHookDelay()
 end
 
+-- Phoenix requires level 15 to fish (map.FISHING_MIN_LEVEL)
 local function spawnAngler(zone)
-    local player = xi.test.world:spawnPlayer({ zone = zone })
+    local player = xi.test.world:spawnPlayer({ zone = zone, level = 15 })
     player:setAccountVar(dailyPoints, 0, 0)
     player:setAccountVar(fatigue, 0, 0)
     player:setSkillLevel(xi.skill.FISHING, 1000)
@@ -131,17 +133,14 @@ local function castUntilBite(player)
 end
 
 describe('Module: phoenix fishing hooks', function()
-    if GetFishingHistory == nil then
-        return
-    end
-
     before_each(function()
+        assert(GetFishingHistory, 'fishing_history.cpp is not built into xi_test, check modules/init.txt')
         xi.test.world:setSetting('map.FISHING_ENABLE', true)
         xi.test.world:setSeed(1710)
     end)
 
     it('counts a cast only when the line goes out', function()
-        local player = xi.test.world:spawnPlayer({ zone = xi.zone.NASHMAU })
+        local player = xi.test.world:spawnPlayer({ zone = xi.zone.NASHMAU, level = 15 })
         local before = GetFishingRecords(player:getName()).linesCast
 
         sendCast(player)
@@ -249,6 +248,7 @@ describe('Module: phoenix fishing hooks', function()
     end)
 
     it('tells the fishing audit how each fight ended', function()
+        -- The audit is in the private phoenix_ac module, which CI doesn't have.
         if GetFishingAttempts == nil then
             return
         end

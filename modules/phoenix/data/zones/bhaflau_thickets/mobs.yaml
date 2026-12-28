@@ -33,11 +33,43 @@ templates:
 
   # -- Custom templates for mobs the core file lacks, scaffolded from the module's mob_groups/mob_pools inserts --
 
+  # Links, unlike the Lesser Colibri.
+  Greater_Colibri:
+    id:         1802
+    species:    colibri
+    skill_list: colibri
+    attributes:
+      combat:
+        skill: dagger
+        delay: 200
+      jobs: [rdm, rdm]
+      render:
+        look:
+          type:  standard
+          model: 1720
+        entity_flags: 133
+        model_size:     2
+        hitbox:        13
+      behaviors:
+        links: true
+      spawn:
+        respawn: 300
+    loot:
+      drops:
+        - chance: very_common
+          item:   colibri_feather
+        - chance: common
+          item:   colibri_beak
+      steal: colibri_feather
+      despoil:
+        colibri_feather: 0
+        colibri_beak:    0
+
   Wivre:
-    id:            5648
-    display_name:  Wivre_past
-    species:       wivre
-    skill_list_id: 257
+    id:           5648
+    display_name: Wivre_past
+    species:      wivre
+    skill_list:   wivre
     attributes:
       combat:
         skill: axe
@@ -65,67 +97,67 @@ templates:
 spawns:
 
   16990444:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_274
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990445:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_274
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990446:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_274
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990447:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_274
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990448:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_279
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990449:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_283
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990450:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_287
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990451:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_283
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990452:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_287
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990453:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_293
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990454:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_287
     level:    [82, 83]
     script:   Greater_Colibri
@@ -151,61 +183,61 @@ spawns:
     level:    [82, 83]
 
   16990459:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_236
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990460:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_248
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990461:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_248
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990462:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_243
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990463:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_243
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990464:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_243
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990465:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_253
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990466:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_236
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990467:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_236
     level:    [82, 83]
     script:   Greater_Colibri
 
   16990468:
-    template: Lesser_Colibri
+    template: Greater_Colibri
     region:   w_260
     level:    [82, 83]
     script:   Greater_Colibri
