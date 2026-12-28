@@ -250,6 +250,8 @@ xi.settings.main =
     EXPLORER_MOOGLE_LV              = 10, -- Enables Explorer Moogle teleports and sets required level. Zero to disable.
     HALLOWEEN_2005                  = 0,  -- Set to 1 to Enable the 2005 version of Harvest Festival, will start on Oct. 20 and end Nov. 1.
     HALLOWEEN_YEAR_ROUND            = 0,  -- Set to 1 to have Harvest Festival initialize outside of normal times.
+    NEW_YEAR_YEAR                   = 0,  -- Set to 2007 to run the 2007 New Year event from Jan. 1 00:00 JST to Jan. 15 17:00 JST. Requires the new_year_2007 module.
+    NEW_YEAR_YEAR_ROUND             = 0,  -- Set to 1 with NEW_YEAR_YEAR = 2007 to run the New Year event outside its dates.
     EGG_HUNT                        =
     {
         START                       = { DAY = 6,  MONTH = 4 },
