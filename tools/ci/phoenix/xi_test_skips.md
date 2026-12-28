@@ -108,6 +108,20 @@ Replaced by `systems/pathing/dynamis_jeuno_roam_pathing.lua`, which uses an Armo
 
 - `^systems::pathing::Dynamis - Jeuno roam pathing away from the spawn anchor::roams out via the staircase`
 
+### Assault limits
+
+`phoenix/lua/quests/assault_limits.lua` only opens Private Second Class assaults, and Requiem is a Private First Class one.
+`modules/phoenix/Quests/assault_limits.lua` covers the limit, but nothing replaces the Requiem run itself yet.
+
+- `^systems::instances::Requiem::`
+
+### Sanraku
+
+`phoenix/lua/zones/npc_visibility.lua` hides Sanraku, so he can't take the trade.
+There's nothing to replace this with.
+
+- `^systems::Soultrapper::payout::pays Sanraku's quote in zeni`
+
 ## Era settings
 
 These rules only apply under the era settings `setup_tests.py` gives CI.
@@ -152,10 +166,11 @@ Replaced by `systems/spawn_handler.lua`.
 ### Fame ranks
 
 `era/lua/data/fame_rank_points.lua` keeps the fame ranks from before February 2014, when rank 3 needed 500 fame.
-The test gives 125 fame, so Nanaa Mihgo never offers the quest and every later case fails with it.
-There's nothing to replace this with yet.
+The tests give 125 fame, so Nanaa Mihgo and Salim never offer their quests and every later case fails with them.
+There's nothing to replace these with yet.
 
 - `^quests::Quest: Rock Racketeer::`
+- `^quests::Quest: Bait and Switch::`
 
 ### Nightingale and Troubadour
 
@@ -187,6 +202,7 @@ WotG and later content is off on Phoenix, so there's nothing to replace these wi
 - `^systems::spells::AoE::Accession #sch::`
 - `^systems::spells::AoE::Songs #brd::forces single target with Pianissimo`
 - `^jobs::brd::Bard song abilities::Pianissimo::halves song cast time`
+- `^systems::instances::Light in the Darkness::`
 - `^systems::Job traits::applies the highest rank`
 - `^systems::Job traits::replaces Double Attack with Triple Attack`
 - `^systems::Job traits::replaces Gilfinder with Treasure Hunter`

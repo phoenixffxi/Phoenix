@@ -12,7 +12,6 @@ local m = Module:new('assault_limits')
 local maxAssaultRank   = xi.assault.mercenaryRank.PRIVATE_SECOND_CLASS
 local maxPromotionRank = xi.assault.mercenaryRank.SUPERIOR_PRIVATE
 local missionRanks     = {}
-local instanceRanks    = {}
 
 -- Every quest in the chain, so a GM-flagged one goes nowhere either.
 local promotionQuests =
@@ -37,10 +36,6 @@ m:addOverride('xi.server.onServerStart', function()
                 missionRanks[missionId] = rank
             end
         end
-    end
-
-    for missionName, instanceId in pairs(xi.assault.instance) do
-        instanceRanks[instanceId] = missionRanks[xi.assault.mission[missionName]]
     end
 
     for rank, questPath in pairs(promotionQuests) do
@@ -112,7 +107,8 @@ m:addOverride('xi.assault.checkRequirements', function(player, content)
 end)
 
 m:addOverride('xi.instance.onEventUpdate', function(player, csid, option, npc)
-    local rank = instanceRanks[player:getLocalVar('INSTANCE_ID')]
+    local requested = player:getData().requestedInstance
+    local rank      = requested and missionRanks[xi.assault.mission[string.upper(requested.name)]]
     if rank and rank > maxAssaultRank then
         player:instanceEntry(npc, 1)
         return false
