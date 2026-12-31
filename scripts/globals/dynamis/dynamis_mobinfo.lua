@@ -688,11 +688,14 @@ xi.dynamis.onBossDeath = function(mob, player, optParams)
     mob:setLocalVar('deathTriggered', 1)
 
     -- Set position for win QM
-    local zoneId = mob:getZoneID()
-    local pos    = mob:getPos()
-    local winQM  = GetNPCByID(xi.dynamis.dynaInfoEra[zoneId].winQM)
+    local dynaInfo = xi.dynamis.dynaInfoEra[mob:getZoneID()]
+    local winQM    = GetNPCByID(dynaInfo.winQM)
 
-    if winQM then
+    if
+        winQM and
+        mob:getName() == dynaInfo.winMob
+    then
+        local pos = mob:getPos()
         winQM:setPos(pos.x, pos.y, pos.z, pos.rot)
         winQM:setStatus(xi.status.NORMAL)
     end
