@@ -120,6 +120,48 @@ describe('Phoenix era Dynamis', function()
         end)
     end)
 
+    describe('in Dynamis - Qufim', function()
+        ---@type CClientEntityPair
+        local player
+        local zone
+        local winInfo
+        local winQM
+
+        before_each(function()
+            -- The zone tick would eject a player without a Perpetual Hourglass.
+            stub('xi.dynamis.dynamisTick')
+            player  = xi.test.world:spawnPlayer({ zone = xi.zone.DYNAMIS_QUFIM, job = xi.job.WAR, level = 75 })
+            zone    = GetZone(xi.zone.DYNAMIS_QUFIM)
+            winInfo = xi.dynamis.dynaInfoEra[xi.zone.DYNAMIS_QUFIM]
+            winQM   = GetNPCByID(winInfo.winQM)
+            assert(zone, 'no zone for Dynamis - Qufim')
+            assert(winQM, 'no win ??? in Dynamis - Qufim')
+            winQM:setStatus(xi.status.DISAPPEAR)
+        end)
+
+        it('keeps the win ??? hidden after killing Scolopendra', function()
+            local mob = zone:queryEntitiesByName('Scolopendra')[1]
+            mob:spawn()
+
+            player:claimAndKillMob(mob)
+
+            assert(mob:getLocalVar('deathTriggered') == 1, 'Scolopendra did not run its death handler')
+            assert(winQM:getStatus() == xi.status.DISAPPEAR, 'Scolopendra made the win ??? appear')
+        end)
+
+        it('shows the win ??? after killing Antaeus and gives the win key item', function()
+            local mob = zone:queryEntitiesByName('Antaeus')[1]
+            mob:spawn()
+
+            player:claimAndKillMob(mob)
+            assert(winQM:getStatus() == xi.status.NORMAL, 'Antaeus did not make the win ??? appear')
+
+            player.entities:gotoAndTrigger(winQM)
+
+            player.assert:hasKI(winInfo.winKI)
+        end)
+    end)
+
     describe('entry markers #exhaustive', function()
         it('applies every entry marker override', function()
             moduleTest.assertOverridesApplied('modules/phoenix/dynamis/lua/dynamis_overrides.lua', markerTargets(entryMarkers))
@@ -211,6 +253,96 @@ describe('Phoenix era Dynamis', function()
 
             assert(mob:getLocalVar('dynamis_proc') == 0, 'the monster was procced')
         end)
+    end)
+
+    describe('boss deaths and the win ??? #exhaustive', function()
+        -- The boss that wins each zone, and the other monsters that share its death handler.
+        local spots =
+        {
+            { name = 'Dynamis-San_dOria',  zone = xi.zone.DYNAMIS_SAN_DORIA,  winMob = 'Overlords_Tombstone', others = {} },
+            { name = 'Dynamis-Bastok',     zone = xi.zone.DYNAMIS_BASTOK,     winMob = 'GuDha_Effigy',        others = {} },
+            { name = 'Dynamis-Windurst',   zone = xi.zone.DYNAMIS_WINDURST,   winMob = 'Tzee_Xicu_Idol',      others = {} },
+            { name = 'Dynamis-Jeuno',      zone = xi.zone.DYNAMIS_JEUNO,      winMob = 'Goblin_Golem',        others = {} },
+            { name = 'Dynamis-Valkurm',    zone = xi.zone.DYNAMIS_VALKURM,    winMob = 'Cirrate_Christelle',  others = {} },
+            {
+                name   = 'Dynamis-Beaucedine',
+                zone   = xi.zone.DYNAMIS_BEAUCEDINE,
+                winMob = 'Angra_Mainyu',
+                others = { 'Dagourmarche', 'Goublefaupe', 'Mildaunegeux', 'Quiebitiel', 'Velosareon' },
+            },
+            {
+                name   = 'Dynamis-Xarcabard',
+                zone   = xi.zone.DYNAMIS_XARCABARD,
+                winMob = 'Dynamis_Lord',
+                others =
+                {
+                    'Animated_Claymore',
+                    'Animated_Dagger',
+                    'Animated_Great_Axe',
+                    'Animated_Gun',
+                    'Animated_Hammer',
+                    'Animated_Horn',
+                    'Animated_Knuckles',
+                    'Animated_Kunai',
+                    'Animated_Longbow',
+                    'Animated_Longsword',
+                    'Animated_Scythe',
+                    'Animated_Shield',
+                    'Animated_Spear',
+                    'Animated_Staff',
+                    'Animated_Tabar',
+                    'Animated_Tachi',
+                },
+            },
+            {
+                name   = 'Dynamis-Buburimu',
+                zone   = xi.zone.DYNAMIS_BUBURIMU,
+                winMob = 'Apocalyptic_Beast',
+                others = { 'Aitvaras', 'Alklha', 'Barong', 'Basilic', 'Jurik', 'Koshchei', 'Stihi', 'Stollenwurm', 'Tarasca', 'Vishap' },
+            },
+            {
+                name   = 'Dynamis-Qufim',
+                zone   = xi.zone.DYNAMIS_QUFIM,
+                winMob = 'Antaeus',
+                others = { 'Scolopendra', 'Stringes', 'Suttung' },
+            },
+        }
+
+        for _, spot in ipairs(spots) do
+            it(string.format('shows the win ??? only for %s in %s', spot.winMob, spot.name), function()
+                stub('xi.dynamis.dynamisTick')
+                -- Keeps time extensions and follow-up waves out of the check.
+                stub('xi.dynamis.onMobDeath')
+                local player = xi.test.world:spawnPlayer({ zone = spot.zone })
+                local zone   = GetZone(spot.zone)
+                local winQM  = GetNPCByID(xi.dynamis.dynaInfoEra[spot.zone].winQM)
+                assert(zone, string.format('no zone %d', spot.zone))
+                assert(winQM, string.format('no win ??? in %s', spot.name))
+
+                local function statusAfterDeath(mobName)
+                    local mob = zone:queryEntitiesByName(mobName)[1]
+                    assert(mob, string.format('no %s in %s', mobName, spot.name))
+                    mob:setLocalVar('deathTriggered', 0)
+                    winQM:setStatus(xi.status.DISAPPEAR)
+
+                    xi.zones[spot.name].mobs[mobName].onMobDeath(mob, player, { isKiller = true })
+
+                    assert(mob:getLocalVar('deathTriggered') == 1, string.format('%s did not run the boss death handler', mobName))
+
+                    return winQM:getStatus()
+                end
+
+                local wrong = {}
+                for _, mobName in ipairs(spot.others) do
+                    if statusAfterDeath(mobName) ~= xi.status.DISAPPEAR then
+                        table.insert(wrong, mobName)
+                    end
+                end
+
+                assert(#wrong == 0, string.format('the win ??? appeared for %s', table.concat(wrong, ', ')))
+                assert(statusAfterDeath(spot.winMob) == xi.status.NORMAL, string.format('%s did not make the win ??? appear', spot.winMob))
+            end)
+        end
     end)
 
     describe('each Dynamis zone #exhaustive', function()
